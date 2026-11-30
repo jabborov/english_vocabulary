@@ -47,48 +47,6 @@ For each word you get:
 
 Example sentences = the A1–C2 sentences (six per word). Every word also has its original example sentence, and all sentences have Uzbek translations.
 
-### New in Part 2
-
-**26 new topics (0081–0106, 731 words):**
-
-| # | Topic | Words |
-|---|---|---|
-| 0081 | Clouds | 27 |
-| 0082 | Tribal Protest over Indian Mine | 41 |
-| 0083 | Moon Landing | 25 |
-| 0084 | Couch Surfing | 21 |
-| 0085 | Tanning | 39 |
-| 0086 | Could Vaccines Cure Cancer | 29 |
-| 0087 | Aussie Town Gets Own Money | 25 |
-| 0088 | Gold Vending Machine | 35 |
-| 0089 | Lonely Bug | 23 |
-| 0090 | Going Gliding | 40 |
-| 0091 | Dancing into Old Age | 21 |
-| 0092 | House Swap | 15 |
-| 0093 | Learning from Different Generations | 26 |
-| 0094 | Workaholism | 35 |
-| 0095 | Fighting Poor Sanitation | 25 |
-| 0096 | Spring Cleaning | 31 |
-| 0097 | Horoscopes and Astrology | 28 |
-| 0098 | Smells and Memories | 35 |
-| 0099 | St George's Day | 37 |
-| 0100 | Are Microplastics Harming Us | 26 |
-| 0101 | Staycations | 32 |
-| 0102 | Happiness | 23 |
-| 0103 | April Fool's Day | 29 |
-| 0104 | A Good Night's Rest | 23 |
-| 0105 | Keeping in Touch | 25 |
-| 0106 | Is Gen Z Getting Less Intelligent | 15 |
-
-**15 words added to existing topics:**
-
-| # | Topic | Added words |
-|---|---|---|
-| 0001 | Agriculture | diet, food secure, priority, essentially, continent, catching up |
-| 0002 | Tea Drinking in the UK | through this tea set, tea-aholic, great deal of propaganda, tied in with, Methodism |
-| 0003 | London English | pin |
-| 0004 | The London Tube | carriage, visually impaired, soundtrack |
-
 ## Project structure
 
 ```
