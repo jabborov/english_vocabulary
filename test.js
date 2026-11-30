@@ -1241,5 +1241,53 @@ async function load(url, setup){
     delete store['vocab-done'];
   }
 
+  // ---- Main page search: finds words in Part 1 and Part 2, whichever part is open ----
+  for (const open of ['1', '2']) {
+    store['vocab-part'] = open;
+    w = await load('index.html');
+    const d = w.document, input = d.getElementById('global-search'), res = d.getElementById('search-results');
+    assert.ok(input.placeholder.includes('Part 1 and Part 2'));
+    const search = q => { input.value = q; input.dispatchEvent(new w.Event('input')); return [...res.querySelectorAll('.search-hit')]; };
+    const info = a => ({ href: a.getAttribute('href'), word: a.querySelector('.hit-word').firstChild.textContent.replace(/<\/?mark>/g, ''),
+                         topic: a.querySelector('.hit-topic').textContent });
+    // a word that is only in Part 1, and one only in Part 2 — both found from either part
+    for (const [q, pt, data] of [['abbreviation', '1', w.VOCAB_DATA_PART1], ['acrobatics', '2', w.VOCAB_DATA]]) {
+      const key = Object.keys(data).find(k => data[k].words.some(x => x.w.toLowerCase() === q));
+      assert.ok(key, q + ' is in Part ' + pt);
+      const hits = search(q).map(info), h = hits.find(x => x.topic.startsWith('Part ' + pt + ' · ' + key + ' · '));
+      assert.ok(h, open + ': finds ' + q + ' in Part ' + pt);
+      assert.strictEqual(h.topic, 'Part ' + pt + ' · ' + key + ' · ' + data[key].title);
+      assert.strictEqual(h.href, 'topic.html?topic=' + key + (pt === '1' ? '&part=1' : '') + '&q=' + encodeURIComponent(data[key].words.find(x => x.w.toLowerCase() === q).w));
+      assert.ok(hits.filter(x => x.word.toLowerCase() === q).every(x => x.topic.startsWith('Part ' + pt + ' ')), q + ': word hits only in Part ' + pt);
+    }
+    // a word in both parts: hits from both, the open part first
+    const hits = search('accommodation').map(info).filter(x => x.word.toLowerCase() === 'accommodation');
+    assert.ok(hits.some(x => x.topic.startsWith('Part 1 ')) && hits.some(x => x.topic.startsWith('Part 2 ')), open + ': both parts');
+    assert.ok(hits[0].topic.startsWith('Part ' + open + ' '), open + ': the open part comes first');
+    // the match count covers both parts
+    { const q = 'accommodation', count = [w.VOCAB_DATA_PART1, w.VOCAB_DATA].reduce((n, data) => n + Object.values(data).reduce((m, t) =>
+        m + t.words.filter(x => [x.w, x.tr || '', x.def || ''].some(v => v.toLowerCase().includes(q))).length, 0), 0);
+      search(q);
+      assert.strictEqual(parseInt(res.querySelector('.search-meta').textContent), count, open + ': match count'); }
+    // switching part keeps the results from both parts
+    search('acrobatics');
+    d.querySelector('.part-btn[data-part="' + (open === '1' ? '2' : '1') + '"]').click();
+    assert.ok([...res.querySelectorAll('.hit-topic')].some(x => x.textContent.startsWith('Part 2 ')), open + ': still found after switching part');
+    // no match
+    search('zzqqxx');
+    assert.strictEqual(res.querySelector('.search-empty').textContent, 'No words match your search.');
+  }
+  store['vocab-part'] = '2';
+  // README (Node only): the search line and the file tree note describe the search in both parts
+  if (typeof require === 'function') {
+    const md = require('fs').readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+    const line = md.split('\n').find(l => l.startsWith('- 🔍 **Search:**'));
+    assert.ok(line, 'README has the search line');
+    for (const part of ['**both Part 1 and Part 2**', 'whichever part is open', '`Part 1 · 0001 · ' + w.VOCAB_DATA_PART1['0001'].title + '`',
+                        'Results from the open part come first', 'listed under each', '**/**', '**Enter**', '**Esc**'])
+      assert.ok(line.includes(part), 'README search line: ' + part);
+    assert.ok(md.includes('# Home page: topic list, search (Part 1 + Part 2), Part 1/2 and Random buttons'));
+  }
+
   console.log('ALL TESTS PASSED');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

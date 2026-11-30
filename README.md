@@ -21,7 +21,7 @@ For each word you get:
 ## Features
 
 - 🗂️ **Two parts:** topics are split into Part 1 and Part 2.
-- 🔍 **Search:** find any word, translation or meaning.
+- 🔍 **Search:** the search box on the main page finds any word, Uzbek translation or meaning in **both Part 1 and Part 2**, whichever part is open. Each result shows its part and topic (e.g. `Part 1 · 0001 · Blood Doping`) and opens that topic in the right part. Results from the open part come first; a word that is in both parts is listed under each. Press **/** to jump to the search box, **Enter** to open the first result and **Esc** to clear.
 - 🔤 **Transcription:** British IPA for every word.
 - 🔁 **Irregular verbs:** past simple and past participle forms (e.g. *go → went → gone*).
 - 🔄 **Synonyms and opposites:** shown for adjectives, nouns, verbs, adverbs, determiners and pronouns (e.g. *cheap → expensive*, *success → failure*, *increase → decrease*, *quickly → slowly*, *many → few*). Turn them on or off with the **⇄ Synonyms** button.
@@ -93,7 +93,7 @@ Example sentences = the A1–C2 sentences (six per word). Every word also has it
 
 ```
 english_vocabulary/
-├── index.html             # Home page: topic list, search, Part 1/2 and Random buttons
+├── index.html             # Home page: topic list, search (Part 1 + Part 2), Part 1/2 and Random buttons
 ├── topic.html             # Topic page: all words of one topic
 ├── data_part1.js          # Part 1 words: meaning, IPA, Uzbek translation, example
 ├── examples_part1.js      # Part 1 example sentences (A1–C2)

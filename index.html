@@ -232,7 +232,7 @@
       <button class="part-btn last-btn" id="last-word" type="button">⤓ Last word</button>
     </div>
     <div class="global-search">
-      <input id="global-search" type="search" placeholder="Search all words, translations or definitions…" autocomplete="off" aria-label="Search all topics" aria-controls="search-results">
+      <input id="global-search" type="search" placeholder="Search Part 1 and Part 2 words, translations or definitions…" autocomplete="off" aria-label="Search all topics" aria-controls="search-results">
       <div class="search-results" id="search-results" hidden></div>
     </div>
   </div>
@@ -336,12 +336,15 @@
   const resultsEl = document.getElementById('search-results');
   const MAX_HITS = 50;
   let index = [];
+  // The index holds the words of Part 1 and Part 2, so a search finds a word in either part.
   function buildIndex(){
     index = [];
-    const topics = PARTS[part];
-    Object.keys(topics).forEach(key => {
-      const t = topics[key];
-      t.words.forEach(item => index.push({ key, title: t.title, item }));
+    ['1', '2'].forEach(pt => {
+      const topics = PARTS[pt];
+      Object.keys(topics).forEach(key => {
+        const t = topics[key];
+        t.words.forEach(item => index.push({ part: pt, key, title: t.title, item }));
+      });
     });
   }
 
@@ -370,7 +373,8 @@
       else if((e.item.def || '').toLowerCase().includes(q)) rank = 4;
       if(rank >= 0) hits.push({ e, rank });
     });
-    hits.sort((a, b) => a.rank - b.rank || a.e.item.w.localeCompare(b.e.item.w));
+    // Same rank: the part that is open now comes first.
+    hits.sort((a, b) => a.rank - b.rank || (a.e.part !== part) - (b.e.part !== part) || a.e.item.w.localeCompare(b.e.item.w));
 
     resultsEl.hidden = false;
     if(hits.length === 0){
@@ -381,10 +385,10 @@
     resultsEl.innerHTML =
       `<div class="search-meta">${hits.length} match${hits.length === 1 ? '' : 'es'}${hits.length > MAX_HITS ? ` · showing first ${MAX_HITS}` : ''}</div>` +
       shown.map(({ e }) => `
-        <a class="search-hit" href="topic.html?topic=${e.key}${part === '1' ? '&part=1' : ''}&q=${encodeURIComponent(e.item.w)}">
+        <a class="search-hit" href="topic.html?topic=${e.key}${e.part === '1' ? '&part=1' : ''}&q=${encodeURIComponent(e.item.w)}">
           <div class="hit-top">
             <span class="hit-word">${highlight(e.item.w, q)}<span class="hit-pos">${escapeHTML(e.item.p)}</span></span>
-            <span class="hit-topic">${e.key} · ${escapeHTML(e.title)}</span>
+            <span class="hit-topic">Part ${e.part} · ${e.key} · ${escapeHTML(e.title)}</span>
           </div>
           ${e.item.tr ? `<div class="hit-tr">${highlight(e.item.tr, q)}</div>` : ''}
           <div class="hit-def">${highlight(e.item.def, q)}</div>
@@ -413,10 +417,10 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     renderTopics();
-    buildIndex();
     runSearch();
   }
   partBtns.forEach(b => b.addEventListener('click', () => setPart(b.dataset.part)));
+  buildIndex();
   setPart(part);
 
   // Theme toggle
