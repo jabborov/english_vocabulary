@@ -35,6 +35,9 @@
     --accent: #F2B84B;
     --accent-dim: #7A6435;
     --shadow: rgba(0,0,0,0.35);
+    --tg: #2AABEE;
+    --tg-bg: rgba(42,171,238,0.10);
+    --tg-line: rgba(42,171,238,0.45);
   }
   [data-theme="light"]{
     --bg: #F7F5F0;
@@ -45,6 +48,9 @@
     --accent: #A8681B;
     --accent-dim: #E7D2AC;
     --shadow: rgba(32,29,24,0.08);
+    --tg: #1C8AC4;
+    --tg-bg: rgba(34,158,217,0.09);
+    --tg-line: rgba(34,158,217,0.45);
   }
   *{ box-sizing:border-box; margin:0; padding:0; }
   body{
@@ -151,12 +157,34 @@
   .notes li{ margin-bottom: 8px; }
   .notes strong{ color: var(--text); }
 
+  /* Telegram channel: PDF and audio files of the episodes */
+  .tg-card{
+    display:flex; align-items:center; gap:16px; margin-top: 24px; max-width: 640px;
+    padding: 14px 18px; border-radius: 12px; text-decoration:none; color: var(--text);
+    border: 1px solid var(--tg-line); background: var(--tg-bg);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .tg-card:hover{ transform: translateY(-2px); border-color: var(--tg); box-shadow: 0 8px 24px var(--shadow); }
+  .tg-card:focus-visible{ outline: 2px solid var(--tg); outline-offset: 3px; }
+  .tg-icon{ flex: 0 0 44px; width:44px; height:44px; border-radius:50%; background: var(--tg); display:flex; align-items:center; justify-content:center; }
+  .tg-icon svg{ width:24px; height:24px; fill:#fff; margin-left:-2px; }
+  .tg-text{ flex:1; min-width:0; }
+  .tg-title{ display:block; font-weight:600; font-size:15.5px; }
+  .tg-sub{ display:block; color: var(--muted); font-size:13.5px; margin-top:2px; }
+  .tg-handle{ color: var(--tg); font-family:'JetBrains Mono',monospace; font-size:12.5px; }
+  .tg-cta{
+    flex: 0 0 auto; padding: 8px 14px; border-radius: 8px; background: var(--tg); color:#fff;
+    font-family:'JetBrains Mono',monospace; font-size: 13px; white-space: nowrap;
+  }
+
   footer{ padding: 32px 0 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 40px; }
 
   @media (max-width: 600px){
     header.hero{ padding: 56px 0 40px; }
     header.hero h1{ font-size: 27px; }
     .theme-toggle{ top: 14px; right: 14px; }
+    .tg-card{ flex-wrap: wrap; gap: 12px; padding: 14px; }
+    .tg-cta{ flex: 1 1 100%; text-align: center; }
   }
 </style>
 </head>
@@ -172,6 +200,14 @@
     <div class="eyebrow mono">EN</div>
     <h1>English Vocabulary</h1>
     <p>A self-study vocabulary reference organized by topic. Each topic is a single page with word, part of speech, pronunciation, translation, and an example sentence. Search instantly within any topic.</p>
+    <a class="tg-card" id="tg-link" href="https://t.me/SixMinutesEnglishBBC" target="_blank" rel="noopener noreferrer" title="Open the Telegram channel in a new tab">
+      <span class="tg-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg></span>
+      <span class="tg-text">
+        <span class="tg-title">🎧 Get the PDF and audio files</span>
+        <span class="tg-sub">Listen to and read the BBC <em>6 Minute English</em> episodes on Telegram: <span class="tg-handle">@SixMinutesEnglishBBC</span></span>
+      </span>
+      <span class="tg-cta">Open Telegram →</span>
+    </a>
     <div class="hero-actions">
       <button class="random-btn" type="button" data-random-word>↻ Random word</button>
       <button class="part-btn" type="button" data-part="1" aria-pressed="false">Part 1</button>

@@ -1094,5 +1094,55 @@ async function load(url, setup){
     tp.document.getElementById('wi-close').click();
   }
 
+  // ---- Telegram channel link (PDF and audio files): card on the main page + README ----
+  { const URL_TG = 'https://t.me/SixMinutesEnglishBBC';
+    w = await load('index.html');
+    const d = w.document, a = d.getElementById('tg-link');
+    assert.ok(a, 'Telegram card on the main page');
+    assert.strictEqual(d.querySelectorAll('a[href*="t.me/"]').length, 1, 'exactly one Telegram link');
+    assert.strictEqual(a.tagName, 'A');
+    assert.strictEqual(a.getAttribute('href'), URL_TG);
+    assert.strictEqual(a.getAttribute('target'), '_blank', 'opens in a new tab');
+    assert.deepStrictEqual(a.getAttribute('rel').split(' ').sort(), ['noopener', 'noreferrer']);
+    assert.ok(a.title, 'has a tooltip');
+    // place: in the header, after the intro text and before the buttons
+    const hero = d.querySelector('header.hero');
+    assert.ok(hero.contains(a));
+    assert.strictEqual(a.previousElementSibling.tagName, 'P');
+    assert.ok(a.nextElementSibling.classList.contains('hero-actions'));
+    // content: icon, title, channel name, button
+    assert.ok(a.querySelector('.tg-icon svg'), 'Telegram icon');
+    assert.strictEqual(a.querySelector('.tg-icon').getAttribute('aria-hidden'), 'true');
+    assert.strictEqual(a.querySelector('.tg-title').textContent, '🎧 Get the PDF and audio files');
+    assert.match(a.querySelector('.tg-sub').textContent, /6 Minute English/);
+    assert.strictEqual(a.querySelector('.tg-handle').textContent, '@SixMinutesEnglishBBC');
+    assert.strictEqual(a.querySelector('.tg-cta').textContent, 'Open Telegram →');
+    // styles: colours for both themes, hover, keyboard focus, phone layout
+    const css = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    const block = sel => { const i = css.indexOf(sel + '{'); assert.ok(i >= 0, 'style ' + sel); return css.slice(i, css.indexOf('}', i)); };
+    for (const theme of [':root,\n  [data-theme="dark"]', '[data-theme="light"]'])
+      for (const v of ['--tg:', '--tg-bg:', '--tg-line:']) assert.ok(block(theme).includes(v), theme + ' ' + v);
+    assert.ok(css.includes('.tg-card:hover{') && css.includes('.tg-card:focus-visible{'));
+    const phone = css.slice(css.indexOf('@media (max-width: 600px)'));
+    assert.ok(phone.includes('.tg-card{') && phone.includes('.tg-cta{'), 'phone layout');
+    // clicking the card does not change anything on the page (it only opens the link)
+    const before = JSON.stringify(store);
+    a.addEventListener('click', e => e.preventDefault(), { once: true });
+    a.click();
+    assert.strictEqual(JSON.stringify(store), before);
+    // only on the main page, not on topic pages
+    const tp = await load('topic.html?topic=0001');
+    assert.ok(!tp.document.getElementById('tg-link') && !tp.document.querySelector('a[href*="t.me/"]'));
+    // README (Node only): the tip box with the badge, the plain link and the feature line
+    if (typeof require === 'function') {
+      const md = require('fs').readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+      assert.ok(md.includes('> ### 🎧 PDF and audio files on Telegram'));
+      assert.ok(md.includes(`[![Telegram: @SixMinutesEnglishBBC](https://img.shields.io/badge/Telegram-@SixMinutesEnglishBBC-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](${URL_TG})`));
+      assert.ok(md.includes(`> 👉 **${URL_TG}**`));
+      assert.ok(md.includes(`- 🎧 **PDF and audio:** the card on the main page opens the [Telegram channel](${URL_TG})`));
+      assert.ok(md.indexOf('PDF and audio files on Telegram') < md.indexOf('## Features'), 'near the top');
+    }
+  }
+
   console.log('ALL TESTS PASSED');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

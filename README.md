@@ -10,6 +10,14 @@ For each word you get:
 
 **Live site:** https://jabborov.github.io/english_vocabulary/
 
+> [!TIP]
+> ### 🎧 PDF and audio files on Telegram
+> Get the **PDF** and **audio** files of the *6 Minute English* episodes on the Telegram channel:
+>
+> [![Telegram: @SixMinutesEnglishBBC](https://img.shields.io/badge/Telegram-@SixMinutesEnglishBBC-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/SixMinutesEnglishBBC)
+>
+> 👉 **https://t.me/SixMinutesEnglishBBC**
+
 ## Features
 
 - 🗂️ **Two parts:** topics are split into Part 1 and Part 2.
@@ -26,6 +34,7 @@ For each word you get:
 - 🎲 **Random word:** practise with a random word.
 - ✅ **Progress:** mark words as memorized, weak or to learn.
 - 🌙 **Dark mode:** switch between light and dark themes.
+- 🎧 **PDF and audio:** the card on the main page opens the [Telegram channel](https://t.me/SixMinutesEnglishBBC) with the PDF and audio files of the episodes.
 
 ## Content
 
