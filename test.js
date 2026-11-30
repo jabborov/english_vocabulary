@@ -43,6 +43,21 @@ function checkPopupExamples(w, m){
   });
   return want;
 }
+// Popup row of a synonym-dictionary word (green, not in any topic): compare with VocabInfo.extraEntry (extra/<letter>.js).
+function checkExtraRow(w, row){
+  const word = row.dataset.w, e = w.VocabInfo.extraEntry(word);
+  assert.ok(e, 'dictionary entry loaded: ' + word);
+  assert.ok(row.classList.contains('wi-xword'), word + ' is shown as a dictionary word');
+  assert.strictEqual(row.querySelector('.wi-pos').textContent, e.p, word);
+  assert.strictEqual(row.querySelector('.wi-ipa').textContent, e.ipa, word);
+  assert.strictEqual(row.querySelector('.wi-tr').textContent, e.tr, word);
+  assert.strictEqual(row.querySelector('.wi-def').textContent, e.def, word);
+  assert.deepStrictEqual([...row.querySelectorAll('.wi-exg')].map(g => g.dataset.g), ['A', 'B', 'C'], word);
+  assert.deepStrictEqual([...row.querySelectorAll('.wi-ex .wi-lv')].map(x => x.textContent), ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], word);
+  assert.deepStrictEqual([...row.querySelectorAll('.wi-ex .t')].map(x => x.textContent), e.lv, word);
+  assert.deepStrictEqual([...row.querySelectorAll('.wi-exuz')].map(x => x.textContent.slice(2)), e.uz, word);
+  assert.strictEqual(row.querySelector('.wi-src').textContent, 'Synonym dictionary · not in a topic', word);
+}
 const exTexts = el => [...el.querySelectorAll('.entry-ex, .rw-ex')].map(e => (e.querySelector('.ex-t, .rw-t') || e).textContent);
 async function load(url, setup){
   const dom = await JSDOM.fromFile(path.join(__dirname, url.split('?')[0]), {
@@ -206,9 +221,9 @@ async function load(url, setup){
   { const pos = w.VOCAB_DATA['0004'].words.findIndex(x => x.w === 'cramped') + 1;
     assert.ok(pos > 1, 'cramped is not the first word, so a renumbered list would show 1');
     assert.strictEqual(card().querySelector('.entry-no').textContent, String(pos));
-    s.value = 'train'; s.dispatchEvent(new w.Event('input'));             // two matches (words 6 and 10): each keeps its own number
+    s.value = 'train'; s.dispatchEvent(new w.Event('input'));             // three matches (words 6, 10 and the added "carriage", 21): each keeps its own number
     const shown = [...w.document.querySelectorAll('.entry')];
-    assert.deepStrictEqual(shown.map(c => c.querySelector('.entry-no').textContent), ['6', '10']);
+    assert.deepStrictEqual(shown.map(c => c.querySelector('.entry-no').textContent), ['6', '10', '21']);
     const words = w.VOCAB_DATA['0004'].words;
     for (const c of shown)
       assert.strictEqual(c.querySelector('.entry-no').textContent, String(words.findIndex(x => '0004|' + x.w === c.dataset.id) + 1));
@@ -245,7 +260,7 @@ async function load(url, setup){
     const d = w.document, btn = d.querySelector('[data-random-word]');
     assert.ok(btn, 'random button on ' + page);
     const total = [w.VOCAB_DATA, w.VOCAB_DATA_PART1].reduce((n, D) => n + Object.values(D).reduce((m, t) => m + t.words.length, 0), 0);
-    assert.strictEqual(total, 14725);   // 14086 - 92 removed people's names + 731 words of topics 0081-0106
+    assert.strictEqual(total, 14740);   // 14086 - 92 removed people's names + 731 words of topics 0081-0106 + 15 words added to 0001-0004
     assert.strictEqual(w.VocabRandom.poolSize, total);
     const seen = new Set(), parts = new Set(); let prev = null;
     for (let n = 0; n < 400; n++) {
@@ -601,7 +616,8 @@ async function load(url, setup){
     const idx = {};
     [['1', w.VOCAB_DATA_PART1], ['2', w.VOCAB_DATA]].forEach(([part, D]) => Object.keys(D).forEach(k => D[k].words.forEach(it =>
       (idx[it.w.toLowerCase()] = idx[it.w.toLowerCase()] || []).push({ part, k, title: D[k].title, it }))));
-    const known = x => !!idx[x.toLowerCase()];
+    const inTopic = x => !!idx[x.toLowerCase()];
+    const known = x => inTopic(x) || w.VocabInfo.hasExtra(x);    // topic word, or a word of the synonym dictionary (extra/)
     // every card: exactly the synonyms/opposites with an entry are links, the others plain text, same order
     let links = 0, plain = 0;
     for (const c of d.querySelectorAll('.entry')) {
@@ -615,6 +631,8 @@ async function load(url, setup){
         assert.strictEqual(bs[i].textContent, l.join(', '), 'text unchanged');
         const ls = [...bs[i].querySelectorAll('.wi-link')];
         assert.deepStrictEqual(ls.map(b => b.textContent), l.filter(known));
+        // green = synonym dictionary word, normal colour = topic word
+        assert.deepStrictEqual(ls.map(b => b.classList.contains('wi-extra')), ls.map(b => !inTopic(b.textContent)), 'green only for dictionary words');
         ls.forEach(b => {
           assert.strictEqual(b.tagName, 'BUTTON');
           assert.strictEqual(b.dataset.of, item.w);
@@ -623,7 +641,9 @@ async function load(url, setup){
         links += ls.length; plain += l.length - ls.length;
       });
     }
-    assert.ok(links > 0 && plain > 0, `links ${links}, plain ${plain}`);
+    assert.ok(links > 0 && plain === 0, `every synonym/opposite is clickable: links ${links}, plain ${plain}`);
+    assert.ok(d.querySelector('.entry-related .wi-extra') && d.querySelector('.entry-related .wi-link:not(.wi-extra)'), 'both kinds of link on the page');
+    assert.notStrictEqual(w.getComputedStyle(d.querySelector('.entry-related .wi-extra')).color, w.getComputedStyle(d.querySelector('.entry-related .wi-link:not(.wi-extra)')).color, 'green differs from the normal colour');
 
     // click "move around" on the "get around" card
     const ga = [...d.querySelectorAll('.entry')].find(e => e.dataset.id === '0004|get around');
@@ -634,6 +654,9 @@ async function load(url, setup){
     assert.ok(link, '"move around" is a link');
     link.click();
     assert.ok(pop.classList.contains('open'));
+    await w.VocabInfo.open(link.dataset.w, link.dataset.of, link.dataset.ofp);   // same popup again; wait for the Uzbek lines / dictionary entries to load
+    await new Promise(r => setTimeout(r, 0));
+    assert.ok(!pop.querySelector('.wi-loading'), 'everything loaded');
     assert.strictEqual(d.getElementById('wi-title').textContent, 'get around');
     const secs = [...pop.querySelectorAll('.wi-sec')].map(x => x.textContent);
     assert.deepStrictEqual(secs, [gaRel.syn.some(known) && 'Synonyms', gaRel.ant.some(known) && 'Opposites'].filter(Boolean));
@@ -643,6 +666,10 @@ async function load(url, setup){
     for (const row of pop.querySelectorAll('.wi-word')) {
       const word = row.dataset.w;
       assert.strictEqual(row.querySelector('.wi-w').textContent, word);
+      if (!inTopic(word)) { checkExtraRow(w, row); continue; }   // synonym dictionary word (green)
+      assert.ok(!row.classList.contains('wi-xword'));
+      // Uzbek line under each A1-C2 sentence of a topic word
+      assert.strictEqual(row.querySelectorAll('.wi-exuz').length, row.querySelectorAll('.wi-ex').length, 'UZ for ' + word);
       const want = [], seen = new Set();
       for (const e of idx[word.toLowerCase()]) {
         const tr = e.it.tr || e.it.def, def = e.it.tr ? e.it.def : '', key = [e.it.p, def, tr].join('|');
@@ -894,7 +921,7 @@ async function load(url, setup){
     const D = { '1': w.VOCAB_DATA_PART1, '2': w.VOCAB_DATA }, E = { '1': w.VOCAB_EXAMPLES_PART1, '2': w.VOCAB_EXAMPLES };
     const count = X => Object.values(X).reduce((n, t) => n + t.words.length, 0);
     assert.strictEqual(count(D['1']), 11574);                  // 11662 - 88
-    assert.strictEqual(count(D['2']), 3151);                   // 2424 - 4 + 731 (topics 0081-0106)
+    assert.strictEqual(count(D['2']), 3166);                   // 2424 - 4 + 731 (topics 0081-0106) + 15 (added to 0001-0004)
     assert.strictEqual(Object.keys(D['1']).length, 508);       // no topic was removed or emptied
     assert.strictEqual(Object.keys(D['2']).length, 106);
     for (const part of ['1', '2']) for (const t of Object.values(D[part])) assert.ok(t.words.length > 0);
@@ -976,6 +1003,95 @@ async function load(url, setup){
       assert.strictEqual(c.querySelector('.entry-ex').textContent, x.ex);
       assert.strictEqual(c.querySelector('.entry-uzex .uz').textContent, 'UZ' + trp.EX[x.w]);
     });
+  }
+
+  // ---- 15 words added to the existing Part 2 topics 0001-0004 (from the pasted list; words already there were not added twice;
+  //      the pasted "visually" and "impaired" were merged into one card, "visually impaired") ----
+  { const ADDED = { '0001': [20, ['diet', 'food secure', 'priority', 'essentially', 'continent', 'catching up']],
+                    '0002': [17, ['through this tea set', 'tea-aholic', 'great deal of propaganda', 'tied in with', 'Methodism']],
+                    '0003': [25, ['pin']],
+                    '0004': [20, ['carriage', 'visually impaired', 'soundtrack']] };   // key: [words before, added words in order]
+    const ALREADY = { '0001': 'political will', '0002': 'industrious', '0003': 'bizarre', '0004': 'take for granted' };
+    const NEWDICT = ['landmass', 'closing the gap', 'falling behind', 'tea addict', 'tea lover', 'connected with', 'partially sighted', 'background noise'];
+    w = await load('index.html');
+    const D = w.VOCAB_DATA, E = w.VOCAB_EXAMPLES;
+    assert.strictEqual(Object.values(ADDED).reduce((n, x) => n + x[1].length, 0), 15);
+    assert.deepStrictEqual(Object.keys(D).slice(0, 4), Object.keys(ADDED), 'no new topic, same order');
+    for (const [k, [before, words]] of Object.entries(ADDED)) {
+      const t = D[k];
+      assert.strictEqual(t.words.length, before + words.length, k + ' word count');
+      assert.deepStrictEqual(t.words.slice(before).map(x => x.w), words, k + ': added at the end, in order, spelled as given');
+      assert.strictEqual(new Set(t.words.map(x => x.w.toLowerCase())).size, t.words.length, k + ': no word twice');
+      assert.strictEqual(t.words.filter(x => x.w === ALREADY[k]).length, 1, k + ': "' + ALREADY[k] + '" (already there) only once');
+      const tr = await w.loadTopicTranslations('2', k);
+      for (const x of t.words.slice(before)) {
+        const id = k + ' ' + x.w;
+        for (const f of ['p', 'ipa', 'def', 'tr', 'ex']) assert.ok(typeof x[f] === 'string' && x[f].trim(), id + ': ' + f);
+        assert.ok(x.ipa.startsWith('/') && x.ipa.endsWith('/'), id + ': ipa');
+        const set = E[k][x.w];
+        assert.ok(Array.isArray(set) && set.length === 6 && set.every(s => s.trim()), id + ': six A1-C2 sentences');
+        assert.strictEqual(new Set(set.concat(x.ex)).size, 7, id + ': seven different sentences');
+        for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'EX']) {
+          const uz = tr[lv] && tr[lv][x.w];
+          assert.ok(uz && uz.trim(), id + ': ' + lv + ' Uzbek');
+          assert.ok(!/[Ѐ-ӿ‘’ʻʼ]/.test(uz), id + ': ' + lv + ' Uzbek in Latin script with plain apostrophes');
+        }
+        assert.ok(!/[Ѐ-ӿ‘’ʻʼ]/.test(x.tr), id + ': tr in Latin script');
+        // synonyms / opposites (if any): every one is clickable (topic word or synonym dictionary)
+        const rel = w.adjRelated(x);
+        if (rel) for (const v of rel.syn.concat(rel.ant)) assert.ok(w.VocabInfo.has(v) || w.VocabInfo.hasExtra(v), id + ': "' + v + '" clickable');
+      }
+      // the words that were already there still have their examples and translations
+      for (const x of t.words.slice(0, before)) {
+        assert.ok(Array.isArray(E[k][x.w]), k + ' ' + x.w + ': examples kept');
+        for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'EX']) assert.ok(tr[lv][x.w], k + ' ' + x.w + ': ' + lv + ' kept');
+      }
+      assert.strictEqual(Object.keys(tr.EX).length, t.words.length, k + ': one translation per word');
+    }
+    // new words now with their own synonym entries
+    for (const [k, word] of [['0001', 'continent'], ['0001', 'catching up'], ['0002', 'tea-aholic'], ['0004', 'visually impaired'], ['0004', 'soundtrack']])
+      assert.ok(w.adjRelated(D[k].words.find(x => x.w === word)), k + ' ' + word + ': synonyms');
+    // the merged card: no separate "visually" / "impaired" card, examples, translations or synonym entries left behind
+    { const tr4 = await w.loadTopicTranslations('2', '0004');
+      for (const old of ['visually', 'impaired']) {
+        assert.ok(!D['0004'].words.some(x => x.w === old), '0004: no "' + old + '" card');
+        assert.ok(!(old in E['0004']), '0004: no examples for "' + old + '"');
+        for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'EX']) assert.ok(!(old in tr4[lv]), '0004: no ' + lv + ' translation for "' + old + '"');
+        assert.strictEqual(w.adjRelated({ w: old, p: old === 'visually' ? 'adverb' : 'adjective' }), null, 'no synonym entry for "' + old + '"');
+      }
+      const vi = D['0004'].words.find(x => x.w === 'visually impaired');
+      assert.strictEqual(vi.p, 'adjective');
+      assert.ok(vi.ex.startsWith('Visually impaired passengers'), 'original example kept');
+      assert.deepStrictEqual(w.adjRelated(vi), { syn: ['blind', 'partially sighted'], ant: ['sighted'] }); }
+    // "impaired" is a dictionary word again (green); "by sight" and "unimpaired" (only used by the old cards) are gone;
+    // the new dictionary words are green
+    assert.ok(!w.VocabInfo.has('impaired') && w.VocabInfo.hasExtra('impaired'));
+    for (const v of ['by sight', 'unimpaired']) assert.ok(!w.VocabInfo.has(v) && !w.VocabInfo.hasExtra(v), v + ' removed');
+    for (const v of NEWDICT) {
+      assert.ok(w.VocabInfo.hasExtra(v) && !w.VocabInfo.has(v), v + ': synonym dictionary word');
+      await w.VocabInfo.loadExtra(v[0]);   // all nine start with a letter a-z
+      const e = w.VocabInfo.extraEntry(v);
+      assert.ok(e && e.p && e.ipa && e.def && e.tr && e.lv.length === 6 && e.uz.length === 6, v + ': full entry');
+      assert.ok(e.uz.every(u => u.trim() && !/[Ѐ-ӿ‘’ʻʼ]/.test(u)), v + ': Uzbek sentences');
+    }
+    // topic 0004 page: the new cards at the end with their numbers; a new green link opens its dictionary entry
+    const tp = await load('topic.html?topic=0004');
+    const cards = [...tp.document.querySelectorAll('.entry')];
+    assert.strictEqual(cards.length, 23);
+    assert.deepStrictEqual(cards.slice(20).map(c => [c.dataset.id, c.querySelector('.entry-no').textContent]),
+      [['0004|carriage', '21'], ['0004|visually impaired', '22'], ['0004|soundtrack', '23']]);
+    const vic = cards[21];
+    assert.strictEqual(vic.querySelector('.entry-related').textContent, 'Synonyms: blind, partially sighted · Opposites: sighted');
+    assert.deepStrictEqual([...vic.querySelectorAll('.wi-link')].map(b => [b.textContent, b.classList.contains('wi-extra')]),
+      [['blind', false], ['partially sighted', true], ['sighted', true]], 'blind is a topic word; the others are green');
+    const un = [...vic.querySelectorAll('.wi-link')].find(b => b.textContent === 'partially sighted');
+    un.click();
+    await tp.VocabInfo.open(un.dataset.w, un.dataset.of, un.dataset.ofp); await new Promise(r => setTimeout(r, 0));
+    assert.strictEqual(tp.document.getElementById('wi-title').textContent, 'visually impaired');
+    const cur = tp.document.querySelector('.wi-current');
+    assert.strictEqual(cur.dataset.w, 'partially sighted');
+    checkExtraRow(tp, cur);
+    tp.document.getElementById('wi-close').click();
   }
 
   console.log('ALL TESTS PASSED');

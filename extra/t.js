@@ -1496,6 +1496,50 @@ VOCAB_EXTRA_STORE('t', {
 "Ko'plab shaharlarda an'anaviy taksilar endi birgalikda yo'l bosish ilovalarining kuchli raqobatiga duch kelmoqda."
 ]
 },
+"tea addict": {
+"p": "noun",
+"ipa": "/ˈtiː ædɪkt/",
+"def": "(informal) a person who drinks a lot of tea and cannot easily stop",
+"tr": "choyga ruju qo'ygan odam",
+"lv": [
+"I am a tea addict.",
+"My mum is a tea addict.",
+"As a tea addict, he drinks six cups a day.",
+"She calls herself a tea addict because she can't start the day without a cup.",
+"Many tea addicts claim the drink helps them concentrate, though they rarely mention the caffeine.",
+"Being a tea addict is so common in Britain that hardly anyone regards it as a real addiction."
+],
+"uz": [
+"Men choyga ruju qo'yganman.",
+"Onam choyga ruju qo'ygan.",
+"Choyga ruju qo'ygan odam sifatida u kuniga olti piyola ichadi.",
+"U bir piyola choysiz kunni boshlay olmagani uchun o'zini choyga ruju qo'ygan deb ataydi.",
+"Choyga ruju qo'yganlarning ko'pi bu ichimlik diqqatni jamlashga yordam berishini aytadi, ammo kofein haqida kamdan-kam gapiradi.",
+"Britaniyada choyga ruju qo'yish shunchalik oddiyki, deyarli hech kim buni haqiqiy qaramlik deb hisoblamaydi."
+]
+},
+"tea lover": {
+"p": "noun",
+"ipa": "/ˈtiː lʌvə(r)/",
+"def": "a person who enjoys drinking tea very much",
+"tr": "choy ishqibozi / choysevar",
+"lv": [
+"She is a tea lover.",
+"My friend is a big tea lover.",
+"This shop sells gifts for tea lovers.",
+"Tea lovers often argue about whether milk should go in first.",
+"For a true tea lover, the choice of leaves matters as much as the water and the cup.",
+"The museum's collection of rare teapots attracts tea lovers from all over the world."
+],
+"uz": [
+"U choysevar.",
+"Do'stim katta choy ishqibozi.",
+"Bu do'kon choy ishqibozlari uchun sovg'alar sotadi.",
+"Choy ishqibozlari ko'pincha sutni avval quyish kerakmi, deb bahslashadi.",
+"Haqiqiy choy ishqibozi uchun choy bargini tanlash suv va piyola kabi muhimdir.",
+"Muzeydagi noyob choynaklar to'plami butun dunyodan choy ishqibozlarini jalb qiladi."
+]
+},
 "teahouse": {
 "p": "noun",
 "ipa": "/ˈtiːhaʊs/",

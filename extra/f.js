@@ -374,6 +374,28 @@ VOCAB_EXTRA_STORE('f', {
 "Ishsizlik kamayib borayotganiga qaramay, ish haqi narxlar bilan teng o'smagani uchun ko'plab ishchilar ahvoli yaxshilanganini sezmayapti."
 ]
 },
+"falling behind": {
+"p": "phrasal verb",
+"ipa": "/ˌfɔːlɪŋ bɪˈhaɪnd/",
+"def": "(fall behind) failing to keep level with somebody/something; making less progress than others",
+"tr": "ortda qolish / orqada qolish",
+"lv": [
+"He is falling behind.",
+"She is falling behind at school.",
+"Our town is falling behind other towns.",
+"Without new technology, farmers risk falling behind their competitors.",
+"The country is falling behind in education because it spends too little on teachers.",
+"Firms that ignore changes in customer habits soon find themselves falling behind, often without realising why."
+],
+"uz": [
+"U ortda qolmoqda.",
+"U maktabda ortda qolmoqda.",
+"Bizning shaharcha boshqa shaharlardan ortda qolmoqda.",
+"Yangi texnologiyasiz fermerlar raqobatchilaridan ortda qolish xavfiga duch keladi.",
+"Mamlakat o'qituvchilarga juda kam mablag' sarflagani uchun ta'limda ortda qolmoqda.",
+"Mijozlar odatlaridagi o'zgarishlarga e'tibor bermagan firmalar ko'pincha sababini anglamay turib tezda ortda qolib ketadi."
+]
+},
 "falls": {
 "p": "noun",
 "ipa": "/fɔːlz/",

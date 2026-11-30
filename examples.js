@@ -162,6 +162,54 @@ window.VOCAB_EXAMPLES = {
       "The interviewer asked what looked like a trick question to test my reasoning.",
       "Asking whether organic farming can feed the world is something of a trick question, since it depends entirely on one's assumptions.",
       "What appears a straightforward query may in fact be a trick question, designed less to elicit information than to expose a contradiction."
+    ],
+    "diet": [
+      "My diet is healthy.",
+      "Rice is part of our diet.",
+      "A good diet has lots of fruit and vegetables.",
+      "In many parts of Africa, the daily diet depends on one staple crop.",
+      "If the harvest fails, families cannot maintain a balanced diet and children suffer most.",
+      "Experts argue that diversifying the national diet would make the continent far less vulnerable to droughts and price shocks."
+    ],
+    "food secure": [
+      "We want to be food secure.",
+      "Is your country food secure?",
+      "A food secure family never has to worry about its next meal.",
+      "The country hopes to be food secure by growing more of its own wheat.",
+      "Becoming food secure requires investment in irrigation, storage and roads, not just bigger harvests.",
+      "Critics argue that a nation can hardly call itself food secure while it still relies on imports for most of its staple grains."
+    ],
+    "priority": [
+      "Food is our priority.",
+      "Safety is my first priority.",
+      "For many farmers, the main priority is water.",
+      "The new government has made agriculture a national priority.",
+      "Investing in rural roads should be a priority, as farmers cannot sell crops they cannot transport.",
+      "Unless food production becomes a genuine political priority rather than a slogan, little is likely to change on the ground."
+    ],
+    "essentially": [
+      "It is essentially easy.",
+      "The two words mean essentially the same thing.",
+      "The plan is essentially about growing more food.",
+      "Essentially, the country needs to produce what it eats.",
+      "What the minister was essentially saying was that aid alone cannot solve the problem.",
+      "The debate is essentially a political one, since the land, the water and the know-how are already there."
+    ],
+    "continent": [
+      "Africa is a continent.",
+      "Asia is the biggest continent.",
+      "There are many different countries on this continent.",
+      "Experts believe the continent could grow enough food for itself.",
+      "Farming methods vary enormously across the continent, from small family plots to large mechanised farms.",
+      "For decades the continent has been portrayed as dependent on food aid, a picture that many African economists firmly reject."
+    ],
+    "catching up": [
+      "We are catching up.",
+      "The small farm is catching up fast.",
+      "Our team is slowly catching up with the others.",
+      "Thanks to new machines, local farmers are catching up with their neighbours.",
+      "The country is catching up quickly, but it still has a long way to go before it can feed itself.",
+      "Catching up with the world's most productive farmers will take not only technology but also decades of investment in training."
     ]
   },
   "0002": {
@@ -300,6 +348,46 @@ window.VOCAB_EXAMPLES = {
       "Some historians believe tea's mild antiseptic properties helped reduce disease.",
       "Boiling water for tea may have had an antiseptic effect far greater than the tea itself.",
       "The hypothesis that tea served as an inadvertent antiseptic is plausible, if difficult to substantiate empirically."
+    ],
+    "through this tea set": [
+      "Look through this tea set.",
+      "We learn about history through this tea set.",
+      "Through this tea set, the museum tells the story of tea in Britain.",
+      "The curator explained, through this tea set, how tea became a symbol of good manners.",
+      "Through this tea set, visitors can trace how an expensive luxury slowly became an everyday drink.",
+      "Through this tea set, the exhibition invites us to consider how a simple domestic object can reflect wider changes in class, trade and religion."
+    ],
+    "tea-aholic": [
+      "I am a tea-aholic.",
+      "My dad is a tea-aholic.",
+      "As a tea-aholic, she always carries tea bags in her bag.",
+      "He jokes that he is a tea-aholic because he can't start work without a cup.",
+      "Britain is often described as a nation of tea-aholics, although coffee is now catching up.",
+      "Calling yourself a tea-aholic is a light-hearted way of admitting a habit that, in reality, does little harm."
+    ],
+    "great deal of propaganda": [
+      "There was a great deal of propaganda.",
+      "They saw a great deal of propaganda about tea.",
+      "In the past, a great deal of propaganda told workers to drink less alcohol.",
+      "Religious groups produced a great deal of propaganda promoting tea as a sober drink.",
+      "A great deal of propaganda was aimed at the working classes, who were blamed for drinking too much gin.",
+      "The historian argued that a great deal of propaganda, rather than taste alone, helped turn tea into Britain's national drink."
+    ],
+    "tied in with": [
+      "Tea is tied in with history.",
+      "His job is tied in with tea.",
+      "The story of tea is tied in with the story of trade.",
+      "The popularity of tea was tied in with new ideas about sober living.",
+      "Changes in drinking habits were closely tied in with the growth of factories and the need for alert workers.",
+      "The spread of tea in Britain was tied in with empire, religion and class in ways that are still being studied today."
+    ],
+    "Methodism": [
+      "Methodism is a religion.",
+      "Methodism started in England.",
+      "Methodism asked people to live a simple life.",
+      "Methodism became popular among workers in the 18th century.",
+      "Methodism promoted tea as a respectable alternative to the beer and gin that many workers drank.",
+      "Historians link the success of Methodism to the social upheaval of industrial Britain, where many people sought order and self-discipline."
     ]
   },
   "0003": {
@@ -502,6 +590,14 @@ window.VOCAB_EXAMPLES = {
       "The museum is delivering its services to schools through free workshops.",
       "The charity has struggled to continue delivering its services amid funding cuts.",
       "An institution delivering its services in a manner attuned to local needs earns a legitimacy no budget can buy."
+    ],
+    "pin": [
+      "I need a pin.",
+      "She put a pin in the paper.",
+      "He fixed the badge to his coat with a pin.",
+      "In the old East End market, you could buy anything from a pin to a piano.",
+      "The tailor held the fabric in place with a row of pins before sewing the suit.",
+      "It was so quiet during the performance of the old Cockney songs that you could have heard a pin drop."
     ]
   },
   "0004": {
@@ -664,6 +760,30 @@ window.VOCAB_EXAMPLES = {
       "The new system didn't work properly during its first week.",
       "Unless the network is properly funded, delays will continue to worsen.",
       "Without a properly considered long-term plan, any improvements will remain piecemeal and fleeting."
+    ],
+    "carriage": [
+      "The carriage is full.",
+      "Let's sit in this carriage.",
+      "The last carriage is usually less crowded.",
+      "Passengers squeezed into the carriage before the doors closed.",
+      "The carriage was so hot and cramped that several people got off at the next station.",
+      "Older Tube carriages are being replaced by air-conditioned ones, although commuters say the change is coming far too slowly."
+    ],
+    "visually impaired": [
+      "My grandad is visually impaired.",
+      "She helps visually impaired people.",
+      "Visually impaired people often use a white stick.",
+      "The Tube has tactile paving to guide visually impaired passengers to the platform edge.",
+      "For visually impaired travellers, clear announcements are just as important as signs and maps.",
+      "Campaigners argue that the network is still far from accessible, as many stations offer visually impaired passengers little more than a crowded staircase and a noisy platform."
+    ],
+    "soundtrack": [
+      "I like the soundtrack.",
+      "The film has a great soundtrack.",
+      "Traffic noise is the soundtrack of the city.",
+      "For commuters, the beeping doors are part of the Tube's soundtrack.",
+      "The rumble and clack of the trains form a soundtrack that many Londoners hardly notice any more.",
+      "For millions of commuters, that relentless soundtrack of brakes, announcements and footsteps has become as familiar as their own heartbeat."
     ]
   },
   "0005": {

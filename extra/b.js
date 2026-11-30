@@ -352,6 +352,28 @@ VOCAB_EXTRA_STORE('b', {
 "Dastlabki homiylarining doimiy qo'llab-quvvatlashisiz loyiha birinchi og'ir yillarini hech qachon yengib o'tolmas edi."
 ]
 },
+"background noise": {
+"p": "noun",
+"ipa": "/ˈbækɡraʊnd nɔɪz/",
+"def": "sounds that you can hear in a place but are not the main thing you are listening to",
+"tr": "fon shovqini / orqa fondagi shovqin",
+"lv": [
+"There is background noise.",
+"I can hear background noise.",
+"The background noise made it hard to hear the announcement.",
+"Many people work better with a little background noise.",
+"The constant background noise of the station soon fades from your attention.",
+"Engineers have designed the new carriages to reduce background noise so that announcements can be heard clearly."
+],
+"uz": [
+"Fon shovqini bor.",
+"Men fon shovqinini eshityapman.",
+"Fon shovqini e'lonni eshitishni qiyinlashtirdi.",
+"Ko'p odamlar ozgina fon shovqini bo'lganda yaxshiroq ishlaydi.",
+"Bekatdagi doimiy fon shovqini tez orada e'tiboringizdan chiqib ketadi.",
+"Muhandislar e'lonlar aniq eshitilishi uchun yangi vagonlarni fon shovqinini kamaytiradigan qilib loyihalashgan."
+]
+},
 "backing up": {
 "p": "phrasal verb",
 "ipa": "/ˌbækɪŋ ˈʌp/",

@@ -1,6 +1,7 @@
 // Part 2 topic 0002: Uzbek translations of the example sentences: A1-C2 levels and EX = the original example (level -> word -> Uzbek).
 VOCAB_TR_STORE('2', '0002', {
  "A1": {
+  "Methodism": "Metodizm bir din.",
   "addict": "U choyga mukkasidan ketgan.",
   "antiseptic": "Bu antiseptik.",
   "beer": "Men pivo ichmayman.",
@@ -8,6 +9,7 @@ VOCAB_TR_STORE('2', '0002', {
   "desire": "Choy ichgim kelyapti.",
   "dissent": "Norozilik bor.",
   "gin": "Jin kuchli ichimlik.",
+  "great deal of propaganda": "Juda ko'p targ'ibot bor edi.",
   "industrious": "U mehnatkash.",
   "institution": "Bu yerda choy ichish qadimiy an'anadir.",
   "lattes": "Men latteni yaxshi ko'raman.",
@@ -17,9 +19,13 @@ VOCAB_TR_STORE('2', '0002', {
   "sobriety": "Hushyorlik muhim.",
   "staggering": "Raqam hayratlanarli.",
   "sweetened by": "Choy asal bilan shirin qilingan.",
+  "tea-aholic": "Men choyga ruju qo'yganman.",
+  "through this tea set": "Ushbu choy servizi orqali qarang.",
+  "tied in with": "Choy tarix bilan bog'liq.",
   "unremarkable": "Kafe hech bir jihati bilan ajralib turmaydi."
  },
  "A2": {
+  "Methodism": "Metodizm Angliyada boshlangan.",
   "addict": "Opam universitetda qahvaga qaram edi.",
   "antiseptic": "Hamshira kesilgan joyimga antiseptik surtdi.",
   "beer": "Kecha ishdan keyin pivo ichdik.",
@@ -27,6 +33,7 @@ VOCAB_TR_STORE('2', '0002', {
   "desire": "Unda sayohat qilishga kuchli istak bor edi.",
   "dissent": "Yig'ilishda biroz norozilik bo'ldi.",
   "gin": "U jin va tonik buyurdi.",
+  "great deal of propaganda": "Ular choy haqida ko'plab targ'ibotni ko'rishdi.",
   "industrious": "Ishchilar juda mehnatkash edi.",
   "institution": "Pab bu qishloqning qadimiy an'anaviy maskani.",
   "lattes": "U har tongda ikkita latte sotib oladi.",
@@ -36,9 +43,13 @@ VOCAB_TR_STORE('2', '0002', {
   "sobriety": "Og'ir yildan so'ng u hushyor hayotni tanladi.",
   "staggering": "Narx hayratlanarli edi.",
   "sweetened by": "Ichimligim shakar bilan shirin qilingan edi.",
+  "tea-aholic": "Dadam choyxo'r odam.",
+  "through this tea set": "Biz tarixni ushbu choy servizi orqali o'rganamiz.",
+  "tied in with": "Uning ishi choy bilan bog'liq.",
   "unremarkable": "Shahar sokin va hech bir jihati bilan ajralib turmasdi."
  },
  "B1": {
+  "Methodism": "Metodizm odamlarni oddiy hayot kechirishga chaqirgan.",
   "addict": "Men biroz choyga ruju qo'yganman, shuning uchun kuniga besh piyola ichaman.",
   "antiseptic": "Infeksiyaning oldini olish uchun yarani antiseptik bilan tozalash kerak.",
   "beer": "O'tmishda suv xavfsiz bo'lmagani uchun odamlar pivo ichishgan.",
@@ -46,6 +57,7 @@ VOCAB_TR_STORE('2', '0002', {
   "desire": "Londonga borganidan keyin uning ingliz tilini o'rganish istagi kuchaydi.",
   "dissent": "Yangi qoida xodimlar orasida norozilik keltirib chiqardi.",
   "gin": "1700-yillarda Londonda ko'p odamlar haddan tashqari ko'p jin ichishgan.",
+  "great deal of propaganda": "O'tmishda ko'plab targ'ibot ishchilarni kamroq spirtli ichimlik ichishga undagan.",
   "industrious": "Qo'shnim mehnatkash, har doim foydali bir ish topib qiladi.",
   "institution": "Tushlikdan keyingi choy – ko'plab sayyohlar tatib ko'rishni istaydigan Britaniya an'anasi.",
   "lattes": "Lattening tarkibida boshqa ko'pchilik qahvalarga qaraganda ko'proq sut bor.",
@@ -55,9 +67,13 @@ VOCAB_TR_STORE('2', '0002', {
   "sobriety": "Choy odamlarga hushyor bo'lishga yordam berdi va ishda ichkilikdan tiyilishga undadi.",
   "staggering": "Britaniyaliklar har kuni hayratlanarli miqdorda choy ichishadi.",
   "sweetened by": "Ko'pchilik gazli ichimliklar ko'p miqdordagi shakar bilan shirinlashtiriladi.",
+  "tea-aholic": "Choyga ruju qo'ygan odam sifatida u doim sumkasida choy paketchalarini olib yuradi.",
+  "through this tea set": "Muzey ushbu choy servizi orqali Britaniyadagi choy tarixini hikoya qiladi.",
+  "tied in with": "Choy tarixi savdo tarixi bilan bog'liq.",
   "unremarkable": "Ovqat oddiy edi, ammo choy a'lo darajada edi."
  },
  "B2": {
+  "Methodism": "Metodizm XVIII asrda ishchilar orasida ommalashgan.",
   "addict": "Sobiq giyohvandlar ko'pincha tuzalishning dastlabki haftalari eng og'iri ekanini aytishadi.",
   "antiseptic": "Ba'zi tarixchilar choyning yengil antiseptik xususiyatlari kasalliklarni kamaytirishga yordam bergan deb hisoblaydi.",
   "beer": "Hunarmandchilik pivosi yosh iste'molchilar orasida tobora ommalashib bormoqda.",
@@ -65,6 +81,7 @@ VOCAB_TR_STORE('2', '0002', {
   "desire": "Iste'molchilar orasida axloqiy yo'l bilan olingan mahsulotlarga intilish ortib bormoqda.",
   "dissent": "Hukumat siyosiy muxolifatni bo'g'ishga uringani uchun tanqid qilinmoqda.",
   "gin": "Jin ajoyib tarzda qayta urfga kirdi, butun mamlakat bo'ylab kichik distillash korxonalari ochilmoqda.",
+  "great deal of propaganda": "Diniy guruhlar choyni hushyorlik ichimligi sifatida targ'ib qiluvchi juda ko'p tashviqot tayyorlagan.",
   "industrious": "Shahar to'quvchilar va savdogarlardan iborat mehnatkash aholisi bilan mashhur edi.",
   "institution": "Bank mamlakatdagi eng qadimiy moliya muassasalaridan biridir.",
   "lattes": "Yosh mutaxassislar har oy lattega hayron qolarli darajada ko'p pul sarflashadi.",
@@ -74,9 +91,13 @@ VOCAB_TR_STORE('2', '0002', {
   "sobriety": "Ichkilikdan tiyilib yurish shaxsiy qat'iyat va kuchli qo'llab-quvvatlash tarmog'ini talab qiladi.",
   "staggering": "Iqtisodiy tanazzulga qaramay kompaniya aqlni shoshiradigan foyda ko'rdi.",
   "sweetened by": "Dorining achchiq ta'mi ozgina sirop bilan shirinlashtirildi.",
+  "tea-aholic": "U bir piyola choysiz ishni boshlay olmagani uchun o'zini choyga ruju qo'ygan deb hazillashadi.",
+  "through this tea set": "Kurator ushbu choy servizi orqali choy qanday qilib odob ramziga aylanganini tushuntirdi.",
+  "tied in with": "Choyning ommabopligi hushyor hayot haqidagi yangi g'oyalar bilan bog'liq edi.",
   "unremarkable": "Oddiy, e'tiborga molik bo'lmagan kundalik odatdek tuyulgan narsaning kutilmaganda boy tarixi bor."
  },
  "C1": {
+  "Methodism": "Metodizm choyni ko'plab ishchilar ichadigan pivo va jinga hurmatli muqobil sifatida targ'ib qilgan.",
   "addict": "Mamlakatning o'zini choyga mukkasidan ketganlar yurti deb bilishi son-sanoqsiz madaniy ishoralar bilan mustahkamlanadi.",
   "antiseptic": "Choy uchun suv qaynatish choyning o'zidan ko'ra ancha kuchliroq antiseptik ta'sir ko'rsatgan bo'lishi mumkin.",
   "beer": "Choy kirib kelishidan oldin aholining katta qismi uchun kuchsiz pivo asosiy ichimlik edi.",
@@ -84,6 +105,7 @@ VOCAB_TR_STORE('2', '0002', {
   "desire": "Jamoatchilikning yangilikka bo'lgan intilishi maxsus qahvaxonalarning ko'payishiga turtki berdi.",
   "dissent": "Qahvaxonalarga norozilik o'chog'i sifatida shubha bilan qaralardi.",
   "gin": "O'n sakkizinchi asrdagi \"jin isitmasi\" deb atalgan davr bir qator cheklovchi qonunlarning qabul qilinishiga sabab bo'ldi.",
+  "great deal of propaganda": "Kuchli tashviqot haddan tashqari ko'p jin ichishda ayblangan ishchilar sinfiga qaratilgan edi.",
   "industrious": "Choy mehnatkash sinflarni uzoq fabrika smenalari davomida tirishqoq saqlaydi, deb hisoblanardi.",
   "institution": "Asrlar davomida choy tanaffusi ish joyidagi deyarli muqaddas an'anaga aylandi.",
   "lattes": "Latte ma'lum bir shahar o'rta sinf turmush tarzining ramziga aylandi.",
@@ -93,9 +115,13 @@ VOCAB_TR_STORE('2', '0002', {
   "sobriety": "Hushyorlik harakati choyni hushyorlikka xizmat qiluvchi foydali muqobil ichimlik sifatida targ'ib qildi.",
   "staggering": "Choy savdosining aql bovar qilmas ko'lami Britaniya iqtisodiyotini ham, uning imperiyasini ham o'zgartirib yubordi.",
   "sweetened by": "Bitim qo'shimcha investitsiya va'dasi bilan yanada jozibador qilindi.",
+  "tea-aholic": "Britaniya ko'pincha choyga ruju qo'ygan xalq deb ta'riflanadi, garchi hozir qahva ham undan qolishmayotgan bo'lsa-da.",
+  "through this tea set": "Ushbu choy servizi orqali tashrif buyuruvchilar qimmatbaho hashamat qanday asta-sekin kundalik ichimlikka aylanganini kuzatishlari mumkin.",
+  "tied in with": "Ichish odatlaridagi o'zgarishlar fabrikalarning o'sishi va hushyor ishchilarga bo'lgan ehtiyoj bilan chambarchas bog'liq edi.",
   "unremarkable": "Binoning e'tiborga molik bo'lmagan tashqi ko'rinishi uning tarixiy jihatdan juda qiziqarli ichki qismini yashirib turadi."
  },
  "C2": {
+  "Methodism": "Tarixchilar metodizmning muvaffaqiyatini ko'plab odamlar tartib va o'zini o'zi intizomga solishga intilgan sanoat Britaniyasidagi ijtimoiy larzalar bilan bog'laydi.",
   "addict": "Britaniyada o'zini choyga ruju qo'ygan deb atash e'tirofdan ko'ra milliy mansublik bilan yengil maqtanishdir.",
   "antiseptic": "Choy beixtiyor antiseptik vazifasini o'tagan, degan faraz ishonarli, biroq uni empirik isbotlash qiyin.",
   "beer": "Milliy ichimlik sifatida pivoning o'rnini choy egallashi ko'pincha hushyorroq ishchi kuchini shakllantirganlikda e'tirof etiladi.",
@@ -103,6 +129,7 @@ VOCAB_TR_STORE('2', '0002', {
   "desire": "Bir vaqtlar faqat elita qondira oladigan ekzotik hashamatga bo'lgan ishtiyoq global savdoning qudratli harakatlantiruvchi kuchiga aylandi.",
   "dissent": "Norozilik demokratiyaga tahdid bo'lish u yoqda tursin, uning hayotiyligining asosiy sharti desa bo'ladi.",
   "gin": "Hogart shafqatsizlarcha masxara qilgan jin ishtiyoqi arzon spirtli ichimliklar va shahar qashshoqligi haqida ibratli saboqdir.",
+  "great deal of propaganda": "Tarixchining ta'kidlashicha, choyni Britaniyaning milliy ichimligiga aylantirishga faqat ta'mi emas, balki kuchli targ'ibot ham yordam bergan.",
   "industrious": "Choy quvvat bergan mehnatkash ishchi obrazi Viktoriya davrining o'zi haqidagi afsonasining asosiy toshiga aylandi.",
   "institution": "Britaniya ijtimoiy hayotiga oddiy bir piyola choy kabi chuqur singib ketgan an'analar kam.",
   "lattes": "\"Latte liberal\" degan masxaraomuz ibora oddiy bir ichimlikka qanday siyosiy ma'no yuklanishi mumkinligini ko'rsatadi.",
@@ -112,9 +139,13 @@ VOCAB_TR_STORE('2', '0002', {
   "sobriety": "Viktoriya davri Britaniyasida hushyorlikka berilgan axloqiy qadr taqvodorlik kabi sanoat intizomi bilan ham bog'liq edi.",
   "staggering": "Iste'mol qilinadigan choyning aql bovar qilmas hajmi unga bo'lgan befarqlik bilangina tenglasha oladi.",
   "sweetened by": "Hatto eng keskin tanqid ham samimiy e'tirof bilan yumshatilgan bo'lsa, xushmuomalalik bilan qabul qilinishi mumkin.",
+  "tea-aholic": "O'zingizni choyga ruju qo'ygan deb atash, aslida unchalik zarari yo'q odatni hazil bilan tan olishning bir usulidir.",
+  "through this tea set": "Ushbu choy servizi orqali ko'rgazma oddiy uy-ro'zg'or buyumi sinf, savdo va dindagi kengroq o'zgarishlarni qanday aks ettirishi haqida o'ylashga undaydi.",
+  "tied in with": "Britaniyada choyning tarqalishi imperiya, din va ijtimoiy sinf bilan bugungi kunda ham o'rganilayotgan yo'llar bilan bog'liq edi.",
   "unremarkable": "Aynan choy ichish britaniyaliklar uchun shu qadar odatiy, e'tiborga molik bo'lmagan hol bo'lgani sababli uning madaniy ahamiyati odatda o'rganilmay qoladi."
  },
  "EX": {
+  "Methodism": "Metodizm o'z izdoshlarini jin o'rniga choy ichishga undagan.",
   "addict": "Yillar davomida har kuni qahva ichib, u kofeinga qaram bo'lib qoldi.",
   "antiseptic": "Hamshira jarohatni bog'lashdan oldin uni antiseptik bilan tozaladi.",
   "beer": "Ko'p odamlar ishdan keyin bir krujka pivo ichishni yoqtiradi.",
@@ -122,6 +153,7 @@ VOCAB_TR_STORE('2', '0002', {
   "desire": "Ishchilar orasida yuqoriroq maoshga bo'lgan intilish kuchayib borardi.",
   "dissent": "Hukumat yangi siyosat yuzasidan kuchayib borayotgan noroziliklarga duch keldi.",
   "gin": "Jin ko'plab kokteyllarda ishlatiladigan mashhur spirtli ichimlik.",
+  "great deal of propaganda": "Odamlarga choy jinga qaraganda foydaliroq ekanini aytadigan ko'plab targ'ibot bor edi.",
   "industrious": "Mehnatkash ishchilar loyihani muddatidan oldin tugatishdi.",
   "institution": "Asrlar davomida pab Britaniyaning o'ziga xos an'anaviy muassasasiga aylangan.",
   "lattes": "U ikkita latte va bir bo'lak tort buyurtma qildi.",
@@ -131,6 +163,9 @@ VOCAB_TR_STORE('2', '0002', {
   "sobriety": "Kampaniya yosh haydovchilarni hushyorlikka, ya'ni ichmaslikka undaydi.",
   "staggering": "Yangi stadionning narxi aql bovar qilmas darajada edi.",
   "sweetened by": "Choy bir qoshiq asal bilan shirin qilingan edi.",
+  "tea-aholic": "Buvim kuniga o'n piyola choy ichadigan haqiqiy choyxo'r.",
+  "through this tea set": "Ushbu choy servizi orqali choy ichish Britaniya jamiyatini qanday o'zgartirganini ko'rishimiz mumkin.",
+  "tied in with": "Choy ichishning ommalashuvi spirtli ichimliklarga qarshi kampaniya bilan bog'liq edi.",
   "unremarkable": "Bino tashqaridan mutlaqo e'tiborga molik ko'rinmasdi."
  }
 });

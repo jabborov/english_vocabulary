@@ -4796,6 +4796,28 @@ VOCAB_EXTRA_STORE('c', {
 "Universitetdan keyin eng yaqin do'st bilan aloqani yo'qotish ajablanarli darajada ko'p uchraydi, lekin ba'zi do'stliklar umrbod davom etadi."
 ]
 },
+"closing the gap": {
+"p": "phrase",
+"ipa": "/ˌkləʊzɪŋ ðə ˈɡæp/",
+"def": "(close the gap) reducing the difference between two people, groups or things",
+"tr": "farqni qisqartirish / tafovutni kamaytirish",
+"lv": [
+"We are closing the gap.",
+"The team is closing the gap on the leaders.",
+"Poorer regions are slowly closing the gap with richer ones.",
+"New schools are closing the gap between city and village children.",
+"The government says it is closing the gap in income between men and women, but progress is slow.",
+"Closing the gap in productivity will require sustained investment rather than short-term promises."
+],
+"uz": [
+"Biz farqni qisqartiryapmiz.",
+"Jamoa yetakchilar bilan farqni qisqartirmoqda.",
+"Kambag'alroq hududlar boyroqlari bilan farqni asta-sekin qisqartirmoqda.",
+"Yangi maktablar shahar va qishloq bolalari o'rtasidagi tafovutni kamaytirmoqda.",
+"Hukumat erkaklar va ayollar daromadi o'rtasidagi farqni qisqartirayotganini aytmoqda, ammo o'zgarish sekin.",
+"Mehnat unumdorligidagi farqni qisqartirish qisqa muddatli va'dalar emas, balki uzluksiz sarmoyani talab qiladi."
+]
+},
 "clothed": {
 "p": "adjective",
 "ipa": "/kləʊðd/",
@@ -8248,6 +8270,28 @@ VOCAB_EXTRA_STORE('c', {
 "Ko'plab sog'liq muammolari yomon uyqu bilan bog'liq.",
 "Politsiya ikki o'g'irlik bir-biri bilan chambarchas bog'liq deb hisoblaydi.",
 "Tadqiqotchilarning ta'kidlashicha, o'smirlar orasida xavotirning ortishi ijtimoiy tarmoqlarning doimiy bosimi bilan bog'liq."
+]
+},
+"connected with": {
+"p": "phrase",
+"ipa": "/kəˈnektɪd wɪð/",
+"def": "related to somebody/something; having a link with somebody/something",
+"tr": "bilan bog'liq / bilan aloqador",
+"lv": [
+"This is connected with tea.",
+"His work is connected with music.",
+"The problem is connected with the weather.",
+"Many old customs are connected with religion.",
+"The rise in prices is closely connected with the shortage of workers.",
+"Researchers are still debating whether the decline is connected with changes in diet or in lifestyle."
+],
+"uz": [
+"Bu choy bilan bog'liq.",
+"Uning ishi musiqa bilan bog'liq.",
+"Muammo ob-havo bilan bog'liq.",
+"Ko'plab eski urf-odatlar din bilan bog'liq.",
+"Narxlarning oshishi ishchilar yetishmasligi bilan chambarchas bog'liq.",
+"Tadqiqotchilar pasayish ovqatlanish yoki turmush tarzidagi o'zgarishlar bilan bog'liqmi, degan masalada hali ham bahslashmoqda."
 ]
 },
 "connecting": {

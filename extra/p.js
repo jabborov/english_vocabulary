@@ -902,6 +902,28 @@ VOCAB_EXTRA_STORE('p', {
 "Hakamning mezbon jamoaga ochiq-oydin tarafkashligi mehmon muxlislarning g'azabini qo'zg'adi."
 ]
 },
+"partially sighted": {
+"p": "adjective",
+"ipa": "/ˌpɑːʃəli ˈsaɪtɪd/",
+"def": "not able to see well, but not completely blind",
+"tr": "ko'rishi qisman zaif / qisman ko'radigan",
+"lv": [
+"He is partially sighted.",
+"My aunt is partially sighted.",
+"Partially sighted people can read large print.",
+"The station has bright yellow lines to help partially sighted passengers.",
+"Being partially sighted, she relies on high-contrast signs to find her way around the city.",
+"Designers increasingly consult partially sighted users, recognising that small changes in lighting and colour can make a huge difference."
+],
+"uz": [
+"U qisman ko'radi.",
+"Xolamning ko'rishi qisman zaif.",
+"Ko'rishi qisman zaif odamlar yirik harflarni o'qiy oladi.",
+"Bekatda ko'rishi qisman zaif yo'lovchilarga yordam berish uchun yorqin sariq chiziqlar bor.",
+"Ko'rishi qisman zaif bo'lgani uchun u shaharda yo'l topishda kontrastli belgilarga tayanadi.",
+"Dizaynerlar yorug'lik va rangdagi kichik o'zgarishlar katta farq qilishini tan olib, ko'rishi qisman zaif foydalanuvchilar bilan tobora ko'proq maslahatlashmoqda."
+]
+},
 "participating": {
 "p": "adjective",
 "ipa": "/pɑːˈtɪsɪpeɪtɪŋ/",

@@ -484,6 +484,28 @@ VOCAB_EXTRA_STORE('l', {
 "Yangi qonunlar har bir uy egasidan mulkini ijaraga berishdan oldin uning asosiy xavfsizlik talablariga javob berishini ta'minlashni talab qiladi."
 ]
 },
+"landmass": {
+"p": "noun",
+"ipa": "/ˈlændmæs/",
+"def": "a large area of land, such as a continent",
+"tr": "quruqlik massivi / katta quruqlik",
+"lv": [
+"Africa is a big landmass.",
+"Australia is a large landmass.",
+"The map shows each landmass in a different colour.",
+"Asia is the largest landmass on Earth.",
+"Millions of years ago, the continents were joined in a single landmass.",
+"Scientists study how the slow movement of each landmass has shaped the climate and wildlife of the planet."
+],
+"uz": [
+"Afrika katta quruqlik.",
+"Avstraliya katta quruqlik massivi.",
+"Xaritada har bir quruqlik boshqa rangda ko'rsatilgan.",
+"Osiyo Yerdagi eng katta quruqlik massividir.",
+"Millionlab yillar oldin qit'alar yagona quruqlik massivida birlashgan edi.",
+"Olimlar har bir quruqlik massivining sekin harakati sayyoramiz iqlimi va yovvoyi tabiatini qanday shakllantirganini o'rganadi."
+]
+},
 "landslip": {
 "p": "noun",
 "ipa": "/ˈlændslɪp/",

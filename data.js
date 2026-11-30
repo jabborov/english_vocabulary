@@ -23,7 +23,13 @@ window.VOCAB_DATA = {
       {w:"mechanise farms",p:"verb phrase",ipa:"/ˈmekənaɪz fɑːmz/",def:"to start using machines to do work on farms instead of people or animals",tr:"fermer xo'jaliklarini mexanizatsiyalashtirmoq",ex:"The government plans to mechanise farms to increase efficiency."},
       {w:"embrace",p:"verb",ipa:"/ɪmˈbreɪs/",def:"to accept an idea, a proposal, etc. with enthusiasm",tr:"qabul qilmoq / quchoq ochmoq",ex:"Many farmers are beginning to embrace new technology."},
       {w:"combat",p:"verb",ipa:"/ˈkɒmbæt/",def:"to stop something unpleasant or harmful from happening or from getting worse",tr:"kurashmoq / qarshi kurash olib bormoq",ex:"New irrigation methods help combat the effects of drought."},
-      {w:"trick question",p:"noun phrase",ipa:"/trɪk ˈkwestʃən/",def:"a question that seems easy but has a hidden difficulty, so people often answer it wrongly",tr:"hiyla-nayrangli savol",ex:"That was a trick question, since both answers were technically correct."}
+      {w:"trick question",p:"noun phrase",ipa:"/trɪk ˈkwestʃən/",def:"a question that seems easy but has a hidden difficulty, so people often answer it wrongly",tr:"hiyla-nayrangli savol",ex:"That was a trick question, since both answers were technically correct."},
+      {w:"diet",p:"noun",ipa:"/ˈdaɪət/",def:"the food that a person, an animal or a community usually eats",tr:"ovqatlanish / ratsion / taomnoma",ex:"Maize is the most important part of the diet in many African countries."},
+      {w:"food secure",p:"adjective",ipa:"/ˌfuːd sɪˈkjʊə(r)/",def:"(of a country, community or person) always having enough safe, healthy and affordable food",tr:"oziq-ovqat bilan ta'minlangan",ex:"The minister said the country could become food secure if farmers had better tools."},
+      {w:"priority",p:"noun",ipa:"/praɪˈɒrəti/",def:"something that you think is more important than other things and should be dealt with first",tr:"ustuvor vazifa / birinchi navbatdagi masala",ex:"Feeding its own people has become the government's top priority."},
+      {w:"essentially",p:"adverb",ipa:"/ɪˈsenʃəli/",def:"used when you are mentioning the most important or basic aspect of somebody/something",tr:"aslida / mohiyatan / asosan",ex:"Maize and corn are essentially the same crop."},
+      {w:"continent",p:"noun",ipa:"/ˈkɒntɪnənt/",def:"one of the large land masses of the earth such as Europe, Asia or Africa",tr:"qit'a",ex:"Africa is a huge continent with enough land to feed all its people."},
+      {w:"catching up",p:"phrasal verb",ipa:"/ˌkætʃɪŋ ˈʌp/",def:"(catch up) reaching the same level or standard as somebody/something that was better or more advanced",tr:"yetib olish / quvib yetish",ex:"African farmers are catching up with farmers in richer countries."}
     ]
   },
   "0002": {
@@ -47,7 +53,12 @@ window.VOCAB_DATA = {
       {w:"cappuccinos",p:"noun",ipa:"/ˌkæpuˈtʃiːnəʊz/",def:"(plural of cappuccino) cups of coffee made with hot milk and a layer of milk foam on top",tr:"kapuchinolar",ex:"The café is famous for its creamy cappuccinos."},
       {w:"lattes",p:"noun",ipa:"/ˈlɑːteɪz/",def:"(plural of latte) drinks made from espresso coffee and a lot of hot milk",tr:"lattelar",ex:"She ordered two lattes and a slice of cake."},
       {w:"staggering",p:"adjective",ipa:"/ˈstæɡərɪŋ/",def:"so great, shocking or surprising that it is difficult to believe",tr:"hayratlanarli darajada katta",ex:"The cost of the new stadium was staggering."},
-      {w:"antiseptic",p:"noun",ipa:"/ˌæntɪˈseptɪk/",def:"a substance that helps to prevent infection in wounds by killing bacteria",tr:"antiseptik",ex:"The nurse cleaned the wound with antiseptic before bandaging it."}
+      {w:"antiseptic",p:"noun",ipa:"/ˌæntɪˈseptɪk/",def:"a substance that helps to prevent infection in wounds by killing bacteria",tr:"antiseptik",ex:"The nurse cleaned the wound with antiseptic before bandaging it."},
+      {w:"through this tea set",p:"phrase",ipa:"/θruː ðɪs ˈtiː set/",def:"(here) by looking at this tea set (a matching teapot, cups and saucers) and the story it tells",tr:"ushbu choy servizi orqali",ex:"Through this tea set, we can see how tea drinking changed British society."},
+      {w:"tea-aholic",p:"noun",ipa:"/ˌtiː əˈhɒlɪk/",def:"(informal, humorous) a person who drinks a lot of tea and finds it hard to stop",tr:"choyga ruju qo'ygan odam / choyxo'r",ex:"My grandmother is a real tea-aholic who drinks ten cups a day."},
+      {w:"great deal of propaganda",p:"phrase",ipa:"/ˌɡreɪt ˌdiːl əv ˌprɒpəˈɡændə/",def:"a large amount of information or ideas, often exaggerated or one-sided, spread to make people think or behave in a particular way",tr:"ko'plab targ'ibot / kuchli tashviqot",ex:"There was a great deal of propaganda telling people that tea was better for them than gin."},
+      {w:"tied in with",p:"phrasal verb",ipa:"/ˌtaɪd ˈɪn wɪð/",def:"(tie in with) closely connected with something; matching or agreeing with something",tr:"bilan bog'liq / bilan bog'langan",ex:"The rise of tea drinking was tied in with the campaign against alcohol."},
+      {w:"Methodism",p:"noun",ipa:"/ˈmeθədɪzəm/",def:"a Protestant Christian movement that began in England in the 18th century and encouraged a simple, sober life, including drinking tea instead of alcohol",tr:"metodizm (protestant xristian oqimi)",ex:"Methodism encouraged its followers to drink tea instead of gin."}
     ]
   },
   "0003": {
@@ -79,7 +90,8 @@ window.VOCAB_DATA = {
       {w:"bizarre",p:"adjective",ipa:"/bɪˈzɑː/",def:"very strange or unusual",tr:"g'alati",ex:"Some of the rhyming slang terms sound completely bizarre at first."},
       {w:"here",p:"adverb",ipa:"/hɪə/",def:"in, at or to this position or place; at this point",tr:"bu yerda",ex:"Here, the dialect developed its own unique character."},
       {w:"sense of identity",p:"noun phrase",ipa:"/sens əv aɪˈdentəti/",def:"a feeling of knowing who you are and where you belong",tr:"o'ziga xoslik hissi",ex:"The dialect gives East Enders a strong sense of identity."},
-      {w:"delivering its services",p:"verb phrase",ipa:"/dɪˈlɪvərɪŋ ɪts ˈsɜːvɪsɪz/",def:"providing the services that an organization offers to people",tr:"o'z xizmatlarini ko'rsatmoqda",ex:"The museum focuses on delivering its services to the local community."}
+      {w:"delivering its services",p:"verb phrase",ipa:"/dɪˈlɪvərɪŋ ɪts ˈsɜːvɪsɪz/",def:"providing the services that an organization offers to people",tr:"o'z xizmatlarini ko'rsatmoqda",ex:"The museum focuses on delivering its services to the local community."},
+      {w:"pin",p:"noun",ipa:"/pɪn/",def:"a short thin piece of stiff wire with a sharp point at one end and a round head at the other, used for fastening things together",tr:"to'g'nag'ich / bulavka",ex:"He wore a small pin with the London Underground symbol on his jacket."}
     ]
   },
   "0004": {
@@ -106,7 +118,10 @@ window.VOCAB_DATA = {
       {w:"take for granted",p:"idiom",ipa:"/teɪk fɔː ˈɡrɑːntɪd/",def:"to be so used to something that you do not recognize its true value any more",tr:"e'tiborsiz qoldirmoq / oddiy narsadek qabul qilmoq",ex:"It's easy to take the convenience of public transport for granted until it suddenly breaks down."},
       {w:"stomach",p:"verb",ipa:"/ˈstʌmək/",def:"(usually in negatives or questions) to accept or put up with something unpleasant",tr:"chidamoq (fe'l ma'nosida)",ex:"Not everyone can stomach the discomfort of being squashed into a packed carriage every single morning."},
       {w:"vary",p:"verb",ipa:"/ˈveəri/",def:"to be different from each other; to change according to the situation",tr:"farq qilmoq / o'zgarib turmoq",ex:"Waiting times can vary considerably depending on the time of day and which line you're using."},
-      {w:"properly",p:"adverb",ipa:"/ˈprɒpəli/",def:"in a way that is correct or appropriate",tr:"to'g'ri ravishda / yetarlicha",ex:"It's rare to get a seat and actually sit down properly during the morning rush."}
+      {w:"properly",p:"adverb",ipa:"/ˈprɒpəli/",def:"in a way that is correct or appropriate",tr:"to'g'ri ravishda / yetarlicha",ex:"It's rare to get a seat and actually sit down properly during the morning rush."},
+      {w:"carriage",p:"noun",ipa:"/ˈkærɪdʒ/",def:"a separate section of a train for carrying passengers",tr:"vagon",ex:"In the rush hour, every carriage on the Tube is full of commuters."},
+      {w:"visually impaired",p:"adjective",ipa:"/ˌvɪʒuəli ɪmˈpeəd/",def:"not able to see well, or not able to see at all",tr:"ko'rishi zaif / ko'zi ojiz",ex:"Visually impaired passengers rely on the announcements to know which station they are at."},
+      {w:"soundtrack",p:"noun",ipa:"/ˈsaʊndtræk/",def:"(here) the sounds that are always heard in the background of a place; also, the music used in a film",tr:"fon ovozi / saundtrek",ex:"The rumble of trains is the soundtrack of daily life on the Tube."}
     ]
   },
   "0005": {
