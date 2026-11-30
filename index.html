@@ -36,6 +36,7 @@
     --accent-dim: #7A6435;
     --shadow: rgba(0,0,0,0.35);
     --tg: #2AABEE;
+    --star: #FFC53D;
     --tg-bg: rgba(42,171,238,0.10);
     --tg-line: rgba(42,171,238,0.45);
   }
@@ -49,6 +50,7 @@
     --accent-dim: #E7D2AC;
     --shadow: rgba(32,29,24,0.08);
     --tg: #1C8AC4;
+    --star: #D99A00;
     --tg-bg: rgba(34,158,217,0.09);
     --tg-line: rgba(34,158,217,0.45);
   }
@@ -150,6 +152,18 @@
   .topic-count{ font-family:'JetBrains Mono',monospace; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
   .topic-card p{ color: var(--muted); font-size: 14.5px; margin-bottom: 12px; }
   .topic-open{ font-size: 13.5px; color: var(--accent); font-family:'JetBrains Mono',monospace; }
+  /* Completed topics: star next to the topic number; a completed card fades (the star stays clear) */
+  .topic-star{
+    align-self: center; border: none; background: none; cursor: pointer; padding: 0 2px;
+    font-size: 18px; line-height: 1; color: var(--muted); transition: color .15s ease, transform .15s ease;
+  }
+  .topic-star:hover{ color: var(--star); transform: scale(1.15); }
+  .topic-star:focus-visible{ outline: 2px solid var(--star); outline-offset: 2px; border-radius: 4px; }
+  .topic-card.done .topic-star{ color: var(--star); }
+  .topic-card.done .topic-number, .topic-card.done h2, .topic-card.done .topic-count,
+  .topic-card.done p, .topic-card.done .topic-open{ opacity: .4; transition: opacity .15s ease; }
+  .topic-card.done:hover .topic-number, .topic-card.done:hover h2, .topic-card.done:hover .topic-count,
+  .topic-card.done:hover p, .topic-card.done:hover .topic-open{ opacity: .7; }
 
   .notes{ margin-top: 48px; padding-top: 40px; border-top: 1px solid var(--line); }
   .notes h3{ font-size: 16px; margin-bottom: 14px; }
@@ -265,6 +279,27 @@
   }
 
   const list = document.getElementById('topic-list');
+  // Completed topics: saved in "vocab-done" as ids like "2:0001" (Part 2) / "1:0001" (Part 1).
+  function loadDone(){
+    try{ const v = JSON.parse(localStorage.getItem('vocab-done') || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; }
+  }
+  function saveDone(ids){ try{ localStorage.setItem('vocab-done', JSON.stringify(ids)); }catch(e){} }
+  function setStar(card, done){
+    const b = card.querySelector('.topic-star');
+    card.classList.toggle('done', done);
+    b.textContent = done ? '★' : '☆';
+    b.setAttribute('aria-pressed', String(done));
+    b.title = done ? 'Completed — click to undo' : 'Mark this topic as completed';
+  }
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.topic-star');
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();          // the star does not open the topic
+    const card = b.closest('.topic-card'), id = card.dataset.done;
+    const ids = loadDone().filter(x => x !== id), done = !card.classList.contains('done');
+    if(done) ids.push(id);
+    saveDone(ids); setStar(card, done);
+  });
   function renderTopics(){
     const topics = PARTS[part];
     list.innerHTML = '';
@@ -272,14 +307,17 @@
       list.innerHTML = `<div class="empty-part">No topics in Part ${part} yet.</div>`;
       return;
     }
+    const done = new Set(loadDone());
     Object.keys(topics).forEach(key => {
       const t = topics[key];
       const a = document.createElement('a');
       a.className = 'topic-card';
       a.href = `topic.html?topic=${key}${part === '1' ? '&part=1' : ''}`;
+      a.dataset.done = part + ':' + key;
       a.innerHTML = `
         <div class="topic-top">
           <div class="topic-name">
+            <button class="topic-star" type="button" aria-label="Completed: ${key} ${t.title}"></button>
             <span class="topic-number mono">${key}</span>
             <h2>${t.title}</h2>
           </div>
@@ -288,6 +326,7 @@
         <p>${t.desc}</p>
         <span class="topic-open">Open reference →</span>
       `;
+      setStar(a, done.has(a.dataset.done));
       list.appendChild(a);
     });
   }

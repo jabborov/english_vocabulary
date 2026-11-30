@@ -1144,5 +1144,102 @@ async function load(url, setup){
     }
   }
 
+  // ---- Topic completion star (main page): ☆ next to the topic number; ★ = completed, the card fades; click again to undo ----
+  { delete store['vocab-done']; store['vocab-part'] = '2';
+    w = await load('index.html');
+    let d = w.document;
+    const cards = () => [...d.querySelectorAll('#topic-list .topic-card')];
+    const star = c => c.querySelector('.topic-star');
+    const isDone = c => c.classList.contains('done');
+    // every topic card has a star button first in its top-left name block, before the number; nothing completed yet
+    assert.strictEqual(cards().length, 106);
+    for (const c of cards()) {
+      const b = star(c), key = c.querySelector('.topic-number').textContent;
+      assert.ok(b && b.tagName === 'BUTTON' && b.type === 'button', key + ': star button');
+      assert.strictEqual(c.querySelector('.topic-name').firstElementChild, b, key + ': star before the number');
+      assert.strictEqual(b.nextElementSibling.className, 'topic-number mono');
+      assert.strictEqual(b.textContent, '☆');
+      assert.strictEqual(b.getAttribute('aria-pressed'), 'false');
+      assert.strictEqual(b.title, 'Mark this topic as completed');
+      assert.ok(b.getAttribute('aria-label').startsWith('Completed: ' + key + ' '));
+      assert.strictEqual(c.dataset.done, '2:' + key);
+      assert.ok(!isDone(c));
+    }
+    // the rest of the card is unchanged: link, number, title, word count, description
+    { const c = cards()[0], t = w.VOCAB_DATA['0001'];
+      assert.strictEqual(c.getAttribute('href'), 'topic.html?topic=0001');
+      assert.strictEqual(c.querySelector('h2').textContent, t.title);
+      assert.strictEqual(c.querySelector('.topic-count').textContent, t.words.length + ' words');
+      assert.strictEqual(c.querySelector('p').textContent, t.desc); }
+    // click: completed, saved; the click does not open the topic
+    const c2 = cards()[1];
+    const notCancelled = star(c2).dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+    assert.ok(!notCancelled, 'the star click does not follow the topic link');
+    assert.ok(isDone(c2));
+    assert.strictEqual(star(c2).textContent, '★');
+    assert.strictEqual(star(c2).getAttribute('aria-pressed'), 'true');
+    assert.strictEqual(star(c2).title, 'Completed — click to undo');
+    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['2:0002']);
+    assert.deepStrictEqual(cards().filter(isDone).map(c => c.dataset.done), ['2:0002'], 'only that topic');
+    star(cards()[5]).click();
+    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['2:0002', '2:0006']);
+    // styles: gold star in both themes, faded card text (not the star), hover, keyboard focus
+    const css = [...d.querySelectorAll('style')].map(x => x.textContent).join('\n');
+    const rule = sel => { const i = css.indexOf(sel + '{'); assert.ok(i >= 0, 'style ' + sel); return css.slice(i, css.indexOf('}', i)); };
+    assert.ok(rule(':root,\n  [data-theme="dark"]').includes('--star:') && rule('[data-theme="light"]').includes('--star:'), '--star in both themes');
+    assert.ok(rule('.topic-card.done .topic-star').includes('color: var(--star)'), 'completed star changes colour');
+    assert.ok(rule('.topic-star').includes('color: var(--muted)'), 'open star is grey');
+    { const i = css.indexOf('.topic-card.done .topic-number, .topic-card.done h2, .topic-card.done .topic-count,');
+      assert.ok(i >= 0);
+      const r = css.slice(i, css.indexOf('}', i));
+      assert.ok(r.includes('.topic-card.done p, .topic-card.done .topic-open{') && r.includes('opacity: .4'), 'completed card text fades');
+      assert.ok(!r.includes('topic-star'), 'the star itself does not fade');
+      assert.ok(!/\.topic-card\.done\s*\{[^}]*opacity/.test(css), 'not the whole card (the star stays clear)'); }
+    assert.ok(css.includes('.topic-star:hover{') && css.includes('.topic-star:focus-visible{'));
+    // reload: still completed
+    w = await load('index.html'); d = w.document;
+    assert.deepStrictEqual(cards().filter(isDone).map(c => c.dataset.done), ['2:0002', '2:0006'], 'saved after reload');
+    assert.ok(cards().filter(isDone).every(c => star(c).textContent === '★'));
+    // Part 1 is separate: its 0002 is not completed; completing it does not touch Part 2
+    d.querySelector('.part-btn[data-part="1"]').click();
+    assert.strictEqual(cards().length, 508);
+    assert.strictEqual(cards().filter(isDone).length, 0, 'Part 1: nothing completed');
+    assert.strictEqual(cards()[1].dataset.done, '1:0002');
+    star(cards()[1]).click();
+    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['2:0002', '2:0006', '1:0002']);
+    d.querySelector('.part-btn[data-part="2"]').click();
+    assert.deepStrictEqual(cards().filter(isDone).map(c => c.dataset.done), ['2:0002', '2:0006']);
+    // undo: click again
+    star(cards()[1]).click();
+    assert.ok(!isDone(cards()[1]));
+    assert.strictEqual(star(cards()[1]).textContent, '☆');
+    assert.strictEqual(star(cards()[1]).getAttribute('aria-pressed'), 'false');
+    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['2:0006', '1:0002']);
+    // a completed topic still opens normally (only the star is special)
+    { const c = cards()[5];
+      // the click must reach the document not yet cancelled (a star click is cancelled and stopped); cancel it there
+      // only to stop the real navigation in the test
+      let seen = null;
+      d.addEventListener('click', e => { seen = !e.defaultPrevented; e.preventDefault(); }, { once: true });
+      c.querySelector('h2').dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true }));
+      assert.strictEqual(seen, true, 'clicking the card text follows the topic link');
+      assert.ok(isDone(c), 'clicking the card does not change the mark'); }
+    // broken or missing saved value: no error, nothing completed
+    store['vocab-done'] = 'not json';
+    w = await load('index.html'); d = w.document;
+    assert.strictEqual(cards().filter(isDone).length, 0);
+    star(cards()[0]).click();
+    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['2:0001']);
+    // the star is only on the main page
+    const tp = await load('topic.html?topic=0001');
+    assert.ok(!tp.document.querySelector('.topic-star'));
+    // README (Node only): the feature line
+    if (typeof require === 'function') {
+      const md = require('fs').readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+      assert.ok(md.includes('- ⭐ **Completed topics:** press the ☆ star next to a topic number on the main page'));
+    }
+    delete store['vocab-done'];
+  }
+
   console.log('ALL TESTS PASSED');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });
