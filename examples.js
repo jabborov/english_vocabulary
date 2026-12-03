@@ -25541,5 +25541,1017 @@ window.VOCAB_EXAMPLES = {
       "Unlike a newspaper, an online feed never reaches an endpoint, which makes it hard to stop.",
       "Designers deliberately removed any natural endpoint from the feed, knowing that users who never reach the bottom of the page stay online much longer."
     ]
+  },
+  "0107": {
+    "beseech": [
+      "I beseech you, help me.",
+      "The king's servant beseeched him to stay.",
+      "In old stories, people often beseech their gods.",
+      "\"Beseech\" is a word you mostly find in old books and plays.",
+      "Few modern speakers would beseech anyone; they would simply plead or beg.",
+      "The verb \"beseech\" survives mainly in prayers and period dramas, a relic of a more formal age."
+    ],
+    "whence": [
+      "Whence is an old word.",
+      "Whence means \"from where\".",
+      "Shakespeare often used the word whence.",
+      "We now say \"where from\" instead of \"whence\".",
+      "Words like whence and whither have almost vanished from everyday English.",
+      "Linguists ask whence such words came and why they eventually fell out of use."
+    ],
+    "thou": [
+      "Thou is an old word for you.",
+      "\"Thou art\" means \"you are\".",
+      "You can still find thou in old prayers.",
+      "People stopped using thou several hundred years ago.",
+      "The pronoun thou was once used for friends, family and people of lower rank.",
+      "The disappearance of thou left English with a single word, you, for both singular and plural address."
+    ],
+    "in use": [
+      "This word is in use.",
+      "Is this room in use?",
+      "The word \"two\" has been in use for thousands of years.",
+      "Many words that were in use in Shakespeare's time sound strange now.",
+      "Researchers checked which words have stayed in use for the longest time.",
+      "A word may remain in use for millennia if speakers rely on it constantly in everyday conversation."
+    ],
+    "any longer": [
+      "I can't wait any longer.",
+      "He doesn't live here any longer.",
+      "We don't use that old word any longer.",
+      "Most people don't write letters by hand any longer.",
+      "Many words that our grandparents used are not heard any longer.",
+      "Once a word is not taught to children any longer, its disappearance from the language becomes almost inevitable."
+    ],
+    "evolution": [
+      "Languages change by evolution.",
+      "We read about the evolution of English.",
+      "The evolution of a language is very slow.",
+      "Darwin's theory of evolution explains how animals change.",
+      "Some researchers compare the evolution of words to the evolution of species.",
+      "Computer models now allow linguists to trace the evolution of vocabulary across dozens of related languages."
+    ],
+    "gradual": [
+      "It was a gradual change.",
+      "There has been a gradual rise in prices.",
+      "Language change is usually gradual.",
+      "The gradual loss of a word can take hundreds of years.",
+      "Speakers rarely notice the gradual shift in their own vocabulary.",
+      "Because the change is so gradual, each generation believes it speaks the language exactly as its parents did."
+    ],
+    "pronoun": [
+      "\"She\" is a pronoun.",
+      "\"I\" and \"we\" are pronouns.",
+      "Use a pronoun so you don't repeat the name.",
+      "Pronouns like \"I\" and \"who\" change very slowly over time.",
+      "The study found that common pronouns are among the oldest words in the language.",
+      "Pronouns are used so frequently that they resist change far better than most nouns and adjectives."
+    ],
+    "extinct": [
+      "Dinosaurs are extinct.",
+      "That animal is now extinct.",
+      "Some old words are already extinct.",
+      "Researchers predicted which words are likely to become extinct.",
+      "Like species, words can become extinct when they are no longer passed on.",
+      "Scholars try to revive extinct words, but without everyday speakers they rarely return to common use."
+    ],
+    "prior": [
+      "I have a prior meeting.",
+      "No prior knowledge is needed.",
+      "Prior to this, I lived in London.",
+      "The word was common prior to the invention of printing.",
+      "Prior studies had suggested that words change at a steady rate.",
+      "Without prior records of spoken language, linguists must reconstruct earlier forms from written texts."
+    ],
+    "sometime": [
+      "Call me sometime.",
+      "Let's meet sometime next week.",
+      "I want to visit London sometime.",
+      "The word fell out of use sometime in the 1700s.",
+      "Researchers believe some common words will disappear sometime in the next thousand years.",
+      "Nobody can say exactly when, but sometime in the coming centuries today's slang will sound as odd as \"beseech\"."
+    ],
+    "frequency": [
+      "Check the frequency of this word.",
+      "Buses run with high frequency here.",
+      "Short words often have a high frequency.",
+      "Words with a low frequency change more quickly.",
+      "The researchers measured the frequency of each word in everyday speech.",
+      "High-frequency words such as \"I\", \"two\" and \"who\" appear to be the most resistant to change over time."
+    ],
+    "retain": [
+      "Retain your ticket.",
+      "She retained her old name.",
+      "Some words retain their old meaning.",
+      "The language has retained many words from Old English.",
+      "Frequently used words retain their sound and spelling far longer than rare ones.",
+      "By retaining a handful of ancient forms, modern English still carries traces of the language spoken a thousand years ago."
+    ],
+    "squeeze": [
+      "Squeeze the orange.",
+      "Don't squeeze the cat!",
+      "Big shops squeeze out small ones.",
+      "A new word may squeeze out an older word with the same meaning.",
+      "Over time, \"you\" squeezed \"thou\" out of everyday speech.",
+      "When two words compete for the same meaning, the more popular one usually squeezes the other into obscurity."
+    ]
+  },
+  "0108": {
+    "eat up": [
+      "Eat up your dinner.",
+      "The kids ate up all the cake.",
+      "When I'm worried, I eat up a whole bag of crisps.",
+      "Families are cutting down on luxuries but eating up cheap treats.",
+      "During the slowdown, shoppers ate up chocolate and biscuits as never before.",
+      "Even as households slashed spending elsewhere, they continued to eat up inexpensive comfort food at record rates."
+    ],
+    "management": [
+      "She works in management.",
+      "The management made a decision.",
+      "Money management is hard for some families.",
+      "The management of the shop decided to cut prices.",
+      "Careful household management helped many families survive the slowdown.",
+      "Senior management responded to falling sales by cutting costs rather than investing in new products."
+    ],
+    "household": [
+      "My household is small.",
+      "There are four people in our household.",
+      "Food is the biggest cost for many households.",
+      "Many households are spending less on holidays this year.",
+      "Rising energy bills have put pressure on household budgets.",
+      "Surveys suggest that households on lower incomes are hit hardest when the economy slows down."
+    ],
+    "slowdown": [
+      "There is a slowdown.",
+      "Shops are worried about the slowdown.",
+      "The slowdown means fewer jobs.",
+      "An economic slowdown changes the way people shop.",
+      "Retailers have felt the effects of the slowdown in sales.",
+      "Economists warned that the slowdown could turn into a full recession if consumer spending kept falling."
+    ],
+    "slump": [
+      "Sales are in a slump.",
+      "House prices slumped last year.",
+      "The car industry is in a slump.",
+      "There was a slump in sales of new cars.",
+      "Many small firms closed during the economic slump.",
+      "Despite the slump, sales of cheap snacks rose, showing how people seek small comforts in hard times."
+    ],
+    "crunch": [
+      "It was a money crunch.",
+      "Banks felt the crunch.",
+      "The credit crunch hit many families.",
+      "During the crunch, people looked for cheaper food.",
+      "The financial crunch forced households to rethink their spending.",
+      "The credit crunch of 2008 changed shopping habits, pushing consumers towards discount stores and own-brand goods."
+    ],
+    "munch": [
+      "He munched an apple.",
+      "She munches crisps all day.",
+      "We munched popcorn at home.",
+      "More people are munching snacks in front of the TV.",
+      "Instead of eating out, families munch on takeaways at home.",
+      "Shoppers who can no longer afford holidays seem happy to munch their way through cheap biscuits and sweets."
+    ],
+    "beat": [
+      "We beat them 3-1.",
+      "She beat me in the race.",
+      "How can we beat high prices?",
+      "Some shops have beaten the slump by cutting prices.",
+      "Cheap food brands beat their expensive rivals during the crunch.",
+      "Retailers that offered real value managed to beat the downturn while luxury brands struggled."
+    ],
+    "retailer": [
+      "He is a retailer.",
+      "This retailer sells shoes.",
+      "Big retailers have lower prices.",
+      "Many retailers are offering discounts this winter.",
+      "Clothing retailers have suffered as shoppers cut back.",
+      "Supermarkets were among the few retailers to report growth while the rest of the high street struggled."
+    ],
+    "attraction": [
+      "The park is a big attraction.",
+      "What is the attraction of this shop?",
+      "Low prices are the main attraction.",
+      "The attraction of eating at home is that it costs less.",
+      "For many families, the attraction of a cheap treat is hard to resist.",
+      "Part of the attraction of chocolate during a recession is that it offers a small luxury at an affordable price."
+    ],
+    "firm": [
+      "He works for a big firm.",
+      "My father has a small firm.",
+      "The firm sells food online.",
+      "Many firms have cut jobs this year.",
+      "Food firms reported strong profits during the economic crunch.",
+      "Analysts noted that firms selling cheap everyday goods were best placed to survive the downturn."
+    ],
+    "airline": [
+      "Which airline did you use?",
+      "The airline lost my bag.",
+      "Cheap airlines are popular.",
+      "The airline cut ticket prices to attract customers.",
+      "Several airlines reported falling profits as people stayed at home.",
+      "While airlines and car makers struggled, food companies enjoyed rising sales during the slowdown."
+    ],
+    "growth": [
+      "There is growth in sales.",
+      "The town saw fast growth.",
+      "Economic growth is slow this year.",
+      "Chocolate sales showed growth despite the crunch.",
+      "The company reported growth of five percent in the last quarter.",
+      "Economic growth has stalled, yet some food firms have achieved surprising growth by selling affordable treats."
+    ],
+    "slimme down": [
+      "My budget slimme down.",
+      "The shop's staff slimme down this year.",
+      "Families slimme down their shopping lists.",
+      "Many firms slimme down to save money in the slump.",
+      "People slimme down their spending but not their eating.",
+      "While household budgets slimme down during the slowdown, people's waistlines seemed to move in the opposite direction."
+    ],
+    "waistline": [
+      "Watch your waistline!",
+      "My waistline is getting bigger.",
+      "Too many sweets are bad for your waistline.",
+      "People's waistlines grow when they eat more and move less.",
+      "The recession may be good for savings but bad for waistlines.",
+      "Doctors warned that the trend towards cheap, fatty food could have lasting consequences for the nation's waistline."
+    ],
+    "more often than not": [
+      "More often than not, I walk to work.",
+      "More often than not, she is late.",
+      "More often than not, we eat at home now.",
+      "More often than not, cheap food is also less healthy.",
+      "More often than not, shoppers buy a treat even when they are saving money.",
+      "More often than not, the people hit hardest by an economic slowdown are those who were already struggling."
+    ],
+    "skinny": [
+      "He is very skinny.",
+      "The skinny dog was hungry.",
+      "She was skinny as a child.",
+      "You don't have to be skinny to be healthy.",
+      "In the past, poor people were usually skinny because they had little food.",
+      "Strangely, in rich western countries it is often the wealthy who are skinny and the poor who are overweight."
+    ],
+    "poverty": [
+      "They live in poverty.",
+      "Poverty is a big problem.",
+      "Many children grow up in poverty.",
+      "The slowdown has pushed more families into poverty.",
+      "Poverty often means people cannot afford fresh fruit and vegetables.",
+      "Researchers have found a strong link between poverty and obesity in many developed countries."
+    ],
+    "poorer": [
+      "We are poorer now.",
+      "Poorer people need help.",
+      "Poorer families spend more on food.",
+      "Poorer areas often have fewer fresh food shops.",
+      "In the west, poorer people are more likely to be overweight.",
+      "As the slowdown deepens, the gap between richer and poorer households in diet and health is widening."
+    ],
+    "fatter": [
+      "My cat is fatter now.",
+      "He got fatter in winter.",
+      "Junk food can make you fatter.",
+      "People are getting fatter because they eat more snacks.",
+      "Poorer people in rich countries tend to be fatter than richer people.",
+      "It seems strange that as people grow poorer during a slowdown, they also tend to grow fatter."
+    ],
+    "strangely": [
+      "He was acting strangely.",
+      "Strangely, nobody came.",
+      "Strangely, sales of chocolate went up.",
+      "Strangely, the poorest people are often the most overweight.",
+      "Strangely enough, some shops did better during the slump than before it.",
+      "Strangely, the same economic pressures that shrink our wallets seem to expand our waistlines."
+    ],
+    "western": [
+      "I like western food.",
+      "She lives in a western country.",
+      "Western shops sell a lot of snacks.",
+      "Western diets often contain too much sugar and fat.",
+      "Obesity rates in western countries have risen sharply in recent decades.",
+      "In much of the western world, cheap processed food has made overeating easier for those on low incomes."
+    ]
+  },
+  "0109": {
+    "groom": [
+      "Cats groom their fur.",
+      "The monkey grooms its baby.",
+      "Animals often groom their partners.",
+      "After mating, the voles spent hours grooming each other.",
+      "Grooming is a social behaviour that strengthens bonds between animals.",
+      "Researchers measured how often the voles groomed one another as a sign of attachment."
+    ],
+    "neuroscience": [
+      "She studies neuroscience.",
+      "Neuroscience is about the brain.",
+      "He wants to work in neuroscience.",
+      "Modern neuroscience studies the chemistry of love.",
+      "Advances in neuroscience have revealed which brain chemicals are involved in bonding.",
+      "Neuroscience may one day explain feelings that poets have described for thousands of years."
+    ],
+    "prairie vole": [
+      "This is a prairie vole.",
+      "A prairie vole is very small.",
+      "Prairie voles live in North America.",
+      "Scientists study prairie voles to learn about bonding.",
+      "Unlike most rodents, prairie voles form lifelong partnerships.",
+      "Because prairie voles are monogamous, they have become a model for studying the biology of love."
+    ],
+    "prairie": [
+      "The prairie is flat.",
+      "We drove across the prairie.",
+      "Many small animals live on the prairie.",
+      "The prairie stretches for hundreds of kilometres.",
+      "Much of the original prairie has been turned into farmland.",
+      "The wide, open prairie gives voles plenty of grass to hide in and feed on."
+    ],
+    "vole": [
+      "A vole is small.",
+      "The vole eats grass.",
+      "The cat caught a vole in the field.",
+      "Voles look a bit like mice but have shorter tails.",
+      "Some species of vole stay with the same partner for life.",
+      "The behaviour of this tiny vole has taught scientists a surprising amount about human relationships."
+    ],
+    "grassy": [
+      "The field is grassy.",
+      "We sat on a grassy hill.",
+      "The children played in a grassy park.",
+      "Prairie voles prefer open, grassy areas.",
+      "The grassy plains of North America are home to many small mammals.",
+      "As grassy habitats disappear, the animals that depend on them are forced to move or die out."
+    ],
+    "surge": [
+      "I felt a surge of joy.",
+      "There was a surge in prices.",
+      "She felt a surge of love for her baby.",
+      "A hug can cause a surge of oxytocin in the brain.",
+      "The study recorded a surge in bonding hormones after the voles mated.",
+      "That sudden surge of chemicals may explain the overwhelming feelings of early romance."
+    ],
+    "compound": [
+      "Water is a compound.",
+      "This compound is new.",
+      "Salt is a chemical compound.",
+      "The drug is based on a natural compound in the brain.",
+      "Researchers hope the compound could help people with social difficulties.",
+      "If the compound works in humans, it could raise serious ethical questions about controlling love."
+    ],
+    "lifelong": [
+      "They are lifelong friends.",
+      "It was a lifelong dream.",
+      "She has a lifelong love of music.",
+      "Few animals form lifelong partnerships.",
+      "Prairie voles are unusual because they choose a lifelong mate.",
+      "What makes some couples form lifelong attachments while others drift apart remains a puzzle."
+    ],
+    "govern": [
+      "Rules govern the game.",
+      "Laws govern the country.",
+      "Hormones govern many of our feelings.",
+      "Scientists want to know what governs attraction.",
+      "The same chemicals that govern bonding in voles may also work in humans.",
+      "If a few molecules really govern love, our idea of free choice in romance may need rethinking."
+    ],
+    "oxytocin": [
+      "Oxytocin is a hormone.",
+      "Hugs release oxytocin.",
+      "Mothers produce oxytocin after giving birth.",
+      "Oxytocin helps prairie voles bond with their partners.",
+      "Researchers found that blocking oxytocin stopped the voles from forming pairs.",
+      "Although oxytocin is linked to trust and bonding, its effects on human behaviour are more complex than the nickname suggests."
+    ],
+    "firstly": [
+      "Firstly, sit down.",
+      "Firstly, I want to say thank you.",
+      "Firstly, we need to read the report.",
+      "Firstly, the drug has only been tested on animals.",
+      "Firstly, scientists must prove that the effect also works in humans.",
+      "Firstly, any love drug would raise ethical concerns; secondly, it is unclear whether it would work at all."
+    ],
+    "antidote": [
+      "Is there an antidote?",
+      "The doctor gave him an antidote.",
+      "Laughter is a good antidote to stress.",
+      "Some people hope for an antidote to heartbreak.",
+      "Scientists wonder whether blocking oxytocin could act as an antidote to unwanted love.",
+      "Rather than looking for a chemical antidote to sadness, perhaps we should accept heartbreak as part of being human."
+    ],
+    "lessen": [
+      "Rest can lessen pain.",
+      "This medicine lessens the pain.",
+      "Talking to friends can lessen sadness.",
+      "Time usually lessens the pain of heartbreak.",
+      "The researchers asked whether the drug could lessen the bond between partners.",
+      "Even if a pill could lessen the grief of a lost love, many would question whether it should be used."
+    ],
+    "reverse": [
+      "Can we reverse it?",
+      "They reversed the decision.",
+      "Some changes are hard to reverse.",
+      "The drug may reverse the bond between two voles.",
+      "Scientists are exploring whether chemical changes in the brain can be reversed.",
+      "Reversing a bond that nature designed to last a lifetime would be a remarkable and controversial achievement."
+    ],
+    "tearful": [
+      "She was tearful.",
+      "He gave a tearful smile.",
+      "It was a tearful goodbye at the airport.",
+      "Heartbroken people often feel tearful and tired.",
+      "The tearful couple said goodbye after ten years together.",
+      "His tearful confession revealed how deeply the end of the relationship had affected him."
+    ],
+    "disposition": [
+      "She has a kind disposition.",
+      "He has a happy disposition.",
+      "Her cheerful disposition made her popular.",
+      "Our genes may shape our disposition to form bonds.",
+      "A person's disposition can affect how easily they trust a partner.",
+      "Whether a nervous disposition is inherited or learned is a question neuroscience is still trying to answer."
+    ],
+    "in a nutshell": [
+      "In a nutshell, I'm tired.",
+      "In a nutshell, it was great.",
+      "In a nutshell, the plan failed.",
+      "So, in a nutshell, what did the study show?",
+      "In a nutshell, the voles stopped bonding when oxytocin was blocked.",
+      "To put the argument in a nutshell, love may be less mysterious than we think, but no less important."
+    ],
+    "nutshell": [
+      "This is a nutshell.",
+      "The nutshell is hard.",
+      "The squirrel left a nutshell on the path.",
+      "She explained the idea in a nutshell.",
+      "Can you give me the story in a nutshell before the meeting?",
+      "The word 'nutshell' suggests that a big idea can be squeezed into a very small space."
+    ],
+    "marriage": [
+      "They have a happy marriage.",
+      "Their marriage lasted fifty years.",
+      "Marriage is a big step in life.",
+      "Some couples need help to keep their marriage strong.",
+      "Researchers suggested a drug might one day be used in marriage counselling.",
+      "The idea of chemically strengthening a marriage forces us to ask what commitment really means."
+    ],
+    "heartbroken": [
+      "She is heartbroken.",
+      "He was heartbroken after the break-up.",
+      "The heartbroken girl cried all night.",
+      "A love drug might help heartbroken people move on.",
+      "Heartbroken people often lose their appetite and find it hard to sleep.",
+      "Some argue that feeling heartbroken, however painful, teaches us lessons no drug could replace."
+    ],
+    "prospect": [
+      "It's an exciting prospect.",
+      "I like the prospect of a holiday.",
+      "There is little prospect of rain today.",
+      "The prospect of controlling love sounds strange.",
+      "Scientists say there is no immediate prospect of a love pill in shops.",
+      "The prospect of governments or companies manipulating our emotions raises serious ethical concerns."
+    ],
+    "matchmaking": [
+      "She loves matchmaking.",
+      "My aunt is good at matchmaking.",
+      "Online matchmaking is very popular.",
+      "Some people joked that the drug was chemical matchmaking.",
+      "Matchmaking apps use data to suggest suitable partners.",
+      "A pill that creates attraction would turn matchmaking from an art into a science, with worrying consequences."
+    ]
+  },
+  "0110": {
+    "foster": [
+      "We want to foster a child.",
+      "She fosters two boys.",
+      "My neighbours have fostered many children.",
+      "Anyone who fosters a child privately must tell the council.",
+      "Families who foster children often receive training and support from social workers.",
+      "Many people foster a friend's child informally without realising that the law requires them to notify the authorities."
+    ],
+    "fostering": [
+      "Fostering is hard work.",
+      "She is interested in fostering.",
+      "Fostering can change a child's life.",
+      "Private fostering must be reported to the local council.",
+      "Many cases of private fostering go unreported because people don't know the rules.",
+      "Fostering arrangements made between families can work well, but without official checks some children may be at risk."
+    ],
+    "cruelty": [
+      "Cruelty is wrong.",
+      "We must stop cruelty to children.",
+      "The charity fights cruelty to animals.",
+      "Some children in private care have suffered cruelty.",
+      "The law was strengthened after a case of terrible cruelty to a young girl.",
+      "Society has a duty to ensure that no child disappears from view and suffers cruelty in silence."
+    ],
+    "educate": [
+      "Schools educate children.",
+      "She was educated in London.",
+      "Parents want to educate their children well.",
+      "The campaign aims to educate people about private fostering.",
+      "Many families send their children abroad to be educated in British schools.",
+      "Councils need to educate teachers and doctors so they can spot children living in unofficial care."
+    ],
+    "adoption": [
+      "Adoption takes time.",
+      "They chose adoption.",
+      "The adoption was a happy day for everyone.",
+      "Unlike fostering, adoption makes you the child's legal parent.",
+      "The process of adoption involves many checks and a court decision.",
+      "Adoption permanently transfers parental responsibility, whereas fostering leaves it with the birth parents."
+    ],
+    "permanently": [
+      "He lives here permanently.",
+      "The shop closed permanently.",
+      "She moved to Britain permanently.",
+      "Fostered children do not usually stay permanently.",
+      "Adoption means the child legally and permanently joins another family.",
+      "A child who is meant to stay for a few months can end up living permanently with carers who were never checked."
+    ],
+    "legally": [
+      "Is it legally allowed?",
+      "She is legally an adult.",
+      "He is legally responsible for the child.",
+      "Foster carers are not legally the child's parents.",
+      "Once the adoption is approved, the child legally becomes part of the family.",
+      "Many carers are unaware that they are legally obliged to notify the local authority within a set time."
+    ],
+    "adopt": [
+      "They want to adopt a child.",
+      "My cousin was adopted.",
+      "The couple adopted two brothers.",
+      "If you adopt a child, you become their legal parent.",
+      "Some foster carers eventually decide to adopt the children they look after.",
+      "Couples who adopt take on full and permanent parental responsibility, unlike private foster carers."
+    ],
+    "temporary": [
+      "It's a temporary job.",
+      "This is only temporary.",
+      "The child needs a temporary home.",
+      "Private fostering is meant to be temporary.",
+      "A temporary arrangement between families can last much longer than planned.",
+      "What begins as a temporary favour for a friend can become a long-term responsibility that the authorities know nothing about."
+    ],
+    "foster parent": [
+      "He is a foster parent.",
+      "She became a foster parent last year.",
+      "A foster parent gives a child a safe home.",
+      "Every private foster parent must inform the council.",
+      "A good foster parent works closely with social workers and the child's birth family.",
+      "Being a foster parent means loving a child fully while accepting that they may one day leave."
+    ],
+    "foster child": [
+      "She is a foster child.",
+      "The foster child is happy.",
+      "Every foster child needs love.",
+      "The social worker visits the foster child regularly.",
+      "A foster child may stay in touch with his birth parents while living with carers.",
+      "Without official checks, nobody can be sure that a privately placed foster child is safe and well."
+    ],
+    "local authority": [
+      "Call the local authority.",
+      "The local authority runs the schools.",
+      "The local authority checks on fostered children.",
+      "Carers must notify the local authority before the child arrives.",
+      "The local authority will send a social worker to visit the home.",
+      "If the local authority is never informed, it cannot check that the child is being properly cared for."
+    ],
+    "care for": [
+      "I care for my grandma.",
+      "Who cares for the baby?",
+      "Nurses care for sick people.",
+      "They cared for the boy for six months.",
+      "People who care for a child that is not a close relative must tell the council.",
+      "Those who care for other people's children deserve support, but the children also deserve independent protection."
+    ],
+    "temporarily": [
+      "The shop is temporarily closed.",
+      "I'm staying here temporarily.",
+      "She lived temporarily with a family friend.",
+      "The children were temporarily placed with neighbours.",
+      "Parents sometimes ask friends to look after their children temporarily while they work.",
+      "A child living temporarily away from home is still entitled to the same protection as any other child."
+    ],
+    "guardianship": [
+      "He has guardianship of his niece.",
+      "The court gave her guardianship.",
+      "Guardianship is a big responsibility.",
+      "After the parents died, the uncle applied for guardianship.",
+      "Guardianship gives a person legal responsibility for a child's welfare.",
+      "Unlike guardianship, private fostering does not transfer any legal rights over the child to the carer."
+    ],
+    "guardian": [
+      "Who is your guardian?",
+      "Her aunt is her guardian.",
+      "A guardian must sign this form.",
+      "The court made his grandfather his legal guardian.",
+      "A guardian has many of the same rights and duties as a parent.",
+      "Schools need to know who the child's legal guardian is, especially when the parents live abroad."
+    ],
+    "disability": [
+      "He has a disability.",
+      "Her disability does not stop her.",
+      "The school helps children with a disability.",
+      "Children with a disability may need extra support at home.",
+      "For a child with a disability, private fostering rules apply until the age of 18 rather than 16.",
+      "Carers looking after a child with a disability often need specialist help that only the local authority can provide."
+    ],
+    "criminal offence": [
+      "Stealing is a criminal offence.",
+      "It is a criminal offence to lie in court.",
+      "Driving without a licence is a criminal offence.",
+      "Failing to notify the local authority is a criminal offence.",
+      "Many carers are surprised to learn that not informing the council is a criminal offence.",
+      "Making it a criminal offence not to report private fostering shows how seriously the law takes child protection."
+    ],
+    "offence": [
+      "It is an offence.",
+      "He committed an offence.",
+      "Parking here is an offence.",
+      "It is an offence not to report private fostering.",
+      "People who commit this offence can be fined by the court.",
+      "Few people realise that failing to tell the council about a private arrangement is an offence under the law."
+    ],
+    "notify": [
+      "Please notify us.",
+      "Notify the school if you move.",
+      "You must notify the police at once.",
+      "Parents should also notify the local authority.",
+      "If the arrangement is made in an emergency, you must notify the council within 48 hours.",
+      "Although the law requires carers to notify the authorities, very few private fostering cases are ever officially recorded."
+    ],
+    "capacity": [
+      "In what capacity?",
+      "He came in his capacity as a doctor.",
+      "She spoke in her capacity as a teacher.",
+      "He was acting in his capacity as the child's guardian.",
+      "Social workers visit in an official capacity to check the child is safe.",
+      "Someone caring for a child in an informal capacity may not realise they count as a private foster carer."
+    ],
+    "ensure": [
+      "Please ensure the door is locked.",
+      "We must ensure she is safe.",
+      "Teachers ensure that children learn.",
+      "Social workers visit to ensure the child is happy.",
+      "Councils have a duty to ensure that every privately fostered child is well cared for.",
+      "To ensure no child slips through the net, schools and doctors must report any unusual living arrangements."
+    ],
+    "look to": [
+      "Children look to their parents.",
+      "We look to you for help.",
+      "The family looked to their neighbours for support.",
+      "Foster carers often look to social workers for advice.",
+      "The government is looking to raise awareness of private fostering.",
+      "Councils are looking to schools and GPs to identify children who may be living in unofficial arrangements."
+    ],
+    "financially": [
+      "We are fine financially.",
+      "They help their son financially.",
+      "Raising a child is financially hard.",
+      "The parents agreed to support the carers financially.",
+      "Private foster carers are not usually paid financially by the local authority.",
+      "Families who struggle financially sometimes send their children to live with friends who can afford to look after them."
+    ],
+    "last resort": [
+      "It is a last resort.",
+      "Use this only as a last resort.",
+      "Calling the police was our last resort.",
+      "For many parents, sending a child away is a last resort.",
+      "Courts see removing a child from a family as a last resort.",
+      "Social workers try to support families first and treat separating children from their carers only as a last resort."
+    ],
+    "resort": [
+      "It was our only resort.",
+      "This is the final resort.",
+      "We had no other resort.",
+      "With no other resort left, they asked a friend to keep the child.",
+      "As a last resort, the council can apply to court to protect the child.",
+      "When every other resort had failed, the mother reluctantly let a neighbour raise her son."
+    ],
+    "inform": [
+      "Please inform me.",
+      "Inform your teacher today.",
+      "We informed the school about the move.",
+      "Parents must also inform the council of the arrangement.",
+      "The carer informed the local authority as soon as the child arrived.",
+      "Many families fail to inform the authorities simply because they have never heard of private fostering."
+    ]
+  },
+  "0111": {
+    "pull off": [
+      "Can you pull it off?",
+      "She pulled off a great show.",
+      "Barbie pulled off a big comeback.",
+      "It is hard to pull off a new look for an old toy.",
+      "The company managed to pull off a celebration that excited both children and collectors.",
+      "Few brands have pulled off the trick of staying fashionable for half a century without losing their identity."
+    ],
+    "readily": [
+      "She readily said yes.",
+      "The toys are readily found.",
+      "Children readily accept new dolls.",
+      "Most people would readily recognise a Barbie doll.",
+      "Parents readily admit that Barbie was part of their own childhood.",
+      "Critics readily concede that, whatever its faults, Barbie has shaped how generations of girls play."
+    ],
+    "senior vice president": [
+      "She is a senior vice president.",
+      "The senior vice president is busy.",
+      "We met the senior vice president of marketing.",
+      "The senior vice president explained the plans for the anniversary.",
+      "As senior vice president, she was responsible for the global Barbie brand.",
+      "The senior vice president defended the doll, arguing that it had always encouraged girls to imagine any career."
+    ],
+    "unite": [
+      "Let's unite.",
+      "Music can unite people.",
+      "Barbie unites mothers and daughters.",
+      "The anniversary united fans from many countries.",
+      "A shared love of the doll seems to unite women of very different ages.",
+      "Few toys have managed to unite children across cultures in the way that Barbie has for fifty years."
+    ],
+    "stereotypical": [
+      "That is a stereotypical idea.",
+      "It is a stereotypical pink toy.",
+      "The doll has a stereotypical look.",
+      "Critics called the doll's body stereotypical.",
+      "Many feminists argued that Barbie promoted a stereotypical view of beauty.",
+      "The challenge for toy makers is to move beyond stereotypical images without losing what children actually enjoy."
+    ],
+    "mental picture": [
+      "I have a mental picture of her.",
+      "Make a mental picture of the doll.",
+      "I have a clear mental picture of my first toy.",
+      "The word 'Barbie' creates a strong mental picture.",
+      "Advertising helps to build a mental picture of the perfect woman in a child's mind.",
+      "The mental picture we form of beauty in childhood can be surprisingly hard to change as adults."
+    ],
+    "purport": [
+      "It purports to be new.",
+      "The book purports to be true.",
+      "The advert purports to show real women.",
+      "The toy purports to teach girls about careers.",
+      "The study purports to prove that dolls affect how girls see their bodies.",
+      "Any toy that purports to reflect modern womanhood must expect close examination from parents and critics alike."
+    ],
+    "proportion": [
+      "Her legs are out of proportion.",
+      "Look at the proportion of the doll.",
+      "The doll's head and body are in proportion.",
+      "Barbie's proportions would be impossible for a real person.",
+      "If Barbie were life-sized, her proportions would make it hard for her to stand.",
+      "Designers eventually changed the doll's proportions in response to concerns about body image."
+    ],
+    "realistic": [
+      "It looks realistic.",
+      "This doll is not realistic.",
+      "Her face looks very realistic.",
+      "A realistic doll would have a normal body shape.",
+      "Toy makers have started selling more realistic dolls of different sizes.",
+      "Whether children actually prefer realistic dolls to glamorous ones remains an open question."
+    ],
+    "portray": [
+      "The doll portrays a nurse.",
+      "The film portrays a happy girl.",
+      "Adverts portray Barbie as perfect.",
+      "The media often portrays women in a narrow way.",
+      "Mattel has tried to portray Barbie as an independent woman with a career.",
+      "How a toy portrays women may quietly influence what girls believe they can become."
+    ],
+    "politically correct": [
+      "That is not politically correct.",
+      "Try to be politically correct.",
+      "Is this toy politically correct?",
+      "The company wanted a more politically correct doll.",
+      "Some critics feel that toys have become too politically correct to be fun.",
+      "Trying to make a fashion doll politically correct risks pleasing nobody while upsetting the fans."
+    ],
+    "politically": [
+      "He is politically active.",
+      "It is politically difficult.",
+      "The topic is politically sensitive.",
+      "She became politically aware at university.",
+      "Politically, the doll has become a symbol in debates about women's roles.",
+      "A toy that was once just for fun has become politically charged in discussions of gender and identity."
+    ],
+    "dressing": [
+      "She likes dressing dolls.",
+      "Dressing up is fun.",
+      "Dressing the doll takes a long time.",
+      "Dressing Barbie lets children try different styles.",
+      "For many girls, dressing their dolls was their first experience of fashion.",
+      "Child psychologists say dressing and undressing dolls helps young children develop fine motor skills and imagination."
+    ],
+    "offend": [
+      "Don't offend her.",
+      "I did not mean to offend you.",
+      "The advert offended some parents.",
+      "Some people were offended by Barbie's tiny waist.",
+      "Toy makers must be careful not to offend customers from different cultures.",
+      "It is almost impossible to design a doll that will please millions of children without offending someone, somewhere."
+    ],
+    "political correctness": [
+      "Some people hate political correctness.",
+      "Political correctness is a big topic.",
+      "Political correctness affects how we speak.",
+      "The new doll was a result of political correctness.",
+      "Critics say political correctness has gone too far in the toy industry.",
+      "The debate around Barbie shows the tension between political correctness and the simple pleasure of play."
+    ],
+    "correctness": [
+      "Check the correctness of it.",
+      "I doubt its correctness.",
+      "The teacher checked the correctness of our answers.",
+      "They questioned the correctness of the doll's image.",
+      "Some worry more about social correctness than about what children actually enjoy.",
+      "An obsession with correctness can sometimes stop people from saying what they honestly think."
+    ],
+    "stand by": [
+      "I stand by my friend.",
+      "She stands by her words.",
+      "Fans still stand by Barbie.",
+      "The company stood by its decision to keep the doll's look.",
+      "Despite years of criticism, many mothers stand by Barbie as a positive toy.",
+      "The senior vice president said she would stand by the doll, insisting that Barbie has always shown girls they can be anything."
+    ]
+  },
+  "0112": {
+    "inauguration": [
+      "It was a big inauguration.",
+      "We watched the inauguration on TV.",
+      "The inauguration took place in Washington.",
+      "People held parties all over the world to celebrate the inauguration.",
+      "Obama's inauguration attracted one of the largest crowds in the history of Washington.",
+      "For many supporters, the inauguration was not just a ceremony but a moment of real historical change."
+    ],
+    "inventor": [
+      "He is an inventor.",
+      "Who is the inventor of this drink?",
+      "The inventor showed us his new idea.",
+      "The barman is the inventor of the 'Obama cocktail'.",
+      "As the inventor of the recipe, he was invited to serve drinks at the party.",
+      "Every popular trend has its inventor, though few of them become as famous as the people who enjoy their creations."
+    ],
+    "listing": [
+      "Check the listing.",
+      "There is a TV listing here.",
+      "The party was in the events listing.",
+      "The magazine has a listing of all the inauguration parties.",
+      "Online listings showed hundreds of celebrations planned across the country.",
+      "A quick look at the entertainment listings revealed just how many people wanted to mark the occasion."
+    ],
+    "swear in": [
+      "He was sworn in today.",
+      "They will swear in the president.",
+      "The new president was sworn in at noon.",
+      "Crowds cheered as Obama was sworn in.",
+      "The Chief Justice swore in the 44th President in front of the Capitol.",
+      "Watching their first black president being sworn in, many Americans felt they were witnessing history."
+    ],
+    "swear": [
+      "I swear it's true.",
+      "He swore to help us.",
+      "She swore to tell the truth.",
+      "The new president swore to serve the country.",
+      "Obama swore to faithfully execute the office of President of the United States.",
+      "Every president swears the same oath, yet each one brings very different promises to the job."
+    ],
+    "oath": [
+      "He took an oath.",
+      "The oath was short.",
+      "She made an oath to her country.",
+      "The president's oath is only 35 words long.",
+      "Obama and the Chief Justice made a small mistake while saying the oath.",
+      "Taking the oath turns a winning candidate into the most powerful person in the country."
+    ],
+    "sincere": [
+      "She is very sincere.",
+      "Thank you for your sincere words.",
+      "His speech sounded sincere.",
+      "People believed Obama's promises were sincere.",
+      "The crowd's sincere joy was obvious to everyone watching on television.",
+      "Whether political promises are sincere or not, a new president always brings a wave of hope."
+    ],
+    "take office": [
+      "He takes office today.",
+      "When did she take office?",
+      "The new mayor will take office next week.",
+      "Obama took office during an economic crisis.",
+      "Presidents usually take office with a long list of promises to keep.",
+      "When Obama took office, expectations were so high that some feared he could never meet them."
+    ],
+    "swearing": [
+      "The swearing-in is today.",
+      "We saw the swearing-in on TV.",
+      "The swearing-in ceremony was short.",
+      "Everyone stopped talking during the swearing-in.",
+      "The swearing-in was followed by a parade and many parties.",
+      "For the guests, the swearing-in was the high point of a day full of music, food and celebration."
+    ],
+    "promoter": [
+      "He is a promoter.",
+      "The promoter planned the party.",
+      "The club promoter invited lots of guests.",
+      "A London promoter organised an Obama-themed party.",
+      "The promoter said demand for tickets had been bigger than for any other event.",
+      "Clever promoters quickly realised that the inauguration offered a perfect excuse for a celebration."
+    ],
+    "cocktail party": [
+      "We went to a cocktail party.",
+      "The cocktail party starts at six.",
+      "Everyone dressed up for the cocktail party.",
+      "The embassy gave a cocktail party on inauguration day.",
+      "At the cocktail party, guests watched the ceremony while sipping special drinks.",
+      "A cocktail party is a relaxed way to mark a serious political event with friends and colleagues."
+    ],
+    "cocktail": [
+      "I'd like a cocktail.",
+      "This cocktail is sweet.",
+      "The cocktail has fruit in it.",
+      "They invented a new cocktail for the party.",
+      "The Obama cocktail was made with rum, pineapple and coconut.",
+      "Naming a cocktail after a politician is a light-hearted way to join in a historic celebration."
+    ],
+    "pineapple": [
+      "I like pineapple.",
+      "Pineapple is sweet.",
+      "Add some pineapple juice.",
+      "Pineapple grows in warm countries like Hawaii.",
+      "Obama was born in Hawaii, so the cocktail included pineapple.",
+      "The barman chose pineapple as a nod to the president's Hawaiian roots."
+    ],
+    "coconut": [
+      "This is a coconut.",
+      "I love coconut milk.",
+      "The cocktail tastes of coconut.",
+      "Coconut and pineapple go well together.",
+      "The barman added coconut cream to remind guests of Hawaii.",
+      "With its coconut and rum, the drink tasted more like a beach holiday than a political event."
+    ],
+    "mint": [
+      "I like mint tea.",
+      "Add some mint.",
+      "Mint smells very fresh.",
+      "The drink was decorated with fresh mint.",
+      "Crushed mint gives many cocktails a cool, fresh flavour.",
+      "A sprig of mint on top made the Obama cocktail look as good as it tasted."
+    ],
+    "cabbage": [
+      "I don't like cabbage.",
+      "Cabbage is green.",
+      "She cooked cabbage soup.",
+      "Cabbage is not usually used in drinks.",
+      "The guests laughed when someone suggested a cabbage cocktail.",
+      "Not every ingredient belongs in a party drink, and cabbage is surely one that doesn't."
+    ],
+    "rum": [
+      "This is rum.",
+      "Rum is a strong drink.",
+      "The cocktail is made with white rum.",
+      "Rum is popular in the Caribbean.",
+      "The barman mixed dark rum with pineapple and coconut juice.",
+      "Rum, a spirit with a long Caribbean history, gave the inauguration cocktail its tropical character."
+    ],
+    "entertaining": [
+      "The party was entertaining.",
+      "She loves entertaining.",
+      "We do a lot of entertaining at home.",
+      "The speeches were both moving and entertaining.",
+      "Many Americans used the inauguration as a reason for entertaining friends.",
+      "For hosts who enjoy entertaining, a historic event offers the perfect theme for an evening."
+    ],
+    "minded": [
+      "They are like-minded friends.",
+      "She is very civic-minded.",
+      "I met some like-minded people there.",
+      "The party was full of politically minded students.",
+      "Inauguration parties gave like-minded supporters a chance to celebrate together.",
+      "Spending the evening with like-minded people made the historic moment feel even more personal."
+    ],
+    "get on with": [
+      "Get on with your work.",
+      "Let's get on with it.",
+      "After lunch, we got on with the party.",
+      "Obama said it was time to get on with fixing the economy.",
+      "Once the celebrations were over, people wanted the government to get on with real change.",
+      "The parties were fun, but the country expected its new leader to get on with the difficult work ahead."
+    ],
+    "in a similar way": [
+      "We did it in a similar way.",
+      "They dress in a similar way.",
+      "Other cities celebrated in a similar way.",
+      "Fans around the world reacted in a similar way.",
+      "Many countries marked the inauguration in a similar way, with parties and big screens.",
+      "Just as Americans gathered in bars, people abroad came together in a similar way to share the moment."
+    ],
+    "live up to": [
+      "Did the party live up to it?",
+      "He must live up to his promises.",
+      "The cocktail lived up to its name.",
+      "Obama faced pressure to live up to expectations.",
+      "Few leaders can live up to the huge hopes placed on them at the start.",
+      "The real test of any presidency is whether it can live up to the excitement of inauguration day."
+    ]
   }
 };

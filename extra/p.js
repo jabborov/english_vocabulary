@@ -1496,6 +1496,28 @@ VOCAB_EXTRA_STORE('p', {
 "Inqiroz paytida ko'p qarz olgan hukumatlar oxir-oqibat iqtisodiy o'sishni bo'g'may qarzni uzish yo'llarini topishi kerak."
 ]
 },
+"pc": {
+"p": "adjective, noun",
+"ipa": "/ˌpiː ˈsiː/",
+"def": "(abbreviation) politically correct; political correctness",
+"tr": "siyosiy to'g'ri / siyosiy to'g'rilik",
+"lv": [
+"That joke is not PC.",
+"He tries to be PC.",
+"Some people say PC has gone too far.",
+"It's not very PC to call them that any more.",
+"The comedian often jokes about PC and the rules it sets for language.",
+"Critics argue that PC limits free speech, while supporters see it as basic respect for people who are often left out."
+],
+"uz": [
+"Bu hazil siyosiy jihatdan to'g'ri emas.",
+"U siyosiy to'g'ri bo'lishga harakat qiladi.",
+"Ba'zilar siyosiy to'g'rilik haddan oshib ketdi deyishadi.",
+"Endi ularni shunday deb atash unchalik siyosiy to'g'ri emas.",
+"Komik ko'pincha siyosiy to'g'rilik va uning tilga qo'yadigan qoidalari haqida hazillashadi.",
+"Tanqidchilar siyosiy to'g'rilik so'z erkinligini cheklaydi deb hisoblaydi, tarafdorlari esa uni ko'pincha chetda qoladigan odamlarga nisbatan oddiy hurmat deb biladi."
+]
+},
 "peaceably": {
 "p": "adverb",
 "ipa": "/ˈpiːsəbli/",
@@ -4422,6 +4444,28 @@ VOCAB_EXTRA_STORE('p', {
 "Mehmonlar kelganda xona mukammal ko'rinishi uchun mehmonxona xodimlari har bir yostiqchani ko'pchitishga o'rgatiladi."
 ]
 },
+"plumper": {
+"p": "adjective",
+"ipa": "/ˈplʌmpə(r)/",
+"def": "(comparative of plump) having a softer, rounder body; slightly fatter",
+"tr": "to'laroq / semizroq",
+"lv": [
+"The cat is plumper now.",
+"She looks plumper and happier.",
+"The baby is getting plumper every week.",
+"He was a little plumper than I remembered.",
+"After a winter of good food, the chickens were noticeably plumper.",
+"In old paintings, plumper figures were often a sign of wealth, since only the rich could afford to eat well."
+],
+"uz": [
+"Mushuk hozir to'laroq.",
+"U to'laroq va baxtliroq ko'rinadi.",
+"Chaqaloq har hafta to'lishib bormoqda.",
+"U men eslaganimdan biroz to'laroq edi.",
+"Qish davomida yaxshi oziqlangan tovuqlar ancha semirib qolgan edi.",
+"Qadimgi rasmlarda to'laroq gavda ko'pincha boylik belgisi bo'lgan, chunki faqat boylar yaxshi ovqatlana olardi."
+]
+},
 "plunder": {
 "p": "verb",
 "ipa": "/ˈplʌndə(r)/",
@@ -4750,6 +4794,28 @@ VOCAB_EXTRA_STORE('p', {
 "Yaxshi siyosiy yetakchi xalqni tinglaydi.",
 "Siyosiy yetakchi yoshlar uchun ko'proq ish o'rinlari yaratishga va'da berdi.",
 "Tarix ko'pincha siyosiy yetakchini va'dalariga qarab emas, qarorlarining uzoq muddatli natijalariga qarab baholaydi."
+]
+},
+"politically incorrect": {
+"p": "adjective",
+"ipa": "/pəˌlɪtɪkli ˌɪnkəˈrekt/",
+"def": "using language or behaving in a way that may offend particular groups of people",
+"tr": "siyosiy jihatdan noto'g'ri / haqoratomuz",
+"lv": [
+"That word is politically incorrect.",
+"His joke was politically incorrect.",
+"Some old films seem politically incorrect today.",
+"She apologized for her politically incorrect comment.",
+"The show became popular partly because of its politically incorrect humour.",
+"What was once seen as harmless fun is now often judged politically incorrect, which shows how quickly social norms change."
+],
+"uz": [
+"Bu so'z siyosiy jihatdan noto'g'ri.",
+"Uning hazili siyosiy jihatdan noo'rin edi.",
+"Ba'zi eski filmlar bugun siyosiy jihatdan noto'g'ri ko'rinadi.",
+"U o'zining siyosiy jihatdan noo'rin izohi uchun uzr so'radi.",
+"Shou qisman o'zining siyosiy jihatdan noto'g'ri hazillari tufayli mashhur bo'lib ketdi.",
+"Bir vaqtlar zararsiz o'yin-kulgi deb qaralgan narsa endi ko'pincha siyosiy jihatdan noto'g'ri deb baholanadi, bu esa ijtimoiy me'yorlar qanchalik tez o'zgarishini ko'rsatadi."
 ]
 },
 "pollen allergy": {
@@ -7568,6 +7634,28 @@ VOCAB_EXTRA_STORE('p', {
 "O'sha davrning ko'plab rassomlari muqaddas va dunyoviy mavzular o'rtasida bemalol o'tib turishgan: bir hafta avliyolarni, keyingi hafta bozorlarni chizishgan."
 ]
 },
+"profess": {
+"p": "verb",
+"ipa": "/prəˈfes/",
+"def": "to claim that something is true or correct, especially when it is not",
+"tr": "da'vo qilmoq / o'zini ... deb ko'rsatmoq",
+"lv": [
+"He professes to be an expert.",
+"She professed to know the answer.",
+"They profess to care about us.",
+"He professed to have read the whole book.",
+"The company professes to be green, but its factories still pollute the river.",
+"Politicians who profess to speak for ordinary people are often far removed from their daily concerns."
+],
+"uz": [
+"U o'zini mutaxassis deb da'vo qiladi.",
+"U javobni bilaman deb da'vo qildi.",
+"Ular bizga g'amxo'rlik qilamiz deb da'vo qilishadi.",
+"U butun kitobni o'qib chiqqanini da'vo qildi.",
+"Kompaniya o'zini ekologik toza deb ko'rsatadi, ammo uning zavodlari hamon daryoni ifloslantirmoqda.",
+"Oddiy odamlar nomidan gapirishni da'vo qiladigan siyosatchilar ko'pincha ularning kundalik tashvishlaridan juda yiroq bo'ladi."
+]
+},
 "professional name": {
 "p": "noun",
 "ipa": "/prəˌfeʃənl ˈneɪm/",
@@ -8358,6 +8446,28 @@ VOCAB_EXTRA_STORE('p', {
 "Yer xususiy mulkdorlikda.",
 "Yangi egalik ostida restoran menyusini butunlay o'zgartirdi.",
 "Biznes bir necha do'st tomonidan yozma kelishuvsiz tashkil etilsa, egalik masalalari murakkablashadi."
+]
+},
+"propriety": {
+"p": "noun",
+"ipa": "/prəˈpraɪəti/",
+"def": "moral and social behaviour that is considered to be correct and acceptable",
+"tr": "odob-axloq / munosiblik / to'g'rilik",
+"lv": [
+"He cares about propriety.",
+"She always acts with propriety.",
+"They behaved with great propriety at the dinner.",
+"Some people questioned the propriety of his decision.",
+"The judge's propriety was never in doubt during the long trial.",
+"Concerns about the propriety of the deal led to an investigation into the minister's links with the company."
+],
+"uz": [
+"U odob-axloqqa e'tibor beradi.",
+"U doimo odob bilan harakat qiladi.",
+"Ular kechki ovqatda o'zlarini juda odobli tutishdi.",
+"Ba'zilar uning qarori qanchalik to'g'ri ekaniga shubha bildirishdi.",
+"Uzoq davom etgan sud jarayonida sudyaning halolligiga hech kim shubha qilmadi.",
+"Kelishuvning qonuniyligi va munosibligi haqidagi xavotirlar vazirning kompaniya bilan aloqalari bo'yicha tergovga sabab bo'ldi."
 ]
 },
 "prosaic": {

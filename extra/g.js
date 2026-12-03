@@ -4048,6 +4048,28 @@ VOCAB_EXTRA_STORE('g', {
 "U odamlar orasida dilkash ko'rinsa-da, o'ziga kelish uchun uzoq vaqt yolg'iz qolishga muhtojligini tan oldi."
 ]
 },
+"grief-stricken": {
+"p": "adjective",
+"ipa": "/ˈɡriːf strɪkən/",
+"def": "feeling extremely sad because somebody has died or something very bad has happened",
+"tr": "qayg'uga botgan / g'am-alamga cho'mgan",
+"lv": [
+"She was grief-stricken.",
+"The family is grief-stricken.",
+"He looked grief-stricken at the funeral.",
+"The grief-stricken parents thanked everyone for their support.",
+"Grief-stricken fans gathered outside the singer's home to leave flowers.",
+"For months after the accident, the grief-stricken town struggled to return to any sense of normal life."
+],
+"uz": [
+"U qayg'uga botgan edi.",
+"Oila qattiq qayg'uda.",
+"Dafn marosimida u g'am-alamga botgan ko'rinardi.",
+"Qayg'uga botgan ota-ona hammaga qo'llab-quvvatlagani uchun minnatdorchilik bildirdi.",
+"Qayg'uga botgan muxlislar gul qo'yish uchun qo'shiqchining uyi oldiga to'planishdi.",
+"Fojiadan keyin oylar davomida qayg'uga botgan shaharcha odatdagi hayotga qaytishga qiynaldi."
+]
+},
 "grieve": {
 "p": "verb",
 "ipa": "/ɡriːv/",

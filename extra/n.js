@@ -660,6 +660,28 @@ VOCAB_EXTRA_STORE('n', {
 "Islohotlar juda zarur barqarorlikni olib keldi, garchi ba'zi tanqidchilar ular kech qolganini his qilgan bo'lsa ham."
 ]
 },
+"needier": {
+"p": "adjective",
+"ipa": "/ˈniːdiə(r)/",
+"def": "(comparative of needy) poorer; having less money, food, etc. than is needed",
+"tr": "muhtojroq / kambag'alroq",
+"lv": [
+"They are needier than us.",
+"Help the needier families first.",
+"The money will go to needier schools.",
+"Needier students can apply for extra help.",
+"The charity focuses on the needier parts of the city.",
+"As prices rise, needier households are forced to choose between heating their homes and buying enough food."
+],
+"uz": [
+"Ular bizdan ko'ra muhtojroq.",
+"Avval muhtojroq oilalarga yordam bering.",
+"Pul muhtojroq maktablarga beriladi.",
+"Muhtojroq talabalar qo'shimcha yordam so'rab ariza berishlari mumkin.",
+"Xayriya tashkiloti shaharning muhtojroq hududlariga e'tibor qaratadi.",
+"Narxlar oshgani sari muhtojroq xonadonlar uyni isitish va yetarlicha oziq-ovqat sotib olish o'rtasida tanlov qilishga majbur bo'lmoqda."
+]
+},
 "needless": {
 "p": "adjective",
 "ipa": "/ˈniːdləs/",

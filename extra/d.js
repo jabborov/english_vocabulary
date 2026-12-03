@@ -4334,6 +4334,28 @@ VOCAB_EXTRA_STORE('d', {
 "Uning yozuvini ajratib turadigan narsa bevositaligidir: o'quvchi bilan u tasvirlagan voqea o'rtasida hech qanday to'siq yo'q."
 ]
 },
+"directory": {
+"p": "noun",
+"ipa": "/dəˈrektəri/",
+"def": "a book or list containing names, addresses, phone numbers, etc., usually in alphabetical order",
+"tr": "ma'lumotnoma / katalog / ro'yxat",
+"lv": [
+"Look in the directory.",
+"Is your name in the directory?",
+"I found the shop's number in the phone directory.",
+"The online directory lists every restaurant in the city.",
+"The company publishes a directory of all its staff and their email addresses.",
+"A well-maintained business directory can be an invaluable resource for small firms trying to reach new customers."
+],
+"uz": [
+"Ma'lumotnomaga qarang.",
+"Sizning ismingiz ro'yxatda bormi?",
+"Do'konning raqamini telefon ma'lumotnomasidan topdim.",
+"Onlayn katalogda shahardagi barcha restoranlar ko'rsatilgan.",
+"Kompaniya barcha xodimlari va ularning elektron pochta manzillari ro'yxatini chop etadi.",
+"Yaxshi yuritiladigan biznes ma'lumotnomasi yangi mijozlarga chiqishga intilayotgan kichik firmalar uchun bebaho manba bo'lishi mumkin."
+]
+},
 "dirtiness": {
 "p": "noun",
 "ipa": "/ˈdɜːtinəs/",
@@ -8336,6 +8358,28 @@ VOCAB_EXTRA_STORE('d', {
 "Maishatdan keyin u hech narsani eslay olmadi.",
 "O'yindan oldingi kecha ichkilikbozlik qilgani uchun futbolchi jarimaga tortildi.",
 "Sokin bayram sifatida boshlangan narsa uch kunlik ichkilikbozlikka aylanib, uning ishdan ayrilishiga sabab bo'ldi."
+]
+},
+"drinks party": {
+"p": "noun",
+"ipa": "/ˈdrɪŋks pɑːti/",
+"def": "a party, usually in the early evening, at which people have drinks and small amounts of food",
+"tr": "ichimlik kechasi / kokteyl kechasi",
+"lv": [
+"We went to a drinks party.",
+"They are having a drinks party.",
+"The drinks party starts at six o'clock.",
+"I met some interesting people at the office drinks party.",
+"The embassy holds a drinks party every year to welcome new staff.",
+"Although she disliked small talk, she knew the drinks party was an important chance to meet potential clients."
+],
+"uz": [
+"Biz kokteyl kechasiga bordik.",
+"Ular ichimlik kechasi o'tkazishmoqda.",
+"Kokteyl kechasi soat oltida boshlanadi.",
+"Ofisdagi kokteyl kechasida bir nechta qiziqarli odamlar bilan tanishdim.",
+"Elchixona yangi xodimlarni kutib olish uchun har yili kokteyl kechasi o'tkazadi.",
+"Garchi u bo'sh gaplarni yoqtirmasa-da, kokteyl kechasi bo'lajak mijozlar bilan tanishish uchun muhim imkoniyat ekanini bilardi."
 ]
 },
 "drip": {

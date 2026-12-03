@@ -2156,6 +2156,28 @@ VOCAB_EXTRA_STORE('l', {
 "Kun bo'yi o'tiradigan ofis xodimlari kuchlari qanchalik kamayganini sezmay, jismonan zaiflashib qolishi mumkin."
 ]
 },
+"less well-off": {
+"p": "adjective",
+"ipa": "/ˌles wel ˈɒf/",
+"def": "having less money than other people; poorer",
+"tr": "kam ta'minlangan / kambag'alroq",
+"lv": [
+"They are less well-off.",
+"Some families are less well-off.",
+"Less well-off students can get free meals.",
+"The tax helps less well-off people pay their bills.",
+"Prices have risen sharply, hitting less well-off households hardest.",
+"The government claims its reforms will benefit the less well-off, but critics say the evidence points the other way."
+],
+"uz": [
+"Ular kam ta'minlangan.",
+"Ba'zi oilalar kam ta'minlangan.",
+"Kam ta'minlangan talabalar bepul ovqat olishlari mumkin.",
+"Bu soliq kam ta'minlangan odamlarga to'lovlarini qilishga yordam beradi.",
+"Narxlar keskin oshdi va bu eng ko'p kam ta'minlangan xonadonlarga ta'sir qildi.",
+"Hukumat islohotlari kam ta'minlanganlarga foyda keltiradi deb da'vo qiladi, ammo tanqidchilar dalillar buning aksini ko'rsatayotganini aytishadi."
+]
+},
 "lesser": {
 "p": "adjective",
 "ipa": "/ˈlesə(r)/",
@@ -3034,6 +3056,28 @@ VOCAB_EXTRA_STORE('l', {
 "Bunday muammolar puxta o'ylashni talab qiladi.",
 "Bunday manzara uzoq ko'tarilishga arziydi.",
 "Bunday qarorlar ular ta'sir qiladigan odamlardan so'ramasdan shoshilib qabul qilinmasligi kerak."
+]
+},
+"like-minded": {
+"p": "adjective",
+"ipa": "/ˌlaɪk ˈmaɪndɪd/",
+"def": "having similar ideas and interests",
+"tr": "fikrdosh / hamfikr",
+"lv": [
+"We are like-minded.",
+"I met like-minded people.",
+"She joined a club for like-minded readers.",
+"The website helps you find like-minded friends.",
+"He set up the group to bring together like-minded people who care about the environment.",
+"Spending time only with like-minded people can make it harder to understand views different from your own."
+],
+"uz": [
+"Biz hamfikrmiz.",
+"Men fikrdosh odamlar bilan tanishdim.",
+"U hamfikr kitobxonlar klubiga a'zo bo'ldi.",
+"Bu sayt sizga hamfikr do'stlar topishga yordam beradi.",
+"U atrof-muhitga befarq bo'lmagan hamfikr odamlarni birlashtirish uchun guruh tuzdi.",
+"Faqat hamfikr odamlar bilan vaqt o'tkazish o'zingiznikidan farqli qarashlarni tushunishni qiyinlashtirishi mumkin."
 ]
 },
 "likeliness": {
@@ -4486,6 +4530,28 @@ VOCAB_EXTRA_STORE('l', {
 "Bolalar hovuz bo'yida yayrab yotishdi.",
 "Imtihonlardan keyin uyda kino ko'rib, bekor o'tirdik.",
 "U butun yoz uyda bekorchilik qilib o'tirish o'rniga yarim kunlik ish topishga qaror qildi."
+]
+},
+"love hormone": {
+"p": "noun",
+"ipa": "/ˈlʌv hɔːməʊn/",
+"def": "an informal name for oxytocin, a hormone that is connected with love, trust and close relationships",
+"tr": "sevgi gormoni / oksitotsin",
+"lv": [
+"Hugs release the love hormone.",
+"The love hormone is real.",
+"Scientists call oxytocin the love hormone.",
+"The love hormone helps mothers bond with their babies.",
+"Levels of the love hormone rise when people touch, hug or share a meal together.",
+"Although it is called the love hormone, oxytocin can also make people more suspicious of those outside their group."
+],
+"uz": [
+"Quchoqlashish sevgi gormonini ajratadi.",
+"Sevgi gormoni haqiqatan ham mavjud.",
+"Olimlar oksitotsinni sevgi gormoni deb atashadi.",
+"Sevgi gormoni onalarga chaqaloqlari bilan bog'lanishga yordam beradi.",
+"Odamlar bir-biriga tegganda, quchoqlashganda yoki birga ovqatlanganda sevgi gormoni darajasi oshadi.",
+"Garchi u sevgi gormoni deb atalsa-da, oksitotsin odamlarni o'z guruhidan tashqaridagilarga nisbatan shubhaliroq ham qilishi mumkin."
 ]
 },
 "love of travel": {

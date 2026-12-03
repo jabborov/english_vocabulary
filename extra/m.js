@@ -4994,6 +4994,28 @@ VOCAB_EXTRA_STORE('m', {
 "Agar kimdir buyurtmani tasdiqlashdan oldin shunchaki tekshirganida, butun chalkashlikning oldini olish mumkin edi."
 ]
 },
+"mixed drink": {
+"p": "noun",
+"ipa": "/ˌmɪkst ˈdrɪŋk/",
+"def": "a drink made by mixing two or more drinks, often including alcohol; a cocktail",
+"tr": "aralash ichimlik / kokteyl",
+"lv": [
+"I want a mixed drink.",
+"She made a mixed drink.",
+"This mixed drink has orange juice in it.",
+"The bar is famous for its colourful mixed drinks.",
+"He ordered a mixed drink with rum, lime and a little sugar.",
+"Mixed drinks can hide the strength of the alcohol in them, so it is easy to drink more than you intended."
+],
+"uz": [
+"Men aralash ichimlik xohlayman.",
+"U kokteyl tayyorladi.",
+"Bu aralash ichimlikda apelsin sharbati bor.",
+"Bu bar o'zining rang-barang kokteyllari bilan mashhur.",
+"U rom, laym va ozgina shakardan tayyorlangan kokteyl buyurdi.",
+"Aralash ichimliklar tarkibidagi alkogolning kuchini yashirishi mumkin, shuning uchun mo'ljallaganingizdan ko'proq ichib qo'yish oson."
+]
+},
 "moan": {
 "p": "noun, verb",
 "ipa": "/məʊn/",

@@ -3872,6 +3872,28 @@ VOCAB_EXTRA_STORE('b', {
 "Olimlar biologik soat nafaqat uyquga, balki hazm qilish, kayfiyat va hatto dorilarga qanday javob berishimizga ham ta'sir qilishini aniqlashmoqda."
 ]
 },
+"birth parent": {
+"p": "noun",
+"ipa": "/ˈbɜːθ peərənt/",
+"def": "a person who is the natural mother or father of a child, rather than a parent who has adopted or fostered the child",
+"tr": "tug'ishgan ota-ona / biologik ota yoki ona",
+"lv": [
+"She met her birth parent.",
+"He does not know his birth parent.",
+"Tom wants to find his birth parent one day.",
+"The agency helped her contact her birth parent after many years.",
+"Some adopted children choose to keep in touch with a birth parent as they grow up.",
+"The law tries to balance a birth parent's rights against the child's need for a stable and loving home."
+],
+"uz": [
+"U o'zining tug'ishgan onasi bilan uchrashdi.",
+"U o'zining tug'ishgan ota-onasini bilmaydi.",
+"Tom bir kun kelib tug'ishgan ota-onasini topishni xohlaydi.",
+"Agentlik unga ko'p yillardan keyin tug'ishgan ota-onasi bilan bog'lanishga yordam berdi.",
+"Ba'zi asrab olingan bolalar ulg'aygach, tug'ishgan ota yoki onasi bilan aloqani saqlashni tanlaydi.",
+"Qonun tug'ishgan ota-onaning huquqlari bilan bolaning barqaror va mehrli oilaga bo'lgan ehtiyoji o'rtasida muvozanat saqlashga harakat qiladi."
+]
+},
 "birth rate": {
 "p": "noun",
 "ipa": "/ˈbɜːθ reɪt/",
@@ -5564,6 +5586,28 @@ VOCAB_EXTRA_STORE('b', {
 "Ular kamar yasash uchun charm tasmalarni o'rishdi.",
 "U qizining sochiga lentalarni o'rib qo'yishni o'rgandi.",
 "Qishloqdagi hunarmandlar hanuzgacha savat, shlyapa va bezak gilamchalar yasash uchun somonni qo'lda o'rishadi."
+]
+},
+"brain science": {
+"p": "noun",
+"ipa": "/ˈbreɪn saɪəns/",
+"def": "the scientific study of the brain and the nervous system",
+"tr": "miya haqidagi fan / neyrofan",
+"lv": [
+"I like brain science.",
+"She studies brain science.",
+"Brain science helps us understand memory.",
+"New tools have changed brain science in recent years.",
+"Advances in brain science are giving doctors better ways to treat depression.",
+"Brain science has revealed how deeply our emotions shape decisions we like to think of as purely rational."
+],
+"uz": [
+"Menga miya haqidagi fan yoqadi.",
+"U miya haqidagi fanni o'rganadi.",
+"Neyrofan bizga xotirani tushunishga yordam beradi.",
+"So'nggi yillarda yangi vositalar miya haqidagi fanni o'zgartirib yubordi.",
+"Neyrofandagi yutuqlar shifokorlarga depressiyani davolashning yaxshiroq usullarini bermoqda.",
+"Neyrofan biz sof aqliy deb hisoblaydigan qarorlarimizni his-tuyg'ularimiz qanchalik chuqur shakllantirishini ochib berdi."
 ]
 },
 "brains": {

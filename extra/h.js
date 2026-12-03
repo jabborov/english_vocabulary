@@ -2112,6 +2112,28 @@ VOCAB_EXTRA_STORE('h', {
 "Tog' cho'qqisidan quyosh chiqishi hech bir surat ifoda eta olmaydigan ilohiy go'zallikka ega edi."
 ]
 },
+"heavier": {
+"p": "adjective",
+"ipa": "/ˈheviə(r)/",
+"def": "(comparative of heavy) weighing more; (of a person) having more fat on the body",
+"tr": "og'irroq / to'laroq",
+"lv": [
+"He is heavier now.",
+"My brother is heavier than me.",
+"She was a bit heavier after the holidays.",
+"He has become heavier since he stopped playing football.",
+"Doctors warned that being much heavier could put strain on his heart.",
+"Studies suggest that people who sleep poorly tend to become heavier over time, partly because tiredness affects appetite."
+],
+"uz": [
+"U hozir og'irroq.",
+"Akam mendan og'irroq.",
+"Bayramlardan keyin u biroz to'lishgan edi.",
+"Futbol o'ynashni tashlaganidan beri u semirib ketdi.",
+"Shifokorlar ancha og'irroq bo'lish uning yuragiga zo'r kelishi mumkinligidan ogohlantirdi.",
+"Tadqiqotlar shuni ko'rsatadiki, yomon uxlaydigan odamlar vaqt o'tishi bilan semirishga moyil, buning qisman sababi charchoq ishtahaga ta'sir qilishidir."
+]
+},
 "heaviness": {
 "p": "noun",
 "ipa": "/ˈhevinəs/",

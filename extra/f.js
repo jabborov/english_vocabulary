@@ -5500,6 +5500,50 @@ VOCAB_EXTRA_STORE('f', {
 "Yangi direktor o'tmishdagi xatolar ustida to'xtalib qolish o'rniga o'sish va innovatsiyaga qaratilgan kelajakka yo'naltirilgan strategiyani qabul qildi."
 ]
 },
+"foster care": {
+"p": "noun",
+"ipa": "/ˈfɒstə keə(r)/",
+"def": "care given to a child by a family that is not its own, usually for a limited time, arranged by the authorities",
+"tr": "vaqtincha oilaviy tarbiya / homiylik tarbiyasi",
+"lv": [
+"He grew up in foster care.",
+"The baby is in foster care.",
+"She spent two years in foster care.",
+"Many children in foster care move between several homes.",
+"The council is looking for more families willing to provide foster care.",
+"Young people leaving foster care at eighteen often need extra support to find housing and work."
+],
+"uz": [
+"U vaqtincha tarbiyaga berilgan oilada o'sgan.",
+"Chaqaloq homiy oila tarbiyasida.",
+"U ikki yil homiy oila qaramog'ida bo'lgan.",
+"Homiy oilalar qaramog'idagi ko'p bolalar bir necha uy almashadi.",
+"Kengash bolalarni vaqtincha tarbiyaga olishga tayyor ko'proq oilalarni qidirmoqda.",
+"O'n sakkiz yoshda homiylik tarbiyasini tark etayotgan yoshlarga uy-joy va ish topish uchun ko'pincha qo'shimcha yordam kerak bo'ladi."
+]
+},
+"foster carer": {
+"p": "noun",
+"ipa": "/ˈfɒstə keərə(r)/",
+"def": "a person who takes a child into their family for a period of time without becoming the child's legal parent",
+"tr": "homiy ota yoki ona / vaqtincha tarbiyachi",
+"lv": [
+"She is a foster carer.",
+"My aunt became a foster carer.",
+"Our foster carer was very kind to us.",
+"He has worked as a foster carer for over ten years.",
+"Foster carers receive training and an allowance to cover the cost of looking after a child.",
+"Being a foster carer means loving a child fully while accepting that they may one day return to their own family."
+],
+"uz": [
+"U homiy ona.",
+"Xolam bolalarni vaqtincha tarbiyaga oladigan bo'ldi.",
+"Bizning homiy onamiz bizga juda mehribon edi.",
+"U o'n yildan ortiq homiy ota bo'lib kelmoqda.",
+"Homiy tarbiyachilar o'qitiladi va bolaga qarash xarajatlarini qoplash uchun nafaqa oladi.",
+"Homiy ota-ona bo'lish bolani butun qalbing bilan sevish va bir kun u o'z oilasiga qaytishi mumkinligini qabul qilish demakdir."
+]
+},
 "foul-smelling": {
 "p": "adjective",
 "ipa": "/ˌfaʊl ˈsmelɪŋ/",

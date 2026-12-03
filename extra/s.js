@@ -3982,6 +3982,28 @@ VOCAB_EXTRA_STORE('s', {
 "Uzoq vaqt davomida keksalikdagi xotira yo'qolishi kasallik sifatida davolanmay, oddiy qarilik zaifligi deb e'tiborsiz qoldirilgan."
 ]
 },
+"senior manager": {
+"p": "noun",
+"ipa": "/ˌsiːniə ˈmænɪdʒə(r)/",
+"def": "a person with a high position in a company who is responsible for managing other managers or a large area of work",
+"tr": "katta menejer / yuqori lavozimli rahbar",
+"lv": [
+"She is a senior manager.",
+"My dad is a senior manager.",
+"The senior manager signed the plan.",
+"He became a senior manager at the age of thirty.",
+"All senior managers must attend the meeting on Monday morning.",
+"As a senior manager, she is responsible not only for results but also for developing the next generation of leaders."
+],
+"uz": [
+"U katta menejer.",
+"Dadam katta menejer.",
+"Katta menejer rejani imzoladi.",
+"U o'ttiz yoshida katta menejer bo'ldi.",
+"Barcha katta menejerlar dushanba kuni ertalabki yig'ilishda qatnashishi shart.",
+"Katta menejer sifatida u nafaqat natijalar, balki rahbarlarning keyingi avlodini tayyorlash uchun ham javobgar."
+]
+},
 "senseless": {
 "p": "adjective",
 "ipa": "/ˈsensləs/",
@@ -7854,6 +7876,28 @@ VOCAB_EXTRA_STORE('s', {
 "U xasis emas edi, shunchaki ehtiyotkorona sarflash tinch nafaqaning kaliti deb hisoblardi."
 ]
 },
+"skinnier": {
+"p": "adjective",
+"ipa": "/ˈskɪniə(r)/",
+"def": "(comparative of skinny) thinner, often in a way that is not attractive",
+"tr": "ozg'inroq / oriqroq",
+"lv": [
+"He is skinnier now.",
+"My sister is skinnier than me.",
+"The dog looked skinnier after the winter.",
+"You look skinnier than when I last saw you.",
+"He came back from the long trip much skinnier and very tired.",
+"Fashion magazines have been criticized for showing ever skinnier models as the ideal for young women."
+],
+"uz": [
+"U hozir ozg'inroq.",
+"Singlim mendan ozg'inroq.",
+"Qishdan keyin it oriqroq ko'rindi.",
+"Oxirgi marta ko'rganimdagidan ozg'inroq ko'rinyapsiz.",
+"U uzoq safardan ancha ozib va juda charchab qaytdi.",
+"Moda jurnallari yosh ayollar uchun ideal sifatida tobora oriqroq modellarni ko'rsatgani uchun tanqid qilinmoqda."
+]
+},
 "skip through": {
 "p": "phrasal verb",
 "ipa": "/ˌskɪp ˈθruː/",
@@ -8358,6 +8402,28 @@ VOCAB_EXTRA_STORE('s', {
 "Qurbaqaning terisi shilimshiq qatlam bilan qoplangan.",
 "Yalang'och shilliqqurtlar notekis yerda harakatlanishga yordam beradigan shilimshiq ishlab chiqaradi.",
 "Olimlar ayrim dengiz jonzotlarining shilimshig'ini o'rganmoqda, chunki u yangi dorilar yaratishga yordam berishi mumkin."
+]
+},
+"slimmer": {
+"p": "adjective",
+"ipa": "/ˈslɪmə(r)/",
+"def": "(comparative of slim) thinner, in a way that is attractive",
+"tr": "xushbichimroq / qaddi-qomati kelishganroq",
+"lv": [
+"She is slimmer now.",
+"He looks slimmer.",
+"I want to be slimmer this summer.",
+"Walking every day helped her get slimmer.",
+"He is much slimmer and fitter since he started cycling to work.",
+"Rather than simply trying to look slimmer, doctors advise focusing on healthy habits that you can keep for life."
+],
+"uz": [
+"U hozir xushbichimroq.",
+"U ozg'inroq ko'rinadi.",
+"Men bu yoz xushbichimroq bo'lishni xohlayman.",
+"Har kuni piyoda yurish unga ozishga yordam berdi.",
+"Ishga velosipedda borishni boshlaganidan beri u ancha ozib, baquvvatroq bo'ldi.",
+"Shifokorlar shunchaki ozg'inroq ko'rinishga intilish o'rniga umr bo'yi saqlab qolish mumkin bo'lgan sog'lom odatlarga e'tibor berishni maslahat berishadi."
 ]
 },
 "slip out": {
@@ -18500,6 +18566,28 @@ VOCAB_EXTRA_STORE('s', {
 "Yozda sayyohlar sohilga to'da-to'da bo'lib kelishadi.",
 "Aktyor mehmonxonadan chiqqanida jurnalistlar uning atrofini o'rab olishdi.",
 "Bir to'da chigirtka bir necha soat ichida butun hosilni yo'q qilib, dehqonlarni quruq qoldirishi mumkin."
+]
+},
+"swearing-in": {
+"p": "noun",
+"ipa": "/ˌsweərɪŋ ˈɪn/",
+"def": "a ceremony at which somebody officially starts a new job or position by making a formal promise",
+"tr": "qasamyod marosimi / lavozimga kirishish",
+"lv": [
+"The swearing-in is today.",
+"We watched the swearing-in.",
+"The swearing-in took ten minutes.",
+"Thousands came to see the president's swearing-in.",
+"The new ministers will take part in a swearing-in at the palace tomorrow.",
+"The swearing-in, broadcast live across the country, marked a peaceful transfer of power after a bitter election."
+],
+"uz": [
+"Qasamyod marosimi bugun.",
+"Biz qasamyod marosimini tomosha qildik.",
+"Qasamyod marosimi o'n daqiqa davom etdi.",
+"Prezidentning qasamyodini ko'rish uchun minglab odamlar keldi.",
+"Yangi vazirlar ertaga saroyda qasamyod marosimida qatnashadi.",
+"Butun mamlakat bo'ylab jonli efirda ko'rsatilgan qasamyod marosimi keskin saylovlardan keyin hokimiyatning tinch yo'l bilan topshirilishini belgiladi."
 ]
 },
 "sweater": {

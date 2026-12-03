@@ -2750,6 +2750,28 @@ VOCAB_EXTRA_STORE('i', {
 "Mamlakatda beshta bosh vazir birin-ketin tez almashdi, bu esa uzoq muddatli rejalashtirishni deyarli imkonsiz qildi."
 ]
 },
+"in terms of money": {
+"p": "phrase",
+"ipa": "/ɪn ˌtɜːmz əv ˈmʌni/",
+"def": "when you think about money; financially",
+"tr": "pul jihatidan / moliyaviy jihatdan",
+"lv": [
+"It is cheap in terms of money.",
+"In terms of money, we are fine.",
+"The job is good in terms of money.",
+"In terms of money, the trip was a big success.",
+"The new plan is better in terms of money, but it will take more time.",
+"In terms of money, the project made sense, yet many people doubted whether it was worth the damage to the environment."
+],
+"uz": [
+"Pul jihatidan bu arzon.",
+"Pul jihatidan bizda hammasi joyida.",
+"Bu ish pul jihatidan yaxshi.",
+"Moliyaviy jihatdan sayohat juda muvaffaqiyatli bo'ldi.",
+"Yangi reja pul jihatidan yaxshiroq, lekin ko'proq vaqt oladi.",
+"Pul jihatidan loyiha o'zini oqlardi, biroq ko'pchilik u atrof-muhitga yetkazadigan zararga arziydimi, degan shubhada edi."
+]
+},
 "in the area": {
 "p": "phrase",
 "ipa": "/ɪn ði ˈeəriə/",
@@ -3982,6 +4004,28 @@ VOCAB_EXTRA_STORE('i', {
 "Hisobotda kompaniya sir saqlashni afzal ko'rgan bir nechta noqulay faktlar bor edi."
 ]
 },
+"incorrectness": {
+"p": "noun",
+"ipa": "/ˌɪnkəˈrektnəs/",
+"def": "the fact of being wrong or not true; the fact of not following accepted rules of behaviour",
+"tr": "noto'g'rilik / xatolik",
+"lv": [
+"I saw the incorrectness.",
+"The incorrectness of the answer was clear.",
+"The teacher pointed out the incorrectness of my spelling.",
+"Nobody noticed the incorrectness of the figures until later.",
+"The report was criticized for the incorrectness of several key facts.",
+"He admitted the incorrectness of his earlier claims, which did much to restore public trust in him."
+],
+"uz": [
+"Men xatoni ko'rdim.",
+"Javobning noto'g'riligi aniq edi.",
+"O'qituvchi imlomdagi xatolarni ko'rsatib berdi.",
+"Raqamlarning noto'g'riligini ancha vaqtgacha hech kim sezmadi.",
+"Hisobot bir nechta asosiy faktlarning noto'g'riligi uchun tanqid qilindi.",
+"U avvalgi da'volarining noto'g'riligini tan oldi va bu jamoatchilikning unga bo'lgan ishonchini tiklashga ancha yordam berdi."
+]
+},
 "increased": {
 "p": "adjective",
 "ipa": "/ɪnˈkriːst/",
@@ -4508,6 +4552,50 @@ VOCAB_EXTRA_STORE('i', {
 "Havo juda sovuq, shuning uchun ichkarida ovqatlandik.",
 "Bo'ron paytida odamlarga uydan chiqmaslik tavsiya etiladi.",
 "Ko'pchiligimiz vaqtimizning to'qson foizdan ko'prog'ini bino ichida o'tkazamiz, shuning uchun xonadagi havo sifati kutilmaganda muhimdir."
+]
+},
+"induct": {
+"p": "verb",
+"ipa": "/ɪnˈdʌkt/",
+"def": "to formally give somebody a job or position of authority, especially as part of a ceremony",
+"tr": "lavozimga tayinlamoq / qasamyod qildirib kiritmoq",
+"lv": [
+"They inducted him today.",
+"She was inducted as mayor.",
+"The new judge was inducted last week.",
+"He was inducted into office in a short ceremony.",
+"The bishop was inducted in front of a large crowd at the cathedral.",
+"Before the new members could be inducted, each had to swear an oath to uphold the organization's principles."
+],
+"uz": [
+"Uni bugun lavozimga tayinlashdi.",
+"U shahar hokimi lavozimiga tayinlandi.",
+"Yangi sudya o'tgan hafta lavozimga kirishdi.",
+"U qisqa marosimda lavozimga tayinlandi.",
+"Episkop soborda ko'pchilik oldida lavozimga tayinlandi.",
+"Yangi a'zolar qabul qilinishidan oldin har biri tashkilot tamoyillariga sodiq qolishga qasamyod qilishi kerak edi."
+]
+},
+"induction": {
+"p": "noun",
+"ipa": "/ɪnˈdʌkʃn/",
+"def": "the process of formally giving somebody a new job or position, often in a ceremony",
+"tr": "lavozimga kirishish marosimi / tayinlash",
+"lv": [
+"The induction was today.",
+"We went to his induction.",
+"Her induction took place in the town hall.",
+"The induction of the new president was shown on TV.",
+"Family and friends attended the induction of the new head of the college.",
+"The induction ceremony, steeped in centuries-old tradition, marked the formal start of her term as chancellor."
+],
+"uz": [
+"Lavozimga tayinlash marosimi bugun bo'ldi.",
+"Biz uning lavozimga kirishish marosimiga bordik.",
+"Uning tayinlanish marosimi shahar hokimiyatida bo'lib o'tdi.",
+"Yangi prezidentning lavozimga kirishishi televizorda ko'rsatildi.",
+"Kollejning yangi rahbarini tayinlash marosimida oila a'zolari va do'stlari qatnashdi.",
+"Asrlik an'analarga boy bo'lgan tayinlash marosimi uning kansler sifatidagi faoliyatining rasmiy boshlanishini belgiladi."
 ]
 },
 "indulged": {
@@ -7984,6 +8072,28 @@ VOCAB_EXTRA_STORE('i', {
 "Tergovchilar yong'in sababini o'rganmoqda.",
 "Tibbiy tadqiqotning bosh tadqiqotchisi Oksforddagi professor.",
 "Avariyani tekshiruvchilar xulosalarini e'lon qilishdan oldin oylab qoldiqlarni o'rganishdi."
+]
+},
+"investiture": {
+"p": "noun",
+"ipa": "/ɪnˈvestɪtʃə(r)/",
+"def": "a ceremony at which somebody formally receives an official title or special powers",
+"tr": "unvon berish marosimi / lavozimga tantanali tayinlash",
+"lv": [
+"The investiture was long.",
+"He went to the investiture.",
+"The queen led the investiture.",
+"She received her medal at an investiture at the palace.",
+"The investiture of the new king drew guests from around the world.",
+"The investiture, with its ancient robes and rituals, reminded everyone of how much the monarchy depends on tradition."
+],
+"uz": [
+"Unvon berish marosimi uzoq davom etdi.",
+"U unvon berish marosimiga bordi.",
+"Qirolicha unvon berish marosimini olib bordi.",
+"U medalini saroydagi tantanali marosimda oldi.",
+"Yangi qirolning taxtga o'tirish marosimiga butun dunyodan mehmonlar keldi.",
+"Qadimiy liboslar va urf-odatlarga boy bu tantanali marosim monarxiya an'anaga qanchalik bog'liq ekanini hammaga eslatdi."
 ]
 },
 "invigorate": {

@@ -6446,6 +6446,28 @@ VOCAB_EXTRA_STORE('r', {
 "Sud rasmlar ularga qonuniy egalik qilgan oilaga qaytarilishi kerak, deb qaror chiqardi."
 ]
 },
+"rightness": {
+"p": "noun",
+"ipa": "/ˈraɪtnəs/",
+"def": "the quality of being correct, true or morally good",
+"tr": "to'g'rilik / haqlik",
+"lv": [
+"I believe in its rightness.",
+"He was sure of the rightness of his answer.",
+"She never doubted the rightness of her choice.",
+"They argued about the rightness of the new law.",
+"Time has proved the rightness of the decision to close the old factory.",
+"Convinced of the rightness of their cause, the protesters refused to leave the square despite the cold."
+],
+"uz": [
+"Men uning to'g'riligiga ishonaman.",
+"U javobining to'g'riligiga amin edi.",
+"U o'z tanlovining to'g'riligiga hech qachon shubha qilmagan.",
+"Ular yangi qonunning to'g'riligi haqida bahslashishdi.",
+"Vaqt eski zavodni yopish haqidagi qarorning to'g'ri ekanini isbotladi.",
+"O'z ishlarining haqligiga ishongan namoyishchilar sovuqqa qaramay maydonni tark etishdan bosh tortishdi."
+]
+},
 "rights": {
 "p": "noun",
 "ipa": "/raɪts/",

@@ -3344,6 +3344,28 @@ VOCAB_EXTRA_STORE('c', {
 "Romanda or-nomus tuyg'usi zamonaviy dunyoda g'alati darajada begona tuyuladigan ritsarona qahramon tasvirlangan."
 ]
 },
+"chomp": {
+"p": "verb",
+"ipa": "/tʃɒmp/",
+"def": "to eat or bite food noisily",
+"tr": "chapillatib yemoq / kavshamoq",
+"lv": [
+"The dog chomps its food.",
+"He chomped an apple.",
+"The kids were chomping on popcorn during the film.",
+"She sat on the bench, chomping a sandwich and reading a book.",
+"The horse chomped happily on the hay while we cleaned the stable.",
+"Chomping loudly through a bag of crisps, he seemed completely unaware of the annoyed looks around him."
+],
+"uz": [
+"It ovqatini chapillatib yeydi.",
+"U olmani qarsillatib yedi.",
+"Bolalar film paytida popkornni qarsillatib yeyishardi.",
+"U skameykada o'tirib, buterbrodni chapillatib yegancha kitob o'qirdi.",
+"Biz otxonani tozalayotganimizda ot pichanni maza qilib kavshardi.",
+"Bir paket chipsni ovoz chiqarib yeyar ekan, u atrofdagilarning norozi nigohlarini umuman sezmayotgandek edi."
+]
+},
 "choosing": {
 "p": "noun",
 "ipa": "/ˈtʃuːzɪŋ/",

@@ -42,8 +42,8 @@ For each word you get:
 | Part | Topics | Words | Example sentences |
 |---|---|---|---|
 | Part 1 | **508** | **11,574** | **69,444** |
-| Part 2 | **106** | **3,166** | **18,996** |
-| **Total** | **614** | **14,740** | **88,440** |
+| Part 2 | **112** | **3,291** | **19,746** |
+| **Total** | **620** | **14,865** | **89,190** |
 
 Example sentences = the A1–C2 sentences (six per word). Every word also has its original example sentence, and all sentences have Uzbek translations.
 
@@ -61,7 +61,7 @@ english_vocabulary/
 ├── tr-loader.js           # Loads one topic's Uzbek translations only when needed
 ├── translations/          # Uzbek translations of the A1–C2 example sentences, one file per topic
 │   ├── part1/             # 0001.js … 0508.js
-│   └── part2/             # 0001.js … 0106.js
+│   └── part2/             # 0001.js … 0112.js
 ├── synonyms.js            # Synonyms and opposites for adjectives, nouns, verbs, adverbs, determiners and pronouns
 ├── random.js              # Random word feature
 ├── today.js               # Today review list (main page), Clear and Copy URL

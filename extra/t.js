@@ -3872,6 +3872,28 @@ VOCAB_EXTRA_STORE('t', {
 "Tinglovchilar ulkan zalga siyrak tarqalib o'tirgani uchun ma'ruzachi hammadan oldinga o'tishni so'radi."
 ]
 },
+"thinner": {
+"p": "adjective",
+"ipa": "/ˈθɪnə(r)/",
+"def": "(comparative of thin) having less fat on the body",
+"tr": "ozg'inroq / oriqroq",
+"lv": [
+"He is thinner now.",
+"She is thinner than her sister.",
+"You look thinner. Are you well?",
+"He got thinner when he was ill.",
+"After months of training, the runner was thinner but much stronger.",
+"Being thinner is not always healthier, as some very slim people have poor diets and little muscle."
+],
+"uz": [
+"U hozir ozg'inroq.",
+"U singlisidan ozg'inroq.",
+"Ozib qolibsiz. Yaxshimisiz?",
+"Kasal bo'lganida u ozib ketdi.",
+"Oylab mashq qilgandan keyin yuguruvchi ozg'inroq, lekin ancha kuchliroq bo'ldi.",
+"Ozg'inroq bo'lish har doim ham sog'lomroq degani emas, chunki ba'zi juda ozg'in odamlar yomon ovqatlanadi va mushaklari kam bo'ladi."
+]
+},
 "thinness": {
 "p": "noun",
 "ipa": "/ˈθɪnnəs/",

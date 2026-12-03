@@ -3586,6 +3586,28 @@ VOCAB_EXTRA_STORE('o', {
 "Shifokorlar spirtli ichimliklarni muntazam ravishda me'yoridan ortiq iste'mol qilish jigarga uzoq muddatli jiddiy zarar yetkazishi mumkinligini ogohlantiradi."
 ]
 },
+"overjoyed": {
+"p": "adjective",
+"ipa": "/ˌəʊvəˈdʒɔɪd/",
+"def": "extremely happy",
+"tr": "juda xursand / quvonchdan boshi osmonda",
+"lv": [
+"I am overjoyed!",
+"She was overjoyed to see him.",
+"We were overjoyed with the news.",
+"He was overjoyed when he passed his driving test.",
+"The family were overjoyed to hear that the missing dog had been found.",
+"Although she was overjoyed at winning the prize, she was quick to thank everyone who had helped her."
+],
+"uz": [
+"Men juda xursandman!",
+"U uni ko'rib juda xursand bo'ldi.",
+"Bu xabardan nihoyatda quvondik.",
+"U haydovchilik imtihonidan o'tganida quvonchdan boshi osmonga yetdi.",
+"Yo'qolgan it topilganini eshitib, oila behad xursand bo'ldi.",
+"Mukofotni yutganidan juda xursand bo'lsa-da, u darhol o'ziga yordam bergan har bir kishiga minnatdorchilik bildirdi."
+]
+},
 "overlie": {
 "p": "verb",
 "ipa": "/ˌəʊvəˈlaɪ/",
