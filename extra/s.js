@@ -418,6 +418,28 @@ VOCAB_EXTRA_STORE('s', {
 "Sotuvchining puxta tayyorlangan nutqi eski mashinani arzon xariddek ko'rsatdi, lekin keyin uning ko'p kamchiliklarini aniqladik."
 ]
 },
+"sales rep": {
+"p": "noun",
+"ipa": "/ˈseɪlz rep/",
+"def": "(informal) a person whose job is to sell a company's products, often by travelling to visit customers",
+"tr": "savdo vakili / savdo agenti",
+"lv": [
+"She is a sales rep.",
+"A sales rep called me today.",
+"The sales rep showed us the new phones.",
+"He works as a sales rep for a big drinks company.",
+"As a sales rep, she spends most of the week driving between clients.",
+"The best sales reps understand their customers' needs rather than simply pushing whatever product earns the highest commission."
+],
+"uz": [
+"U savdo vakili.",
+"Bugun menga savdo vakili qo'ng'iroq qildi.",
+"Savdo vakili bizga yangi telefonlarni ko'rsatdi.",
+"U yirik ichimliklar kompaniyasida savdo agenti bo'lib ishlaydi.",
+"Savdo vakili sifatida u haftaning ko'p qismini mijozlar oldiga mashinada borib-kelib o'tkazadi.",
+"Eng yaxshi savdo vakillari eng ko'p komissiya keltiradigan mahsulotni shunchaki tiqishtirish o'rniga mijozlarning ehtiyojlarini tushunadi."
+]
+},
 "sales slip": {
 "p": "noun",
 "ipa": "/ˈseɪlz slɪp/",
@@ -9174,6 +9196,28 @@ VOCAB_EXTRA_STORE('s', {
 "Uydan ishlashning muammosi shundaki, ishni hayotning qolgan qismidan ajratish qiyin bo'lishi mumkin."
 ]
 },
+"snap at": {
+"p": "phrasal verb",
+"ipa": "/ˈsnæp ət/",
+"def": "to speak to somebody in a sudden, angry and unfriendly way",
+"tr": "jerkib bermoq / zarda qilmoq",
+"lv": [
+"Don't snap at me!",
+"He snapped at his sister.",
+"I'm sorry I snapped at you this morning.",
+"She often snaps at people when she is tired.",
+"The manager snapped at a customer and later had to apologize.",
+"Stress at work had made him so irritable that he began to snap at his family over the smallest things."
+],
+"uz": [
+"Menga jerkima!",
+"U singlisiga zarda qildi.",
+"Bugun ertalab sizga jerkib berganim uchun uzr.",
+"U charchaganda ko'pincha odamlarga zarda qiladi.",
+"Menejer mijozga jerkib berdi va keyin kechirim so'rashiga to'g'ri keldi.",
+"Ishdagi stress uni shunchalik asabiy qilib qo'ygan ediki, u eng arzimas narsalar uchun ham oilasiga jerkiy boshladi."
+]
+},
 "snap off": {
 "p": "phrasal verb",
 "ipa": "/ˌsnæp ˈɒf/",
@@ -9854,6 +9898,28 @@ VOCAB_EXTRA_STORE('s', {
 "Yiqilgan bolalarni himoya qilish uchun o'yin maydonchalari yumshoq qoplamali bo'lishi kerak.",
 "Fizioterapevtlar to'piq jarohatidan keyin ko'pincha yumshoq yuzada mashq qilishni tavsiya qiladi.",
 "Yumshoq yuza bo'g'imlarga tushadigan zarbani kamaytirsa-da, tanani muvozanatda ushlab turadigan mushaklardan ko'proq kuch talab qiladi."
+]
+},
+"soft touch": {
+"p": "noun",
+"ipa": "/ˌsɒft ˈtʌtʃ/",
+"def": "(informal) a person who is easily persuaded to give or lend money or to do what others want",
+"tr": "ko'ngilchan odam / yumshoq odam",
+"lv": [
+"Dad is a soft touch.",
+"Grandma is a soft touch with sweets.",
+"The kids know their uncle is a soft touch.",
+"I'm a soft touch when friends ask to borrow money.",
+"The new teacher was seen as a soft touch, so the class tested her patience.",
+"He has a reputation as a soft touch, and some of his less honest acquaintances have taken advantage of his generosity."
+],
+"uz": [
+"Dadam ko'ngilchan odam.",
+"Buvim shirinlik masalasida juda yumshoq.",
+"Bolalar tog'alari ko'ngilchan ekanini bilishadi.",
+"Do'stlarim qarz so'rashsa, yo'q deya olmayman.",
+"Yangi o'qituvchini yumshoq odam deb bilishgani uchun sinf uning sabrini sinab ko'rdi.",
+"U ko'ngilchan odam sifatida tanilgan va ba'zi unchalik halol bo'lmagan tanishlari uning saxiyligidan foydalanib qolishgan."
 ]
 },
 "softback": {
@@ -13198,6 +13264,28 @@ VOCAB_EXTRA_STORE('s', {
 "Zinapoya talabalarga to'la edi.",
 "Kirish zalidan keng marmar zinapoya ko'tariladi.",
 "Yong'in chiqqan taqdirda liftdan emas, faqat favqulodda zinapoyadan foydalaning."
+]
+},
+"stake": {
+"p": "noun",
+"ipa": "/steɪk/",
+"def": "a wooden or metal post with a pointed end, pushed into the ground to support something or mark a place",
+"tr": "qoziq",
+"lv": [
+"Hit the stake.",
+"He pushed a stake into the ground.",
+"We tied the young tree to a stake.",
+"The tent was held down with wooden stakes.",
+"The farmer marked the edge of his field with a row of stakes.",
+"Before building work began, the surveyors placed stakes at each corner to show exactly where the walls would stand."
+],
+"uz": [
+"Qoziqni uring.",
+"U yerga qoziq qoqdi.",
+"Biz yosh daraxtni qoziqqa bog'ladik.",
+"Chodir yog'och qoziqlar bilan mahkamlangan edi.",
+"Fermer dalasining chetini bir qator qoziqlar bilan belgiladi.",
+"Qurilish ishlari boshlanishidan oldin o'lchovchilar devorlar aynan qayerda turishini ko'rsatish uchun har bir burchakka qoziq qoqishdi."
 ]
 },
 "stale": {

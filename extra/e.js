@@ -4224,6 +4224,28 @@ VOCAB_EXTRA_STORE('e', {
 "O'zgarishlar ko'pincha kichik bo'lsa-da, har safar yangi telefon chiqqanda odamlar soatlab navbatda turishadi."
 ]
 },
+"everyday language": {
+"p": "noun",
+"ipa": "/ˌevrideɪ ˈlæŋɡwɪdʒ/",
+"def": "the ordinary language that people use when they talk to each other, not formal or technical language",
+"tr": "kundalik til / so'zlashuv tili",
+"lv": [
+"Use everyday language.",
+"Please explain it in everyday language.",
+"This word is not used in everyday language.",
+"Good doctors explain things in everyday language.",
+"The guide is written in everyday language, so anyone can follow the instructions.",
+"Scientists are increasingly encouraged to present their findings in everyday language that the general public can understand."
+],
+"uz": [
+"Oddiy tilda gapiring.",
+"Iltimos, buni oddiy tilda tushuntiring.",
+"Bu so'z kundalik tilda ishlatilmaydi.",
+"Yaxshi shifokorlar narsalarni oddiy so'zlashuv tilida tushuntiradi.",
+"Qo'llanma kundalik tilda yozilgan, shuning uchun ko'rsatmalarga har kim amal qila oladi.",
+"Olimlar o'z kashfiyotlarini keng jamoatchilik tushunadigan kundalik tilda taqdim etishga tobora ko'proq undalmoqda."
+]
+},
 "everyone": {
 "p": "pronoun",
 "ipa": "/ˈevriwʌn/",
@@ -5366,6 +5388,28 @@ VOCAB_EXTRA_STORE('e', {
 "Narxlarning oshishini osongina tushuntirish mumkin.",
 "Eski uylardagi g'alati tovushlarning aksariyatini harorat o'zgarishi bilan izohlash mumkin.",
 "Tadqiqotchilar sun'iy intellekt tushunarli bo'lishini xohlashadi, toki odamlar uning nega muayyan qarorlar qabul qilishini anglay olsin."
+]
+},
+"explaining": {
+"p": "noun",
+"ipa": "/ɪkˈspleɪnɪŋ/",
+"def": "the act of making something clear or easy to understand by giving more information",
+"tr": "tushuntirish / izohlash",
+"lv": [
+"This needs explaining.",
+"Thanks for the explaining.",
+"Some explaining helped me understand.",
+"There was a lot of explaining to do after the mistake.",
+"Her careful explaining of each step made the recipe easy to follow.",
+"Good teaching involves less explaining and more guiding students to discover answers for themselves."
+],
+"uz": [
+"Buni tushuntirish kerak.",
+"Tushuntirib berganingiz uchun rahmat.",
+"Biroz tushuntirish menga tushunishga yordam berdi.",
+"Xatodan keyin ko'p narsani tushuntirishga to'g'ri keldi.",
+"Uning har bir bosqichni sinchiklab tushuntirishi retseptga amal qilishni osonlashtirdi.",
+"Yaxshi o'qitish kamroq tushuntirish va ko'proq o'quvchilarni javoblarni o'zlari topishga yo'naltirishni anglatadi."
 ]
 },
 "explicable": {

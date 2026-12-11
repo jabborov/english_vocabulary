@@ -4246,6 +4246,28 @@ VOCAB_EXTRA_STORE('m', {
 "Tadqiqotchilar ongga ta'sir qiluvchi dori qat'iy nazorat ostida og'ir depressiyani davolashga yordam bera oladimi, shuni o'rganishmoqda."
 ]
 },
+"minder": {
+"p": "noun",
+"ipa": "/ˈmaɪndə(r)/",
+"def": "a person whose job is to look after and protect somebody, or to go with them and watch what they do",
+"tr": "hamroh / qo'riqchi / kuzatuvchi",
+"lv": [
+"He has a minder.",
+"The singer came with her minder.",
+"A minder stayed with the children all day.",
+"The young actor was never allowed out without a minder.",
+"Foreign journalists had to travel with an official minder at all times.",
+"The minder's job was not only to protect the visitors but also to make sure they did not speak to anyone without permission."
+],
+"uz": [
+"Uning hamrohi bor.",
+"Qo'shiqchi qo'riqchisi bilan keldi.",
+"Kun bo'yi bolalar yonida bir kuzatuvchi bo'ldi.",
+"Yosh aktyorga hamrohsiz tashqariga chiqishga hech qachon ruxsat berilmasdi.",
+"Chet ellik jurnalistlar doimo rasmiy kuzatuvchi bilan birga yurishlari shart edi.",
+"Kuzatuvchining vazifasi nafaqat mehmonlarni himoya qilish, balki ularning ruxsatsiz hech kim bilan gaplashmasligini ta'minlash ham edi."
+]
+},
 "mindlessly": {
 "p": "adverb",
 "ipa": "/ˈmaɪndləsli/",
@@ -4948,6 +4970,28 @@ VOCAB_EXTRA_STORE('m', {
 "U, qiz ketib qolgan degan xato fikr bilan harakat qildi.",
 "Til o'rganish faqat bolalar uchun degan noto'g'ri tasavvur mavjud.",
 "Faqat mehnatning o'zi muvaffaqiyatni kafolatlaydi degan xato fikr odamlarni o'z nazoratidan tashqaridagi holatlar uchun aybdor his qildirishi mumkin."
+]
+},
+"mistreat": {
+"p": "verb",
+"ipa": "/ˌmɪsˈtriːt/",
+"def": "to treat a person or an animal in a cruel, unkind or unfair way",
+"tr": "yomon muomala qilmoq / azob bermoq",
+"lv": [
+"Do not mistreat animals.",
+"He never mistreats his workers.",
+"The dog was mistreated by its owner.",
+"Some workers said the company mistreated them.",
+"Anyone who mistreats a child in their care can face serious legal action.",
+"Reports that prisoners had been mistreated led to an independent investigation and new rules for the guards."
+],
+"uz": [
+"Hayvonlarga yomon muomala qilmang.",
+"U hech qachon ishchilariga yomon munosabatda bo'lmaydi.",
+"Itga egasi yomon muomala qilgan.",
+"Ba'zi ishchilar kompaniya ularga yomon munosabatda bo'lganini aytishdi.",
+"O'z qaramog'idagi bolaga yomon muomala qilgan har qanday shaxs jiddiy huquqiy javobgarlikka tortilishi mumkin.",
+"Mahbuslarga yomon muomala qilingani haqidagi xabarlar mustaqil tergov o'tkazilishiga va qo'riqchilar uchun yangi qoidalar joriy etilishiga olib keldi."
 ]
 },
 "mitten": {

@@ -990,6 +990,28 @@ VOCAB_EXTRA_STORE('w', {
 "Hamshiraning sokin ziyrakligi tufayli bemor ahvolidagi eng kichik o'zgarish ham darhol sezilardi."
 ]
 },
+"watchman": {
+"p": "noun",
+"ipa": "/ˈwɒtʃmən/",
+"def": "a person whose job is to guard a building or an area, especially at night",
+"tr": "qorovul / soqchi",
+"lv": [
+"The watchman is here.",
+"A watchman guards the factory.",
+"The night watchman opened the gate for us.",
+"The watchman walks around the building every hour.",
+"The old watchman knew every corner of the market and every face that passed through it.",
+"Although cameras have replaced many night watchmen, some businesses still prefer a person who can respond quickly to problems."
+],
+"uz": [
+"Qorovul shu yerda.",
+"Zavodni qorovul qo'riqlaydi.",
+"Tungi qorovul biz uchun darvozani ochdi.",
+"Qorovul har soatda bino atrofini aylanib chiqadi.",
+"Keksa qorovul bozorning har bir burchagini va u yerdan o'tgan har bir chehrani bilardi.",
+"Kameralar ko'plab tungi qorovullarning o'rnini egallagan bo'lsa-da, ba'zi korxonalar hamon muammolarga tez javob bera oladigan odamni afzal ko'radi."
+]
+},
 "water dispenser": {
 "p": "noun",
 "ipa": "/ˈwɔːtə dɪspensə(r)/",

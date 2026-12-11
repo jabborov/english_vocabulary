@@ -1320,6 +1320,50 @@ VOCAB_EXTRA_STORE('b', {
 "Bir paytlar uyida hammomi bo'lmagan ishchilar foydalangan Viktoriya davri hammomlari suzish markazi sifatida qayta tiklandi."
 ]
 },
+"batsman": {
+"p": "noun",
+"ipa": "/ˈbætsmən/",
+"def": "(in cricket) a player who hits the ball with a bat",
+"tr": "to'p uruvchi o'yinchi (kriketda)",
+"lv": [
+"He is a good batsman.",
+"The batsman hit the ball hard.",
+"The bowler threw the ball to the batsman.",
+"Their best batsman scored a hundred runs today.",
+"A patient batsman can wear down even the strongest bowling attack.",
+"Although he was celebrated as an elegant batsman, critics argued that he rarely performed well under pressure."
+],
+"uz": [
+"U yaxshi to'p uruvchi.",
+"To'p uruvchi to'pga qattiq zarba berdi.",
+"To'p otuvchi to'pni to'p uruvchiga tashladi.",
+"Ularning eng yaxshi to'p uruvchisi bugun yuz ochko to'pladi.",
+"Sabrli to'p uruvchi hatto eng kuchli to'p otuvchilarni ham holdan toydirishi mumkin.",
+"U nafis o'ynaydigan to'p uruvchi sifatida mashhur bo'lsa-da, tanqidchilar u bosim ostida kamdan-kam yaxshi o'ynaydi, deb ta'kidlashdi."
+]
+},
+"batter": {
+"p": "noun",
+"ipa": "/ˈbætə(r)/",
+"def": "(in cricket and baseball) a player who hits the ball with a bat",
+"tr": "to'p uruvchi o'yinchi",
+"lv": [
+"The batter is ready.",
+"The batter missed the ball.",
+"The next batter walked onto the field.",
+"The pitcher threw three fast balls to the batter.",
+"A skilled batter watches the bowler's hand closely to judge the ball early.",
+"The young batter's calm response to such a hostile crowd impressed even the opposing team's coach."
+],
+"uz": [
+"To'p uruvchi tayyor.",
+"To'p uruvchi to'pni urolmadi.",
+"Navbatdagi to'p uruvchi maydonga chiqdi.",
+"To'p otuvchi to'p uruvchiga uchta tez to'p tashladi.",
+"Mohir to'p uruvchi to'pni erta baholash uchun to'p otuvchining qo'lini diqqat bilan kuzatadi.",
+"Yosh to'p uruvchining bunday dushmanona kayfiyatdagi tomoshabinlarga xotirjam munosabati hatto raqib jamoa murabbiyini ham hayratda qoldirdi."
+]
+},
 "battle zone": {
 "p": "noun",
 "ipa": "/ˈbætl zəʊn/",
@@ -1758,6 +1802,28 @@ VOCAB_EXTRA_STORE('b', {
 "Natijalar keyingi haftada kutilmoqda.",
 "Bugun kechqurun konsertga minglab muxlislar kutilmoqda.",
 "Yangi ko'prik bahorda ochilishi kutilmoqda, ammo kechikishlar doim bo'lishi mumkin."
+]
+},
+"be fair to": {
+"p": "phrase",
+"ipa": "/bi ˈfeə tə/",
+"def": "to treat somebody in a fair and honest way",
+"tr": "adolatli munosabatda bo'lmoq",
+"lv": [
+"Be fair to her.",
+"A good teacher is fair to every child.",
+"We must be fair to all our customers.",
+"To be fair to him, he did try his best.",
+"A good referee has to be fair to both teams, even when the crowd is shouting.",
+"Employers who want to keep good staff need to be fair to them in matters of pay, promotion and workload."
+],
+"uz": [
+"Unga adolatli bo'ling.",
+"Yaxshi o'qituvchi har bir bolaga adolatli munosabatda bo'ladi.",
+"Biz barcha mijozlarimizga adolatli bo'lishimiz kerak.",
+"Adolat yuzasidan aytganda, u qo'lidan kelganicha harakat qildi.",
+"Yaxshi hakam tomoshabinlar baqirayotgan paytda ham ikkala jamoaga adolatli bo'lishi kerak.",
+"Yaxshi xodimlarni saqlab qolmoqchi bo'lgan ish beruvchilar maosh, lavozim ko'tarilishi va ish hajmi masalalarida ularga adolatli munosabatda bo'lishi lozim."
 ]
 },
 "be fond of": {

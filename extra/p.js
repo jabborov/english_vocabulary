@@ -308,6 +308,28 @@ VOCAB_EXTRA_STORE('p', {
 "Quyosh botayotganda tog'lardagi qor och qizil tusda tovlandi."
 ]
 },
+"paling": {
+"p": "noun",
+"ipa": "/ˈpeɪlɪŋ/",
+"def": "a pointed piece of wood that is used with others to make a fence",
+"tr": "panjara taxtasi / qoziq",
+"lv": [
+"A paling is broken.",
+"He painted each paling white.",
+"The dog got through a gap in the palings.",
+"We need to replace three old palings in the fence.",
+"The garden was surrounded by wooden palings that had turned grey with age.",
+"After the storm, several palings lay scattered across the lawn, leaving the vegetable patch open to rabbits."
+],
+"uz": [
+"Bitta panjara taxtasi singan.",
+"U har bir panjara taxtasini oq rangga bo'yadi.",
+"It panjara taxtalari orasidagi tirqishdan o'tib ketdi.",
+"Devordagi uchta eski taxtani almashtirishimiz kerak.",
+"Bog' vaqt o'tishi bilan kulrang tusga kirgan yog'och panjara bilan o'ralgan edi.",
+"Bo'rondan keyin bir nechta panjara taxtasi maysazor bo'ylab sochilib yotar, sabzavot ekilgan joy esa quyonlar uchun ochiq qolgan edi."
+]
+},
 "pallor": {
 "p": "noun",
 "ipa": "/ˈpælə(r)/",

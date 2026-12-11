@@ -26553,5 +26553,1309 @@ window.VOCAB_EXAMPLES = {
       "Few leaders can live up to the huge hopes placed on them at the start.",
       "The real test of any presidency is whether it can live up to the excitement of inauguration day."
     ]
+  },
+  "0113": {
+    "ignore": [
+      "Don't ignore me!",
+      "He ignored my question.",
+      "My friend ignored my calls all weekend.",
+      "Ignoring someone after an argument can make things worse.",
+      "Deliberately ignoring a partner can be a form of emotional punishment.",
+      "Psychologists argue that being ignored activates the same brain regions as physical pain."
+    ],
+    "accidentally": [
+      "I accidentally broke a cup.",
+      "She accidentally deleted the text.",
+      "He accidentally sent the message to the wrong person.",
+      "Sometimes we accidentally ignore people when we are busy.",
+      "What feels like a deliberate snub may simply be a message accidentally left unread.",
+      "Not every silence is intentional: a friend may have accidentally overlooked your invitation amid dozens of notifications."
+    ],
+    "confusing": [
+      "This is confusing.",
+      "The message was confusing.",
+      "His silence was confusing to me.",
+      "It is confusing when a friend suddenly stops replying.",
+      "Mixed signals from a partner can be deeply confusing and upsetting.",
+      "The most confusing aspect of ghosting is that it leaves the rejected person with no explanation to make sense of."
+    ],
+    "disagreement": [
+      "We had a disagreement.",
+      "It was a small disagreement.",
+      "They had a disagreement about money.",
+      "It is better to talk about a disagreement than to ignore each other.",
+      "A disagreement handled calmly can actually strengthen a relationship.",
+      "Rather than resolving the disagreement, the silent treatment merely postpones it and adds resentment to the original problem."
+    ],
+    "psychology": [
+      "I study psychology.",
+      "Psychology is interesting.",
+      "She is a professor of psychology.",
+      "Psychology helps us understand why people ignore others.",
+      "Research in social psychology shows that exclusion damages our sense of belonging.",
+      "The psychology of rejection suggests that being ignored threatens fundamental human needs such as control and self-esteem."
+    ],
+    "settle": [
+      "Let's settle this.",
+      "They settled the problem.",
+      "We settled our argument over coffee.",
+      "Ignoring each other will not settle anything.",
+      "The couple finally settled their differences after a long, honest conversation.",
+      "Disputes are rarely settled by silence; more often they fester until one side can no longer bear the tension."
+    ],
+    "ghosting": [
+      "Ghosting is unkind.",
+      "Ghosting hurts people.",
+      "He ended the relationship by ghosting her.",
+      "Many people think ghosting is a cowardly way to end things.",
+      "Ghosting has become more common because dating apps make people feel easily replaceable.",
+      "Some argue that ghosting is justified when a relationship has become abusive, but in most cases it simply avoids an uncomfortable conversation."
+    ],
+    "horrendous": [
+      "It was horrendous.",
+      "The food was horrendous.",
+      "I had a horrendous day at work.",
+      "She said being ignored was a horrendous experience.",
+      "The silence that followed their argument was horrendous for both of them.",
+      "Victims often describe the experience as horrendous, not because of what was said, but because nothing was said at all."
+    ],
+    "sham": [
+      "It was a sham.",
+      "Their love was a sham.",
+      "The apology was just a sham.",
+      "She felt the whole relationship had been a sham.",
+      "When someone disappears without a word, you start to wonder whether everything was a sham.",
+      "Being ghosted can make people question their own judgement, leaving them convinced the relationship was a sham from the start."
+    ],
+    "rubbish": [
+      "I feel rubbish today.",
+      "That film was rubbish.",
+      "He is rubbish at replying to messages.",
+      "She felt rubbish after he stopped calling her.",
+      "Being left on read can make even the most confident person feel rubbish.",
+      "He insisted that his reasons were sound, but she dismissed them as rubbish and refused to speak to him."
+    ],
+    "after all": [
+      "He came after all.",
+      "Call him. After all, he is your friend.",
+      "She didn't ignore me after all.",
+      "You should answer him; after all, he apologised.",
+      "After all, everyone deserves an explanation when a relationship ends.",
+      "It seemed she had ghosted him, but it turned out, after all, that her phone had been broken for a week."
+    ],
+    "stick with": [
+      "Stick with me.",
+      "I will stick with you.",
+      "She stuck with him through hard times.",
+      "If you like someone, stick with them and talk things through.",
+      "Psychologists say that the people who stick with us during conflict are the ones we trust most.",
+      "Rather than disappearing at the first sign of trouble, she chose to stick with the relationship and work through their problems."
+    ],
+    "unprotected": [
+      "I feel unprotected.",
+      "The house was unprotected.",
+      "The child was left unprotected.",
+      "Opening up to someone can make you feel unprotected.",
+      "When a partner suddenly goes silent, we are left emotionally unprotected and unsure what to do.",
+      "Trusting someone means leaving yourself unprotected, which is why sudden rejection can feel so devastating."
+    ],
+    "lash out": [
+      "Don't lash out at me.",
+      "He lashed out in anger.",
+      "She lashed out at her friend for ignoring her.",
+      "Being rejected can make people lash out at those around them.",
+      "Instead of lashing out, try to explain calmly how the silence made you feel.",
+      "Research suggests that people who are repeatedly ignored are more likely to lash out, sometimes at people who had nothing to do with it."
+    ],
+    "lash": [
+      "The rain lashed the window.",
+      "He lashed the horse.",
+      "Strong winds lashed the coast.",
+      "She lashed him with criticism for ignoring her.",
+      "Feeling rejected, he lashed his former friend in a long, bitter message.",
+      "The waves lashed the rocks, much as her angry words lashed him when he finally reappeared after weeks of silence."
+    ],
+    "distance": [
+      "I need some distance.",
+      "There is distance between us now.",
+      "He began to distance himself from his friends.",
+      "Sometimes a little distance helps after an argument.",
+      "Gradually creating distance is a gentler alternative to ghosting someone overnight.",
+      "She recognised that the emotional distance between them had been growing long before he finally stopped answering her calls."
+    ],
+    "violently": [
+      "He shook violently.",
+      "She reacted violently.",
+      "The door was violently pushed open.",
+      "He argued violently with his brother.",
+      "People who feel deeply humiliated may respond violently rather than talk.",
+      "Studies of social exclusion show that some individuals, when ignored for long enough, lash out violently against those they blame."
+    ],
+    "nasty": [
+      "Don't be nasty.",
+      "That was a nasty thing to say.",
+      "He sent her a nasty message.",
+      "It is nasty to ignore someone who needs help.",
+      "Some people find a quick, honest goodbye less nasty than weeks of silence.",
+      "What begins as a simple misunderstanding can turn nasty if neither person is willing to break the silence."
+    ],
+    "uncertainty": [
+      "I hate uncertainty.",
+      "There is a lot of uncertainty.",
+      "The uncertainty kept me awake at night.",
+      "Not knowing why he stopped calling caused great uncertainty.",
+      "Uncertainty can be more painful than a clear but unpleasant answer.",
+      "Psychologists note that the uncertainty created by ghosting prevents people from finding closure and moving on."
+    ],
+    "rejection": [
+      "Rejection hurts.",
+      "I am afraid of rejection.",
+      "She felt rejection when he ignored her.",
+      "Everyone experiences rejection at some point in life.",
+      "Social rejection activates parts of the brain that also respond to physical pain.",
+      "Learning to cope with rejection, rather than avoiding every risk of it, is essential for building healthy relationships."
+    ],
+    "recover": [
+      "I will recover.",
+      "He recovered quickly.",
+      "She is recovering from a bad break-up.",
+      "It can take a long time to recover from rejection.",
+      "People recover from being ignored more quickly when they have supportive friends.",
+      "Without an explanation, the person who has been ghosted may struggle to recover, endlessly replaying what they might have done wrong."
+    ],
+    "reject": [
+      "She rejected me.",
+      "They rejected the idea.",
+      "He rejected her invitation.",
+      "Ignoring someone can feel like you are rejecting them.",
+      "Nobody likes to be rejected, but an honest answer is kinder than silence.",
+      "Fearing that she would reject him face to face, he chose to disappear instead, which hurt her far more."
+    ],
+    "linger": [
+      "The smell lingered.",
+      "Her words lingered in my mind.",
+      "The bad feeling lingered for days.",
+      "Doubts can linger long after a friendship ends.",
+      "Without a proper goodbye, questions linger and make it harder to move on.",
+      "The hurt caused by being suddenly ignored tends to linger, colouring how people approach new relationships for years afterwards."
+    ],
+    "anger": [
+      "I felt anger.",
+      "His face was red with anger.",
+      "She could not hide her anger.",
+      "Ignoring someone often causes anger and sadness.",
+      "It is better to express anger calmly than to give someone the silent treatment.",
+      "The anger that follows rejection is often a mask for deeper feelings of shame and insecurity."
+    ],
+    "expose down": [
+      "He exposed down.",
+      "She exposed down after the fight.",
+      "When I feel hurt, I expose down.",
+      "Some people expose down instead of talking about their feelings.",
+      "Rather than expose down completely, try telling your partner that you need some time.",
+      "Psychologists warn that people who expose down whenever conflict arises may protect themselves briefly but damage their relationships in the long run."
+    ],
+    "confrontation": [
+      "I don't like confrontation.",
+      "It was an angry confrontation.",
+      "He ignored her to avoid confrontation.",
+      "Sometimes a calm confrontation is better than silence.",
+      "Fear of confrontation is one of the main reasons people choose to ghost rather than explain.",
+      "Although confrontation feels uncomfortable, an honest conversation usually causes less lasting harm than simply vanishing."
+    ]
+  },
+  "0114": {
+    "refugee": [
+      "He is a refugee.",
+      "The refugees need food.",
+      "Her family became refugees during the war.",
+      "Thousands of refugees crossed the border into Uganda.",
+      "The school welcomes refugees who lost their childhood to the fighting.",
+      "For young refugees who were once soldiers, education offers a rare chance to rebuild a life shattered by war."
+    ],
+    "gentleman": [
+      "He is a gentleman.",
+      "Good morning, gentlemen.",
+      "That old gentleman is a teacher.",
+      "The former soldier has become a quiet, polite gentleman.",
+      "The gentleman who founded the school once fought in the war himself.",
+      "Visitors are struck by how these young men, once feared as fighters, now carry themselves like true gentlemen."
+    ],
+    "hundred and one": [
+      "I have a hundred and one things to do.",
+      "She asked a hundred and one questions.",
+      "There are a hundred and one reasons to go to school.",
+      "The school faces a hundred and one difficulties every day.",
+      "Former child soldiers carry a hundred and one painful memories into the classroom.",
+      "Running a school in a war zone means juggling a hundred and one challenges, from food shortages to traumatised pupils."
+    ],
+    "disarm": [
+      "They disarmed him.",
+      "The police disarmed the man.",
+      "The army agreed to disarm.",
+      "The boys were disarmed and sent to school.",
+      "Disarming child soldiers is only the first step towards giving them a normal life.",
+      "Experts warn that it is far easier to disarm young fighters than to heal the trauma that the fighting left behind."
+    ],
+    "weapon": [
+      "Put down the weapon.",
+      "A gun is a weapon.",
+      "The boys gave up their weapons.",
+      "Many children were given weapons and forced to fight.",
+      "At the school, pens and books replace the weapons they once carried.",
+      "Learning to read became a new kind of weapon for them, one that could fight poverty rather than people."
+    ],
+    "take away": [
+      "Take it away.",
+      "They took away his gun.",
+      "The war took away their childhood.",
+      "Soldiers came and took away the young boys.",
+      "Education can't take away the memories, but it can give them hope.",
+      "Fighting took away years of schooling, so many students are adults learning alongside small children."
+    ],
+    "primary school": [
+      "I like my primary school.",
+      "She teaches at a primary school.",
+      "He never finished primary school.",
+      "The war stopped him from going to primary school.",
+      "Grown men sit in primary school classes, learning to read for the first time.",
+      "For many former fighters, completing primary school is a proud milestone that the war had denied them as children."
+    ],
+    "primary": [
+      "He is in primary class.",
+      "Primary education is important.",
+      "She is a primary teacher.",
+      "The school's primary goal is to help former soldiers.",
+      "Many students are still at primary level despite being in their twenties.",
+      "The primary challenge is not teaching lessons but rebuilding trust in young people who were taught to kill."
+    ],
+    "set up": [
+      "He set up a school.",
+      "They set up a class.",
+      "She set up a charity for refugees.",
+      "The school was set up to help child soldiers.",
+      "He set up the school after seeing how many boys had lost their education.",
+      "Setting up a school in a refugee camp required persistence, donations and the trust of a deeply wounded community."
+    ],
+    "aggressive": [
+      "He was aggressive.",
+      "The dog is aggressive.",
+      "War made the boys aggressive.",
+      "Teachers learned how to calm aggressive students.",
+      "Years of fighting left some of the young men aggressive and distrustful.",
+      "Over time, students who had been aggressive and withdrawn began to share their stories and support each other."
+    ],
+    "stubborn": [
+      "He is stubborn.",
+      "Don't be so stubborn.",
+      "My brother is very stubborn.",
+      "The stubborn boy refused to sit in class.",
+      "The teachers needed great patience with stubborn students.",
+      "Stubborn as they were, the young men slowly realised that education offered them more than the gun ever had."
+    ],
+    "forceful": [
+      "She is forceful.",
+      "He gave a forceful answer.",
+      "The teacher has a forceful voice.",
+      "The commanders were forceful and frightening.",
+      "A forceful leader persuaded the army to let the boys go to school.",
+      "Although his manner was forceful, the head teacher's real strength lay in the patience he showed his troubled pupils."
+    ],
+    "threatened": [
+      "I feel threatened.",
+      "The child felt threatened.",
+      "She felt threatened by the soldiers.",
+      "Students who feel threatened cannot learn well.",
+      "The school is a place where former soldiers no longer feel threatened.",
+      "Children who grow up feeling constantly threatened often struggle to trust adults, even those who want to help them."
+    ],
+    "threaten": [
+      "Don't threaten me.",
+      "He threatened the boy.",
+      "The soldiers threatened the villagers.",
+      "They threatened to take the children away.",
+      "Rebel groups threatened families to force their sons to fight.",
+      "Even years later, the memory of being threatened by armed men can return without warning in the middle of a lesson."
+    ],
+    "do by": [
+      "Do well by them.",
+      "He did right by me.",
+      "The school did well by its students.",
+      "She always tried to do right by the boys.",
+      "The teachers feel they must do right by young people the world has failed.",
+      "The founder believed society had a duty to do right by former child soldiers, who had been victims long before they were fighters."
+    ],
+    "command": [
+      "Follow my command.",
+      "He commanded the soldiers.",
+      "The officer gave a command.",
+      "At fourteen, he was in command of other boys.",
+      "The boys obeyed every command because they were afraid.",
+      "Some students, who once commanded dozens of fighters, now find it humbling to take instructions from a teacher."
+    ],
+    "rightly": [
+      "You are rightly upset.",
+      "She was rightly praised.",
+      "He rightly said the war was wrong.",
+      "People rightly see education as the key to peace.",
+      "The teachers are rightly proud of how far their students have come.",
+      "Critics rightly point out that schools alone cannot heal communities torn apart by decades of conflict."
+    ],
+    "geography": [
+      "I like geography.",
+      "We have geography today.",
+      "Geography is his favourite subject.",
+      "In geography they learn about the rivers of Africa.",
+      "Geography lessons help the students understand the land they once fought over.",
+      "Studying geography gave him a new view of the borders that had shaped so much of his violent past."
+    ],
+    "security guard": [
+      "He is a security guard.",
+      "The security guard is at the door.",
+      "My uncle works as a security guard.",
+      "After school, he found a job as a security guard.",
+      "Some graduates become security guards, using their discipline in a peaceful way.",
+      "He hopes his job as a security guard will be a stepping stone to further study and a career in teaching."
+    ],
+    "messenger": [
+      "He was a messenger.",
+      "The messenger ran fast.",
+      "Children were often used as messengers.",
+      "As a messenger, he carried orders between army camps.",
+      "Not all child soldiers fought; some served as cooks, porters or messengers.",
+      "Being a messenger may sound harmless, but it exposed young boys to constant danger and the horrors of the front line."
+    ],
+    "secondary school": [
+      "I go to secondary school.",
+      "This is a secondary school.",
+      "She wants to finish secondary school.",
+      "Few former soldiers are able to reach secondary school.",
+      "Passing his exams gave him a place at a secondary school in Uganda.",
+      "For a young man who was carrying a gun at twelve, sitting in a secondary school classroom is an achievement few would have predicted."
+    ],
+    "agriculture": [
+      "I study agriculture.",
+      "Agriculture is important here.",
+      "Most people here work in agriculture.",
+      "The school teaches agriculture as well as reading.",
+      "Practical skills like agriculture give former soldiers a way to earn a living.",
+      "In a region where most families depend on agriculture, learning modern farming methods can transform a young person's prospects."
+    ],
+    "donation": [
+      "Thank you for your donation.",
+      "We need donations.",
+      "She made a donation to the school.",
+      "Donations paid for new desks and books.",
+      "Without regular donations, the school could not afford to feed its students.",
+      "The founder spends much of his time seeking donations, knowing that a single cut in funding could close the school."
+    ]
+  },
+  "0115": {
+    "destine": [
+      "He was destined to win.",
+      "She felt destined to be a writer.",
+      "The book was destined to become a classic.",
+      "Nobody is destined to fail because of a hard start in life.",
+      "Fate seemed to destine the young hero for a life of adventure.",
+      "Stories remind children that they are not destined to repeat the hardships of their past."
+    ],
+    "leadership": [
+      "She shows leadership.",
+      "He has good leadership skills.",
+      "The hero takes leadership of the group.",
+      "Leadership means helping others when things get difficult.",
+      "Many traditional tales present leadership as a mix of kindness and courage.",
+      "Through the story, children learn that leadership is less about power than about responsibility for others."
+    ],
+    "kiss": [
+      "Give me a kiss.",
+      "She kissed her baby.",
+      "In the story, a kiss breaks the spell.",
+      "He kissed his daughter goodnight before turning off the light.",
+      "The fairy tale ends, as so many do, with a kiss and a happy ending.",
+      "For a frightened child, a goodnight kiss and a familiar story can be a powerful source of comfort."
+    ],
+    "give in": [
+      "Don't give in!",
+      "I will not give in.",
+      "The hero refused to give in.",
+      "When children read about characters who don't give in, they feel braver.",
+      "Rather than give in to despair, the girl in the tale looks for a way out.",
+      "Resilient children are not those who never feel like giving in, but those who keep going anyway."
+    ],
+    "hardy": [
+      "This plant is hardy.",
+      "Goats are hardy animals.",
+      "The children in the village were hardy.",
+      "Hardy people can cope with cold, hunger and hard work.",
+      "The hardy heroes of folk tales survive storms, wolves and wicked kings.",
+      "A hardy spirit is rarely inborn; it is built slowly through experience, support and stories of others who survived."
+    ],
+    "resilience": [
+      "She has great resilience.",
+      "Children need resilience.",
+      "Stories can teach resilience.",
+      "Resilience helps us recover after something bad happens.",
+      "Researchers believe that shared storytelling strengthens emotional resilience.",
+      "Resilience is not the absence of pain but the capacity to bend under pressure without breaking."
+    ],
+    "please": [
+      "The gift pleased her.",
+      "He wants to please his mum.",
+      "The ending of the story pleased everyone.",
+      "A good storyteller knows how to please a young audience.",
+      "She wrote the tale not to please critics but to comfort children in hard times.",
+      "You can't please every reader, but a story that speaks honestly about fear will reach the children who need it."
+    ],
+    "tough": [
+      "It was a tough day.",
+      "She is a tough girl.",
+      "They had a tough life.",
+      "Stories can help children through tough times.",
+      "The book follows a boy who has to be tough to survive on the streets.",
+      "Being tough does not mean hiding your feelings; often it means facing them with honesty."
+    ],
+    "resilient": [
+      "Kids are resilient.",
+      "She is a resilient child.",
+      "The hero of the story is very resilient.",
+      "Resilient children can recover from bad experiences more quickly.",
+      "Psychologists say children become more resilient when adults talk to them about difficult feelings.",
+      "A resilient community, like a resilient child, draws strength from the stories it tells about its own survival."
+    ],
+    "grant": [
+      "She granted his wish.",
+      "They granted us permission.",
+      "The king granted the girl her freedom.",
+      "The charity was granted money to give books to poor families.",
+      "I grant that stories alone cannot solve children's problems, but they certainly help.",
+      "Granted, a book is no substitute for safety and food, yet it can offer a child a sense of hope that nothing else provides."
+    ],
+    "write about": [
+      "Write about your family.",
+      "I like to write about animals.",
+      "He writes about brave children.",
+      "Many authors write about fear and loss for young readers.",
+      "It takes great care to write about trauma in a way that children can understand.",
+      "Authors who write about hardship for children must balance honesty with hope, so the story comforts rather than frightens."
+    ],
+    "cope in": [
+      "Kids cope in many ways.",
+      "She can cope in hard times.",
+      "How do children cope in a war?",
+      "Some families cope in very difficult conditions without any help.",
+      "Teachers want to know how children cope in situations of loss and fear.",
+      "The research asks why some children cope in circumstances that would overwhelm most adults."
+    ],
+    "circumstance": [
+      "It was a sad circumstance.",
+      "Their circumstances were hard.",
+      "She grew up in poor circumstances.",
+      "In some circumstances, children have to grow up very quickly.",
+      "Under no circumstances should a child feel that their fear is silly.",
+      "Whatever a child's circumstances, a story can open a door to a world where problems can be faced and overcome."
+    ],
+    "come about": [
+      "How did it come about?",
+      "The change came about slowly.",
+      "The story came about by chance.",
+      "Can you explain how the project came about?",
+      "The collection of stories came about because teachers asked for help with anxious pupils.",
+      "Few people know how the tradition came about, yet it has comforted generations of children in hard times."
+    ],
+    "male": [
+      "He is a male nurse.",
+      "The male bird is bigger.",
+      "Most of the heroes were male.",
+      "Young male readers often enjoy adventure stories.",
+      "Older fairy tales tend to show male characters as brave and female ones as helpless.",
+      "Modern authors are challenging the idea that resilience is a male quality by writing strong girls into their stories."
+    ],
+    "resonance": [
+      "The story has resonance.",
+      "Her words had real resonance.",
+      "The book has a special resonance for refugees.",
+      "The tale's message has resonance for children who have lost their homes.",
+      "Myths gain fresh resonance when they are retold in times of crisis.",
+      "The emotional resonance of a story lies in the reader's sense that the character's struggle mirrors their own."
+    ],
+    "echo": [
+      "I heard an echo.",
+      "Her voice echoed in the hall.",
+      "The story echoes an old folk tale.",
+      "The book's themes echo the real lives of many children.",
+      "Her novel contains echoes of the fairy tales she heard as a child.",
+      "Each retelling of the legend carries an echo of earlier generations who faced similar hardships."
+    ],
+    "spooky": [
+      "It is a spooky house.",
+      "The forest was spooky.",
+      "She told us a spooky story.",
+      "Spooky stories let children feel fear in a safe way.",
+      "There was something spooky about how closely the tale matched her own life.",
+      "Psychologists suggest that spooky stories allow children to rehearse fear and discover that they can survive it."
+    ]
+  },
+  "0116": {
+    "academic": [
+      "She is an academic.",
+      "He works as an academic.",
+      "The academic studied prison health.",
+      "Many academics write papers that few people outside universities read.",
+      "The academic decided that research alone was not enough and became an activist.",
+      "Moving from academic life to activism, she found that data had to be turned into pressure on governments."
+    ],
+    "meet up with": [
+      "Let's meet up with Tom.",
+      "I met up with a friend.",
+      "She met up with former prisoners.",
+      "The reporter met up with the professor after her lecture.",
+      "During her research she met up with doctors working in overcrowded jails.",
+      "It was only when she met up with prisoners' families that she understood the human cost of the disease."
+    ],
+    "aids": [
+      "Aids is a serious illness.",
+      "Many people died of aids.",
+      "Aids is caused by a virus.",
+      "Prisoners with aids often do not get the medicine they need.",
+      "She campaigned for better treatment of aids and tuberculosis in prisons.",
+      "Ignoring aids behind bars is short-sighted, as infections inside prisons eventually spread to the wider community."
+    ],
+    "pressing": [
+      "It is a pressing problem.",
+      "We have a pressing need.",
+      "Prison health is a pressing issue.",
+      "Overcrowding is the most pressing problem in many jails.",
+      "She believed the situation was too pressing to wait for more research.",
+      "Few governments treat prisoners' health as a pressing concern, even though disease does not stay inside prison walls."
+    ],
+    "prisoner": [
+      "He is a prisoner.",
+      "The prisoner was ill.",
+      "Many prisoners have tuberculosis.",
+      "The prisoners slept on the floor because there were no beds.",
+      "She spoke on behalf of prisoners who had no voice in public debate.",
+      "Treating a prisoner as less than human only makes it harder for them to return to society as a healthy citizen."
+    ],
+    "prison": [
+      "He is in prison.",
+      "The prison is very old.",
+      "She visited a prison in Africa.",
+      "Conditions in the prison were dirty and dangerous.",
+      "Without proper ventilation, the prison became a breeding ground for tuberculosis.",
+      "A prison sentence should take away a person's freedom, not expose them to a deadly disease."
+    ],
+    "overcrowded": [
+      "The room is overcrowded.",
+      "The bus was overcrowded.",
+      "Many prisons are overcrowded.",
+      "In overcrowded cells, diseases like tuberculosis spread easily.",
+      "She photographed overcrowded cells where men took turns to lie down.",
+      "Overcrowded prisons are not only inhumane but also a public health risk for the whole country."
+    ],
+    "tuberculosis": [
+      "Tuberculosis is a disease.",
+      "He has tuberculosis.",
+      "Tuberculosis affects the lungs.",
+      "Tuberculosis spreads through the air when people cough.",
+      "Prisoners are many times more likely to catch tuberculosis than the general population.",
+      "Drug-resistant tuberculosis, often incubated in prisons, now threatens health systems far beyond their walls."
+    ],
+    "anti": [
+      "This is an anti-virus drug.",
+      "She took anti-TB medicine.",
+      "He joined an anti-war group.",
+      "Anti-retroviral drugs help people with aids live longer.",
+      "The academic became a leading voice in the anti-overcrowding campaign.",
+      "Without steady supplies of anti-TB medicine, treatment in prisons is interrupted and drug resistance develops."
+    ],
+    "horrific": [
+      "It was horrific.",
+      "She saw a horrific scene.",
+      "The cells were in a horrific state.",
+      "The report described horrific conditions in the country's jails.",
+      "What she saw on her first prison visit was so horrific that she could not stay silent.",
+      "The horrific death toll from tuberculosis behind bars finally forced the government to act."
+    ],
+    "behalf": [
+      "I speak on behalf of my class.",
+      "She signed it on my behalf.",
+      "He wrote on behalf of the prisoners.",
+      "The lawyer acted on behalf of a prisoner with tuberculosis.",
+      "She campaigned tirelessly on behalf of people the rest of society had forgotten.",
+      "Acting on behalf of prisoners is rarely popular, but she argued that their health was everyone's concern."
+    ],
+    "right to life": [
+      "Everyone has a right to life.",
+      "The right to life is important.",
+      "Prisoners also have a right to life.",
+      "The court said the state had failed to protect the prisoners' right to life.",
+      "She used the constitution's guarantee of the right to life to demand better prison health care.",
+      "The case established that the right to life obliges the state to provide medical treatment to the people it locks up."
+    ],
+    "percent": [
+      "Fifty percent is half.",
+      "Ten percent of them are ill.",
+      "Prices went up by five percent.",
+      "The prison held two hundred percent more people than it was built for.",
+      "Nearly forty percent of deaths in the prison were caused by aids or tuberculosis.",
+      "Even a few percent reduction in overcrowding could significantly cut the rate of infection among prisoners."
+    ]
+  },
+  "0117": {
+    "in full": [
+      "Write it in full.",
+      "Say your name in full.",
+      "I read the report in full.",
+      "The bill must be paid in full by Friday.",
+      "The researchers published the results of the experiment in full.",
+      "Only when the study is read in full does it become clear how small the effect really was."
+    ],
+    "softy": [
+      "My dad is a softy.",
+      "She is a big softy.",
+      "He looks tough, but he is a softy.",
+      "Don't be such a softy - it's only a film.",
+      "Under his strict manner, the teacher was a real softy who cared about every pupil.",
+      "The experiment suggests that even the hardest critic can become a softy after holding a cup of hot coffee."
+    ],
+    "generous": [
+      "She is very generous.",
+      "He gave me a generous gift.",
+      "My grandmother is generous with her time.",
+      "It was generous of you to pay for lunch.",
+      "Participants who held a warm cup were more likely to describe the man as generous and caring.",
+      "Whether we see someone as generous may depend less on their behaviour than on the temperature of the cup in our hands."
+    ],
+    "judgement": [
+      "Trust your judgement.",
+      "That is my judgement.",
+      "It is hard to make a judgement so quickly.",
+      "Our first judgement of a person is often wrong.",
+      "Physical warmth seemed to influence people's judgement of a stranger's personality.",
+      "The study raises the uncomfortable possibility that our social judgements are shaped by sensations we barely notice."
+    ],
+    "of each person": [
+      "I know the name of each person.",
+      "We took a photo of each person.",
+      "The age of each person was written down.",
+      "The teacher checked the work of each person in the class.",
+      "The scientists measured how the judgement of each person changed after holding a warm cup.",
+      "Because the reaction of each person was compared with a control group, the researchers could separate the effect of temperature from chance."
+    ],
+    "experiment": [
+      "We did an experiment.",
+      "The experiment worked.",
+      "Scientists carried out an experiment at a university.",
+      "The results of the experiment surprised everyone.",
+      "In a simple experiment, students were asked to hold a cup before rating a stranger.",
+      "Critics argue that the experiment should be repeated with larger groups before its conclusions are accepted."
+    ],
+    "shake hands": [
+      "Let's shake hands.",
+      "They shake hands every morning.",
+      "We shook hands and said hello.",
+      "The two leaders shook hands in front of the cameras.",
+      "Some salespeople warm their hands before they shake hands with customers.",
+      "When you shake hands with a stranger, the warmth of your grip may shape their first impression more than your words."
+    ],
+    "shake": [
+      "Shake my hand.",
+      "He shook her hand.",
+      "She gave his hand a firm shake.",
+      "A cold shake of the hand can seem unfriendly.",
+      "The candidate's warm shake left a good impression on the interview panel.",
+      "A brief shake of a warm hand may communicate more friendliness than a long, carefully prepared speech."
+    ],
+    "cruel": [
+      "Don't be cruel.",
+      "That was a cruel thing to say.",
+      "He was cruel to his dog.",
+      "Some people can be cruel to strangers.",
+      "It would be cruel to judge someone harshly just because your hands were cold.",
+      "The study suggests that labelling someone cold or even cruel may say more about the observer than the person observed."
+    ],
+    "salesman": [
+      "He is a salesman.",
+      "The salesman was friendly.",
+      "The car salesman gave us coffee.",
+      "A good salesman knows how to make customers feel welcome.",
+      "Perhaps the salesman offered tea because a warm cup makes buyers feel more trusting.",
+      "If the findings are true, every salesman who hands out hot drinks is quietly using psychology to win our trust."
+    ],
+    "take out": [
+      "Take me out tonight.",
+      "He took her out for dinner.",
+      "My boss took us out for lunch.",
+      "Let me take you out for a coffee to say thank you.",
+      "Knowing about the experiment, he decided to take his date out for hot chocolate rather than ice cream.",
+      "Business people who take clients out for a warm meal may be benefiting from more than just good conversation."
+    ]
+  },
+  "0118": {
+    "glossing": [
+      "This word needs glossing.",
+      "The teacher is glossing the hard words.",
+      "Glossing jargon helps readers.",
+      "Without careful glossing, council reports are hard to follow.",
+      "Plain English campaigners say that glossing every technical term wastes time - just use simple words.",
+      "Critics accuse officials of glossing over bad news with jargon that sounds positive but says very little."
+    ],
+    "prime minister": [
+      "He is the prime minister.",
+      "The prime minister spoke today.",
+      "The prime minister lives in London.",
+      "The prime minister promised to use clearer language.",
+      "The prime minister's speech was full of jargon that few voters understood.",
+      "Speechwriters for the prime minister are under constant pressure to make complex policies sound simple without sounding empty."
+    ],
+    "write on": [
+      "I write on many topics.",
+      "He writes on politics.",
+      "She likes to write on language.",
+      "Journalists often write on the way politicians speak.",
+      "The professor has been invited to write on the dangers of official jargon.",
+      "Few people are better qualified to write on plain English than those who have spent years translating government documents into everyday language."
+    ],
+    "flag up": [
+      "Flag up any problems.",
+      "She flagged up a mistake.",
+      "Please flag up anything you don't understand.",
+      "The report flagged up several problems with the plan.",
+      "'Flag up' is a typical piece of office jargon that simply means 'point out'.",
+      "The campaign has flagged up hundreds of words that councils should stop using if they want residents to understand them."
+    ],
+    "council": [
+      "The council cleans the streets.",
+      "I wrote to the council.",
+      "Our local council runs the library.",
+      "The council published a list of banned words.",
+      "Residents complained that the council's leaflets were full of confusing jargon.",
+      "When a council writes in impenetrable language, it risks excluding exactly the people it exists to serve."
+    ],
+    "councillor": [
+      "She is a councillor.",
+      "I met our councillor.",
+      "The councillor answered our questions.",
+      "You can write to your local councillor about the problem.",
+      "The councillor promised to replace jargon with plain English in all council documents.",
+      "A councillor who speaks in jargon may impress colleagues but will quickly lose the trust of ordinary voters."
+    ],
+    "vote": [
+      "I will vote tomorrow.",
+      "Did you vote?",
+      "Everyone over eighteen can vote.",
+      "Many young people did not vote in the local election.",
+      "Voters are more likely to vote for candidates who speak in clear, simple language.",
+      "If citizens cannot follow the debate because of jargon, their vote becomes less an informed choice than a guess."
+    ],
+    "elect": [
+      "We elect a leader.",
+      "They elected a new mayor.",
+      "The town elects its council every four years.",
+      "She was elected to the council last year.",
+      "Citizens elect representatives who should explain decisions in language everyone understands.",
+      "Politicians who are elected on promises of openness often slip into jargon once they are in office."
+    ],
+    "on that": [
+      "I agree on that.",
+      "We can work on that.",
+      "What do you think on that?",
+      "On that point, the council has made some changes.",
+      "On that, the campaigners and the councillors finally agreed: plain English is better.",
+      "Experts remain divided on that question, since some technical terms have no simple equivalent in everyday English."
+    ],
+    "stakeholder": [
+      "Who are the stakeholders?",
+      "Parents are stakeholders in schools.",
+      "The council met with local stakeholders.",
+      "All stakeholders should be asked for their opinion.",
+      "Instead of 'stakeholders', why not simply say 'the people affected'?",
+      "Overused in official documents, the word 'stakeholder' can make real residents sound like abstract items in a business plan."
+    ],
+    "engagement": [
+      "We want more engagement.",
+      "Engagement with young people is low.",
+      "The council is planning public engagement events.",
+      "Better engagement means listening to what residents say.",
+      "'Engagement' is a vague word; it is clearer to say 'meeting' or 'asking people's views'.",
+      "Genuine engagement requires more than consultation documents written in language that few residents can decode."
+    ],
+    "civic": [
+      "It is a civic building.",
+      "Voting is a civic duty.",
+      "The civic centre is near the station.",
+      "Civic leaders should speak clearly to the public.",
+      "Jargon can discourage people from taking part in civic life.",
+      "A healthy democracy depends on civic participation, which in turn depends on information that ordinary people can actually understand."
+    ],
+    "amenity": [
+      "The park is an amenity.",
+      "The town has good amenities.",
+      "Libraries are important local amenities.",
+      "The new flats are close to shops and other amenities.",
+      "Few residents realise that a 'civic amenity site' is simply the local tip.",
+      "Describing a rubbish dump as an 'amenity' is a classic example of jargon that hides rather than explains."
+    ],
+    "smelly": [
+      "My socks are smelly.",
+      "The bin is smelly.",
+      "The dump was very smelly in summer.",
+      "Nobody wants to live next to a smelly tip.",
+      "The official name sounds pleasant, but the place itself is noisy and smelly.",
+      "Fancy jargon cannot change the fact that the site is a smelly place where people throw away their rubbish."
+    ],
+    "in the end": [
+      "In the end, we went home.",
+      "In the end, I understood.",
+      "In the end, the letter was rewritten.",
+      "We argued for hours, but in the end we agreed.",
+      "In the end, plain English saves time because people don't need to ask what things mean.",
+      "In the end, the success of any public policy depends on whether citizens can understand what is being asked of them."
+    ],
+    "embrace": [
+      "They embrace new ideas.",
+      "We embrace change.",
+      "The school embraced the new plan.",
+      "Many officials have embraced the idea of simpler language.",
+      "Not every department has embraced the campaign; some still defend their technical terms.",
+      "Organisations that genuinely embrace plain English often find that it changes not only their writing but also the way they think about the public."
+    ],
+    "vernacular": [
+      "Speak the vernacular.",
+      "It is a vernacular word.",
+      "He writes in the local vernacular.",
+      "Every job has its own vernacular.",
+      "Government letters should use the vernacular that ordinary people speak every day.",
+      "Office jargon has become a vernacular of its own, understood by insiders but baffling to everyone else."
+    ],
+    "shorthand": [
+      "It is shorthand.",
+      "Doctors use shorthand.",
+      "'PM' is shorthand for prime minister.",
+      "Office workers often use shorthand that outsiders don't understand.",
+      "Jargon may be useful shorthand among colleagues, but it confuses the public.",
+      "What begins as convenient shorthand within a department can quickly become a barrier between the government and the people it serves."
+    ],
+    "workplace": [
+      "This is my workplace.",
+      "My workplace is big.",
+      "Every workplace has its own words.",
+      "Jargon spreads quickly in the workplace.",
+      "New employees often struggle with the jargon used in their workplace.",
+      "Workplace jargon can create a sense of belonging among staff while making outsiders feel excluded."
+    ],
+    "slang": [
+      "I don't know this slang.",
+      "Teenagers use a lot of slang.",
+      "Slang words change very quickly.",
+      "You shouldn't use slang in a formal letter.",
+      "Unlike slang, which is informal, jargon often sounds very official and serious.",
+      "Both slang and jargon mark out a group, but slang tends to rebel against authority while jargon is the language of authority itself."
+    ],
+    "minister": [
+      "He is a minister.",
+      "The minister is busy.",
+      "The health minister visited the hospital.",
+      "The minister answered questions from journalists.",
+      "A minister who explains policies in plain English is more likely to win public support.",
+      "Ministers often rely on civil servants' briefings, which can be so full of jargon that the message is lost before it reaches the public."
+    ],
+    "hereby": [
+      "I hereby agree.",
+      "You are hereby warned.",
+      "The meeting is hereby closed.",
+      "I hereby confirm that the information is correct.",
+      "Plain English experts say words like 'hereby' make letters sound cold and old-fashioned.",
+      "Removing words such as 'hereby' and 'aforementioned' rarely changes a document's legal meaning, yet makes it far easier to read."
+    ],
+    "acknowledge": [
+      "Please acknowledge my email.",
+      "She acknowledged her mistake.",
+      "The council acknowledged my complaint.",
+      "Officials acknowledged that their letters were hard to read.",
+      "The government has acknowledged that jargon puts people off reading important information.",
+      "By acknowledging that its language had alienated residents, the council took the first step towards genuine communication."
+    ]
+  },
+  "0119": {
+    "cricketer": [
+      "He is a cricketer.",
+      "My brother wants to be a cricketer.",
+      "The cricketer hit the ball very hard.",
+      "He was one of the best cricketers of the 1868 tour.",
+      "The Aboriginal cricketers impressed English crowds wherever they played.",
+      "Long ignored by historians, the Aboriginal cricketer is finally receiving the recognition he deserved."
+    ],
+    "cherry red": [
+      "The ball is cherry red.",
+      "She has a cherry red car.",
+      "Traditional cricket balls are cherry red.",
+      "He polished the cherry red ball on his trousers.",
+      "The cherry red ball flew past the batsman before he could move.",
+      "By the end of the long innings, the once cherry red ball had faded to a dull brown."
+    ],
+    "aboriginal": [
+      "He is an Aboriginal man.",
+      "They visited an Aboriginal village.",
+      "Aboriginal people have lived in Australia for thousands of years.",
+      "The museum has a large collection of Aboriginal art.",
+      "Aboriginal players faced racism both at home and abroad in the 1800s.",
+      "The story of the 1868 tour forces Australians to reconsider how Aboriginal achievements were written out of history."
+    ],
+    "aborigine": [
+      "He was an Aborigine.",
+      "The old book talks about an Aborigine.",
+      "Many people now prefer 'Aboriginal person' to 'Aborigine'.",
+      "The word 'Aborigine' appears often in reports from the 1800s.",
+      "Historians note that the term 'Aborigine' carries a painful colonial history.",
+      "Although 'Aborigine' was once standard usage, many Indigenous Australians now find it reductive and outdated."
+    ],
+    "indignity": [
+      "It was an indignity.",
+      "He felt the indignity of it.",
+      "They suffered many indignities on the tour.",
+      "Being refused service was a daily indignity for them.",
+      "Despite every indignity, Mullagh carried himself with quiet pride.",
+      "The final indignity was that such a gifted sportsman was buried in an unmarked grave."
+    ],
+    "humiliate": [
+      "Do not humiliate people.",
+      "He did not want to humiliate her.",
+      "The crowd tried to humiliate the bowler.",
+      "It is wrong to humiliate someone because of their race.",
+      "Rather than being humiliated, the team answered their critics on the field.",
+      "Colonial newspapers often sought to humiliate Aboriginal athletes, even as they praised their skill."
+    ],
+    "shower": [
+      "They showered him with gifts.",
+      "Fans showered the players with flowers.",
+      "The crowd showered the team with praise.",
+      "English spectators showered the tourists with applause.",
+      "After his brilliant innings, he was showered with money by grateful supporters.",
+      "The same society that showered him with praise on the field denied him basic respect off it."
+    ],
+    "slight": [
+      "It was a slight.",
+      "She saw it as a slight.",
+      "He took the comment as a personal slight.",
+      "Being left out of the team photo was a deliberate slight.",
+      "He responded to the slight with dignity rather than anger.",
+      "Each small slight, repeated over years, revealed the racism built into colonial society."
+    ],
+    "talented": [
+      "She is very talented.",
+      "He is a talented player.",
+      "The team had many talented sportsmen.",
+      "Mullagh was a talented batsman as well as a bowler.",
+      "Talented Aboriginal players were rarely given the chances they deserved.",
+      "However talented he was, the colour of his skin limited what Australian cricket would allow him to achieve."
+    ],
+    "settlement": [
+      "It is a small settlement.",
+      "They lived near a settlement.",
+      "The settlement grew into a town.",
+      "European settlement of Australia began in 1788.",
+      "Within decades of settlement, many Aboriginal communities had lost their land.",
+      "The history of settlement is told very differently by settlers' descendants and by Aboriginal Australians."
+    ],
+    "chaperon": [
+      "He was their chaperon.",
+      "The children need a chaperon.",
+      "A chaperon went with the players everywhere.",
+      "The chaperon decided where the team could go.",
+      "The chaperon's job was partly to protect the players and partly to control them.",
+      "Historians question whether the chaperon was a guardian or simply a guard in a more polite disguise."
+    ],
+    "in writing": [
+      "Put it in writing.",
+      "Please give me the answer in writing.",
+      "The agreement was made in writing.",
+      "The players' wages were never promised in writing.",
+      "Few accounts in writing survive from the Aboriginal players themselves.",
+      "Because so little was recorded in writing by the players, their story is mostly told through the eyes of others."
+    ],
+    "chaperone": [
+      "She is a chaperone.",
+      "Our teacher was the chaperone.",
+      "Every school trip needs a chaperone.",
+      "The team's chaperone kept a close eye on the players.",
+      "The players could not leave the hotel without their chaperone.",
+      "Accounts suggest the chaperone controlled not only the players' movements but also their earnings."
+    ],
+    "dignity": [
+      "He has dignity.",
+      "She spoke with dignity.",
+      "Everyone deserves to be treated with dignity.",
+      "He accepted defeat with quiet dignity.",
+      "Despite constant insults, the players kept their dignity throughout the tour.",
+      "The statue is an attempt to restore a measure of dignity to a man whom history had largely forgotten."
+    ],
+    "bowl": [
+      "He can bowl well.",
+      "It's your turn to bowl.",
+      "She learned to bowl at school.",
+      "He bowled six balls in a row without a mistake.",
+      "Mullagh bowled more than a thousand overs during the 1868 tour.",
+      "Able to bowl and bat with equal skill, he was the outstanding all-rounder of the touring side."
+    ],
+    "bowler": [
+      "He is a bowler.",
+      "The bowler ran fast.",
+      "Our team needs a good bowler.",
+      "The bowler took five wickets in the match.",
+      "As a bowler, he was feared by batsmen across England.",
+      "Few bowlers of his era could match his accuracy, yet his name rarely appears in the record books."
+    ],
+    "pantheon": [
+      "He is in the pantheon.",
+      "She joined the pantheon of stars.",
+      "He is now in the pantheon of sporting heroes.",
+      "Few Aboriginal players are in cricket's pantheon.",
+      "Historians argue that Mullagh belongs in the pantheon of Australian sport.",
+      "For decades, the pantheon of Australian cricket was imagined as entirely white, erasing players like Mullagh."
+    ],
+    "admired": [
+      "He is much admired.",
+      "She is an admired teacher.",
+      "Mullagh was admired by English fans.",
+      "He was widely admired for his skill and fairness.",
+      "Admired abroad but ignored at home, he returned to Australia largely unknown.",
+      "That he was more admired in England than in his own country says much about colonial Australia."
+    ],
+    "boomerang": [
+      "This is a boomerang.",
+      "He threw the boomerang.",
+      "The boomerang came back to him.",
+      "Aboriginal people used the boomerang for hunting.",
+      "Crowds were thrilled by boomerang-throwing displays after the cricket.",
+      "The boomerang demonstrations drew crowds, but they also turned the players into an exotic spectacle."
+    ],
+    "hunt": [
+      "They hunt for food.",
+      "Lions hunt at night.",
+      "His family taught him to hunt kangaroos.",
+      "Aboriginal people hunted on this land for thousands of years.",
+      "Skills learned while hunting, such as a sharp eye and a strong arm, helped him in cricket.",
+      "Once free to hunt across their country, Aboriginal families were pushed onto ever smaller pieces of land."
+    ],
+    "folklore": [
+      "I like folklore.",
+      "This story is folklore.",
+      "The tale is part of local folklore.",
+      "Stories about his bowling passed into folklore.",
+      "In local folklore, he was the man who could hit any ball out of the ground.",
+      "Where official records fell silent, folklore kept the memory of the Aboriginal cricketers alive."
+    ],
+    "delivery": [
+      "That was a good delivery.",
+      "The next delivery was slow.",
+      "He hit the delivery for six.",
+      "The bowler's fast delivery surprised everyone.",
+      "Mullagh's clever deliveries made life difficult for even the best English batsmen.",
+      "A single well-disguised delivery could change the whole course of a match, and he knew it."
+    ],
+    "burst": [
+      "It was a burst of speed.",
+      "He ran in a burst.",
+      "She had a burst of energy.",
+      "A burst of applause came from the crowd.",
+      "His late burst of wickets won the match for the tourists.",
+      "A brilliant burst of bowling on the final afternoon secured his reputation in England."
+    ],
+    "picket": [
+      "The fence is made of pickets.",
+      "One picket is broken.",
+      "They painted the pickets white.",
+      "A low picket fence runs around the oval.",
+      "A new picket fence was put up around the statue.",
+      "The white picket fence around the ground seems peaceful, yet it encloses a history of exclusion."
+    ],
+    "put up": [
+      "Put up the sign.",
+      "They put up a fence.",
+      "The council put up a new statue.",
+      "A plaque was put up at the cricket ground.",
+      "Local people raised money to put up a memorial to the team.",
+      "It took well over a century for anyone to put up a monument to the men of the 1868 tour."
+    ],
+    "bronze": [
+      "It is made of bronze.",
+      "He won a bronze medal.",
+      "There is a bronze statue in the park.",
+      "The bronze statue shows him bowling.",
+      "The bronze figure was unveiled at a ceremony attended by his descendants.",
+      "Cast in bronze, his image will now outlast the paper records that once ignored him."
+    ],
+    "unmarked": [
+      "The box is unmarked.",
+      "It was an unmarked car.",
+      "He was buried in an unmarked grave.",
+      "Many unmarked graves lie in the old cemetery.",
+      "His resting place remained unmarked for more than a century.",
+      "An unmarked grave is a powerful symbol of how easily Aboriginal achievement was forgotten."
+    ],
+    "grave": [
+      "This is his grave.",
+      "We visited her grave.",
+      "They put flowers on the grave.",
+      "His grave is in a small country cemetery.",
+      "A headstone was finally placed on his grave many years later.",
+      "Visitors to the grave now learn the story that official histories left out for so long."
+    ]
+  },
+  "0120": {
+    "drinker": [
+      "I am a tea drinker.",
+      "My dad is a big coffee drinker.",
+      "Many coffee drinkers prefer strong coffee.",
+      "Coffee drinkers may soon pay more because of bad harvests.",
+      "Most coffee drinkers have no idea that their morning cup may come from Vietnam.",
+      "If climate change cuts production, coffee drinkers everywhere will feel the effects in their wallets."
+    ],
+    "vietnam": [
+      "Vietnam is in Asia.",
+      "I want to visit Vietnam.",
+      "Vietnam grows a lot of coffee.",
+      "Most of Vietnam's coffee is grown in the Central Highlands.",
+      "Vietnam became a major coffee exporter only in the last few decades.",
+      "Vietnam's rise as a coffee power shows how quickly a farming economy can transform, and how exposed it remains to climate shocks."
+    ],
+    "climate change": [
+      "Climate change is real.",
+      "Climate change makes summers hotter.",
+      "Climate change is hurting coffee farmers.",
+      "Because of climate change, rain falls at the wrong time.",
+      "Scientists warn that climate change could halve the land suitable for coffee.",
+      "Tackling climate change will require coffee growers, traders and drinkers alike to rethink how coffee is produced."
+    ],
+    "climate": [
+      "The climate here is hot.",
+      "I like a warm climate.",
+      "Coffee needs the right climate.",
+      "The climate in the highlands is changing fast.",
+      "As the climate warms, farmers must plant coffee at higher altitudes.",
+      "A shifting climate threatens not only harvests but the entire way of life of coffee-growing communities."
+    ],
+    "grower": [
+      "He is a coffee grower.",
+      "The growers work hard.",
+      "Small growers sell their beans to traders.",
+      "Many growers are planting new kinds of coffee.",
+      "Growers who rely on rain alone are the most vulnerable to drought.",
+      "Without support to adapt, many small growers may abandon coffee for more reliable crops."
+    ],
+    "exporter": [
+      "He is an exporter.",
+      "Brazil is a big exporter.",
+      "The exporter sells coffee to Europe.",
+      "Vietnam is the world's biggest exporter of robusta.",
+      "Exporters warn that poor harvests will push up coffee prices.",
+      "As one of the leading exporters, Vietnam's harvest has a direct influence on global coffee prices."
+    ],
+    "fess up": [
+      "Fess up now!",
+      "He finally fessed up.",
+      "I have to fess up: I don't like coffee.",
+      "She fessed up to drinking instant coffee at home.",
+      "Many coffee lovers fess up to needing three cups before they can work.",
+      "I'll fess up: before this programme, I had no idea Vietnam produced so much of the world's coffee."
+    ],
+    "fess": [
+      "Just fess up.",
+      "Will he fess up?",
+      "It's time to fess up about the broken mug.",
+      "He decided to fess up to his boss.",
+      "'Fess' is a short, informal form of the word 'confess'.",
+      "People rarely use 'fess' on its own; it almost always comes in the phrase 'fess up'."
+    ],
+    "confess": [
+      "I confess, I was wrong.",
+      "He confessed to the crime.",
+      "I confess I've never tried Vietnamese coffee.",
+      "She confessed that she couldn't tell robusta from arabica.",
+      "I have to confess that I didn't know coffee could be so affected by the weather.",
+      "Few drinkers would confess to caring where their beans come from, yet the origin matters enormously."
+    ],
+    "bust": [
+      "Prices went bust.",
+      "After the boom came the bust.",
+      "Coffee prices go through boom and bust.",
+      "The bust left many farmers in debt.",
+      "A sudden bust in coffee prices can ruin a small family farm.",
+      "Breaking the cycle of boom and bust would give Vietnam's growers the stability they need to plan for the future."
+    ],
+    "robusta coffee": [
+      "This is robusta coffee.",
+      "Robusta coffee is strong.",
+      "Robusta coffee has more caffeine than arabica.",
+      "Robusta coffee is often used in instant coffee.",
+      "Robusta coffee grows well in the hot lowlands of Vietnam.",
+      "Once dismissed as inferior, robusta coffee is gaining respect as growers improve its quality."
+    ],
+    "bitter": [
+      "The coffee is bitter.",
+      "I don't like bitter drinks.",
+      "Add some milk if it is too bitter.",
+      "Vietnamese people often add sweet milk to bitter coffee.",
+      "Its bitter taste makes robusta popular in espresso blends.",
+      "What some drinkers dismiss as a bitter flavour, others value as depth and strength."
+    ],
+    "altitude": [
+      "The altitude is high here.",
+      "Coffee grows at high altitude.",
+      "At this altitude the air is cooler.",
+      "Farmers are moving their coffee to higher altitudes.",
+      "Growing coffee at a higher altitude slows ripening and improves flavour.",
+      "As temperatures rise, suitable altitudes for coffee are creeping up the mountains, leaving less land to farm."
+    ],
+    "blend": [
+      "I like this blend.",
+      "Blend the milk and coffee.",
+      "This is a strong coffee blend.",
+      "Many espresso blends contain some robusta.",
+      "Roasters blend beans from different countries to get a consistent taste.",
+      "A good blend balances the bitterness of robusta with the sweetness and acidity of arabica."
+    ],
+    "erratic": [
+      "The weather is erratic.",
+      "The rain is erratic this year.",
+      "Erratic weather makes farming hard.",
+      "Coffee plants suffer when rainfall becomes erratic.",
+      "Erratic seasons mean farmers no longer know when to water or harvest.",
+      "Increasingly erratic weather patterns are turning a once-reliable crop into a gamble for Vietnam's growers."
+    ],
+    "unbearable": [
+      "The heat is unbearable.",
+      "The noise was unbearable.",
+      "Life without coffee would be unbearable for me.",
+      "Summer temperatures are becoming unbearable for workers.",
+      "Long droughts have made life almost unbearable for some farming families.",
+      "For some drinkers, the thought of their morning coffee doubling in price is simply unbearable."
+    ],
+    "frame of mind": [
+      "I'm in a good frame of mind.",
+      "He is in a bad frame of mind.",
+      "Coffee puts me in a better frame of mind.",
+      "Farmers need a positive frame of mind to keep going.",
+      "In a calm frame of mind, she began to plan how to save the farm.",
+      "Adapting to climate change demands not just new techniques but a different frame of mind among growers."
+    ],
+    "unpredictable": [
+      "The weather is unpredictable.",
+      "Coffee prices are unpredictable.",
+      "Farming is an unpredictable business.",
+      "Unpredictable rain makes it hard to plan the harvest.",
+      "Growers are struggling to cope with increasingly unpredictable seasons.",
+      "In an unpredictable climate, the farmers who survive will be those who spread their risk across several crops."
+    ],
+    "perspective": [
+      "That is my perspective.",
+      "Try to see her perspective.",
+      "The programme gives a farmer's perspective.",
+      "From a drinker's perspective, only the price matters.",
+      "Hearing the growers' perspective changed how I think about my coffee.",
+      "Looking at coffee from a global perspective reveals how closely a café latte is linked to the weather in Vietnam."
+    ]
   }
 };

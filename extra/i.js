@@ -1804,6 +1804,28 @@ VOCAB_EXTRA_STORE('i', {
 "Ba'zi o'simliklar chetdan bezak sifatida keltirilgan, lekin keyinchalik tarqalib, mahalliy yovvoyi tabiatga zarar yetkazgan."
 ]
 },
+"importer": {
+"p": "noun",
+"ipa": "/ɪmˈpɔːtə(r)/",
+"def": "a person, company or country that buys goods from another country to sell them in their own country",
+"tr": "importyor / import qiluvchi",
+"lv": [
+"He is an importer.",
+"My uncle is a tea importer.",
+"The importer brought cars from Japan.",
+"Our country is a big importer of oil.",
+"The importer had to pay extra taxes when the new trade rules came in.",
+"Having once been a major importer of wheat, the country is now almost entirely self-sufficient in grain."
+],
+"uz": [
+"U importyor.",
+"Amakim choy importyori.",
+"Importyor Yaponiyadan mashinalar olib keldi.",
+"Mamlakatimiz neftning yirik import qiluvchisi hisoblanadi.",
+"Yangi savdo qoidalari kuchga kirgach, importyor qo'shimcha soliq to'lashiga to'g'ri keldi.",
+"Bir paytlar bug'doyning yirik importyori bo'lgan mamlakat endi g'allani deyarli to'liq o'zi ta'minlaydi."
+]
+},
 "impossibility": {
 "p": "noun",
 "ipa": "/ɪmˌpɒsəˈbɪləti/",
@@ -2858,6 +2880,28 @@ VOCAB_EXTRA_STORE('i', {
 "U yig'ilishning o'rtasida indamay chiqib ketdi.",
 "Taqdimotimning o'rtasida telefon jiringladi, bu ancha noqulay bo'ldi.",
 "Islohotlarni yarim yo'lda tashlab qo'yish mamlakatni ular umuman boshlanmaganidan ham yomonroq ahvolga solardi."
+]
+},
+"in the name of": {
+"p": "phrase",
+"ipa": "/ɪn ðə ˈneɪm əv/",
+"def": "for somebody; representing somebody or using their authority",
+"tr": "nomidan / nomi bilan",
+"lv": [
+"I thank you in the name of my family.",
+"He spoke in the name of the club.",
+"The room was booked in the name of my boss.",
+"She accepted the prize in the name of the whole team.",
+"The letter was sent in the name of the director, although his assistant wrote it.",
+"The soldiers claimed they were acting in the name of the people, yet few citizens supported their actions."
+],
+"uz": [
+"Oilam nomidan sizga rahmat aytaman.",
+"U klub nomidan gapirdi.",
+"Xona xo'jayinim nomiga band qilingan edi.",
+"U mukofotni butun jamoa nomidan qabul qildi.",
+"Maktub direktor nomidan yuborildi, garchi uni yordamchisi yozgan bo'lsa ham.",
+"Askarlar xalq nomidan harakat qilayotganlarini da'vo qilishdi, biroq ularni kam fuqarolar qo'llab-quvvatladi."
 ]
 },
 "in the open air": {
@@ -4354,6 +4398,28 @@ VOCAB_EXTRA_STORE('i', {
 "U yangilikni befarq tingladi.",
 "It hurayotganda mushuk befarqlik bilan qarab turdi.",
 "U muvaffaqiyati haqida, go'yo mukofotni yutish uning uchun hech narsa anglatmagandek, befarqlik bilan gapirdi."
+]
+},
+"indigenous australian": {
+"p": "noun",
+"ipa": "/ɪnˌdɪdʒənəs ɒˈstreɪliən/",
+"def": "a member of the peoples who were the original inhabitants of Australia, before Europeans arrived",
+"tr": "Avstraliyaning tub aholisi vakili / aborigen",
+"lv": [
+"She is an Indigenous Australian.",
+"He is a proud Indigenous Australian.",
+"An Indigenous Australian artist painted this picture.",
+"The museum tells the story of an Indigenous Australian family.",
+"As an Indigenous Australian, he speaks often about the importance of protecting traditional land.",
+"She became the first Indigenous Australian to be elected to the parliament of her state, a milestone celebrated across the country."
+],
+"uz": [
+"U Avstraliyaning tub aholisi vakili.",
+"U avstraliyalik aborigen ekanidan faxrlanadi.",
+"Bu rasmni avstraliyalik aborigen rassom chizgan.",
+"Muzey Avstraliya tub aholisiga mansub bir oila haqida hikoya qiladi.",
+"Avstraliya tub aholisi vakili sifatida u an'anaviy yerlarni himoya qilish muhimligi haqida tez-tez gapiradi.",
+"U o'z shtati parlamentiga saylangan Avstraliya tub aholisining birinchi vakili bo'ldi va bu voqea butun mamlakatda nishonlandi."
 ]
 },
 "indignation": {
@@ -7104,6 +7170,28 @@ VOCAB_EXTRA_STORE('i', {
 "Linzalarni ikki kamera o'rtasida almashtirish mumkin.",
 "Ishchilarga mashinaning almashtiriladigan qismlaridek qaralmasligi kerak.",
 "Bu atamalar ko'pincha bir-birining o'rnida ishlatilsa-da, ularning huquqiy ma'nolari ancha farq qiladi."
+]
+},
+"interested party": {
+"p": "noun",
+"ipa": "/ˌɪntrəstɪd ˈpɑːti/",
+"def": "a person or group that is affected by a situation and therefore has a reason to care about it",
+"tr": "manfaatdor tomon",
+"lv": [
+"He is an interested party.",
+"Every interested party can come to the meeting.",
+"The bank is an interested party in the deal.",
+"All interested parties will be asked for their opinion.",
+"As an interested party, the company should not be allowed to judge the case.",
+"The council invited every interested party, from local shopkeepers to environmental groups, to comment on the proposal."
+],
+"uz": [
+"U manfaatdor tomon.",
+"Har bir manfaatdor tomon yig'ilishga kelishi mumkin.",
+"Bank bu bitimda manfaatdor tomon hisoblanadi.",
+"Barcha manfaatdor tomonlardan fikr so'raladi.",
+"Manfaatdor tomon sifatida kompaniyaga bu ishni hal qilishga ruxsat berilmasligi kerak.",
+"Kengash mahalliy do'kondorlardan tortib ekologik guruhlargacha bo'lgan har bir manfaatdor tomonni taklif yuzasidan fikr bildirishga chaqirdi."
 ]
 },
 "interim": {

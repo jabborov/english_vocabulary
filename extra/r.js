@@ -4400,6 +4400,28 @@ VOCAB_EXTRA_STORE('r', {
 "Saylangan deputatlarga bo'lgan ishonch keskin pasaydi, qisman ko'plab saylovchilar o'z tashvishlari e'tiborsiz qolayotganini his qilgani uchun."
 ]
 },
+"representing": {
+"p": "verb",
+"ipa": "/ˌreprɪˈzentɪŋ/",
+"def": "(present participle of represent) acting or speaking officially for somebody",
+"tr": "nomidan / vakil sifatida",
+"lv": [
+"I am representing my class.",
+"She is representing our school today.",
+"He spoke at the meeting representing the workers.",
+"The lawyer representing the family made a short statement.",
+"Representing her country at the Olympics was the proudest moment of her life.",
+"The diplomat, representing a government that had little support abroad, faced a difficult task at the conference."
+],
+"uz": [
+"Men sinfimiz nomidan qatnashyapman.",
+"U bugun maktabimiz vakili sifatida qatnashmoqda.",
+"U yig'ilishda ishchilar nomidan so'zladi.",
+"Oila manfaatlarini himoya qilayotgan advokat qisqa bayonot berdi.",
+"Olimpiadada o'z mamlakati nomidan chiqish uning hayotidagi eng faxrli lahza bo'ldi.",
+"Xorijda kam qo'llab-quvvatlanadigan hukumat vakili bo'lgan diplomat konferensiyada qiyin vazifaga duch keldi."
+]
+},
 "repressive": {
 "p": "adjective",
 "ipa": "/rɪˈpresɪv/",
@@ -7082,6 +7104,28 @@ VOCAB_EXTRA_STORE('r', {
 "Bitiruvchilar uzun ko'k libos kiyishgan edi.",
 "U xalat va shippakda pastga tushdi.",
 "Qirol oltin bilan bezatilgan qizil baxmal to'nda paydo bo'ldi."
+]
+},
+"robusta": {
+"p": "noun",
+"ipa": "/rəʊˈbʌstə/",
+"def": "a type of coffee plant, or the coffee beans from it, that gives coffee with a strong, slightly bitter taste",
+"tr": "robusta (qahva navi)",
+"lv": [
+"This is robusta.",
+"Robusta is a strong coffee.",
+"Robusta has more caffeine than arabica.",
+"Instant coffee is often made from robusta.",
+"Robusta is easier to grow than arabica because it resists heat and disease better.",
+"As climate change threatens arabica crops, some farmers are turning to robusta as a more reliable source of income."
+],
+"uz": [
+"Bu robusta.",
+"Robusta kuchli qahva.",
+"Robustada arabikaga qaraganda kofein ko'proq.",
+"Eriydigan qahva ko'pincha robustadan tayyorlanadi.",
+"Robustani yetishtirish arabikaga qaraganda osonroq, chunki u issiqlik va kasalliklarga chidamliroq.",
+"Iqlim o'zgarishi arabika hosiliga xavf solayotgani sababli ba'zi fermerlar ishonchliroq daromad manbai sifatida robustaga o'tmoqda."
 ]
 },
 "rock gig": {

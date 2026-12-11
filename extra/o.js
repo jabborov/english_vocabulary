@@ -352,6 +352,28 @@ VOCAB_EXTRA_STORE('o', {
 "Detektiv ochilmagan ishga shunchalik berilib ketdiki, bu uning oilaviy hayotiga putur yetkaza boshladi."
 ]
 },
+"obstinate": {
+"p": "adjective",
+"ipa": "/ˈɒbstɪnət/",
+"def": "refusing to change your opinions or behaviour, even when people try to persuade you",
+"tr": "o'jar / qaysar",
+"lv": [
+"He is obstinate.",
+"My cat is very obstinate.",
+"She gave an obstinate answer.",
+"The obstinate old man refused to see a doctor.",
+"His obstinate refusal to compromise made the negotiations very difficult.",
+"What some admired as quiet determination, others dismissed as obstinate pride that prevented him from admitting his mistakes."
+],
+"uz": [
+"U qaysar.",
+"Mushugim juda o'jar.",
+"U qaysarona javob berdi.",
+"O'jar chol shifokorga borishdan bosh tortdi.",
+"Uning murosaga kelishdan qaysarlarcha bosh tortishi muzokaralarni juda qiyinlashtirdi.",
+"Ba'zilar sokin qat'iyat deb qadrlagan narsani boshqalar uni xatolarini tan olishdan to'sgan qaysar g'urur deb rad etishdi."
+]
+},
 "obstinately": {
 "p": "adverb",
 "ipa": "/ˈɒbstɪnətli/",

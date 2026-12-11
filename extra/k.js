@@ -132,6 +132,28 @@ VOCAB_EXTRA_STORE('k', {
 "U imtihonlar paytida ijtimoiy tarmoqlardan uzoq turishga harakat qildi, chunki ular butun oqshomini osongina yutib yuborishini bilardi."
 ]
 },
+"keep calm": {
+"p": "phrase",
+"ipa": "/ˌkiːp ˈkɑːm/",
+"def": "to stay quiet and in control of your feelings, especially in a difficult situation",
+"tr": "xotirjam bo'lmoq / o'zini bosmoq",
+"lv": [
+"Keep calm, please.",
+"Try to keep calm.",
+"She kept calm when the lights went out.",
+"It is hard to keep calm when someone shouts at you.",
+"Pilots are trained to keep calm even when something goes badly wrong.",
+"Instead of shouting back, he managed to keep calm and ask quietly what had made his colleague so upset."
+],
+"uz": [
+"Iltimos, xotirjam bo'ling.",
+"O'zingizni bosishga harakat qiling.",
+"Chiroq o'chganda u xotirjamligini yo'qotmadi.",
+"Kimdir sizga baqirganda o'zingizni bosish qiyin.",
+"Uchuvchilar biror narsa jiddiy noto'g'ri ketganda ham xotirjam bo'lishga o'rgatiladi.",
+"U javoban baqirish o'rniga o'zini bosib, hamkasbini nima bunchalik xafa qilganini sekin so'radi."
+]
+},
 "keep for yourself": {
 "p": "phrase",
 "ipa": "/ˌkiːp fə jɔːˈself/",

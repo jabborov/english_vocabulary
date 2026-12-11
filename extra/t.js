@@ -748,6 +748,28 @@ VOCAB_EXTRA_STORE('t', {
 "Yirik korporatsiyani sudga berish qimmat va uzoq davom etishi mumkin, shuning uchun ko'pchilik shikoyatlarini o'zaro hal qiladi."
 ]
 },
+"take weapons from": {
+"p": "phrase",
+"ipa": "/ˌteɪk ˈwepənz frəm/",
+"def": "to remove weapons from somebody so that they cannot use them",
+"tr": "qurolini olib qo'ymoq / qurolsizlantirmoq",
+"lv": [
+"The police take weapons from criminals.",
+"Guards took weapons from the visitors.",
+"They had to take weapons from the soldiers.",
+"The new law allows officers to take weapons from dangerous people.",
+"After the war, the government tried to take weapons from the armed groups in the hills.",
+"Simply taking weapons from former fighters is not enough; they also need jobs and a place in society."
+],
+"uz": [
+"Politsiya jinoyatchilarning qurolini olib qo'yadi.",
+"Qo'riqchilar tashrif buyuruvchilarning qurollarini olib qo'yishdi.",
+"Ular askarlarni qurolsizlantirishlari kerak edi.",
+"Yangi qonun xodimlarga xavfli odamlarning qurolini olib qo'yish huquqini beradi.",
+"Urushdan keyin hukumat tog'lardagi qurolli guruhlarni qurolsizlantirishga harakat qildi.",
+"Sobiq jangchilarning qurolini olib qo'yishning o'zi yetarli emas, ularga ish va jamiyatda o'rin ham kerak."
+]
+},
 "take your time": {
 "p": "idiom",
 "ipa": "/ˌteɪk jə ˈtaɪm/",
@@ -3476,6 +3498,28 @@ VOCAB_EXTRA_STORE('t', {
 "Uning indamay bizga tikilib turishi kechqurun bo'yi etimni junjiktirib yurdi."
 ]
 },
+"the silent treatment": {
+"p": "noun",
+"ipa": "/ðə ˌsaɪlənt ˈtriːtmənt/",
+"def": "behaviour in which somebody refuses to speak to another person, to show that they are angry or upset",
+"tr": "gaplashmay qo'yish / indamay jazolash",
+"lv": [
+"She gave me the silent treatment.",
+"He hates the silent treatment.",
+"My sister gave me the silent treatment all day.",
+"The silent treatment does not solve any problem.",
+"Instead of talking about the problem, he gave his partner the silent treatment for a week.",
+"Experts say that the silent treatment, used repeatedly, can be as damaging to a relationship as open arguments."
+],
+"uz": [
+"U men bilan gaplashmay qo'ydi.",
+"U indamay jazolanishni yomon ko'radi.",
+"Singlim kun bo'yi men bilan gaplashmadi.",
+"Gaplashmay qo'yish hech qanday muammoni hal qilmaydi.",
+"U muammo haqida gaplashish o'rniga bir hafta davomida turmush o'rtog'i bilan so'zlashmadi.",
+"Mutaxassislarning aytishicha, qayta-qayta qo'llanadigan gaplashmay qo'yish usuli munosabatlarga ochiq janjallar kabi zarar yetkazishi mumkin."
+]
+},
 "the two": {
 "p": "determiner",
 "ipa": "/ðə ˈtuː/",
@@ -6094,6 +6138,28 @@ VOCAB_EXTRA_STORE('t', {
 "Muxbirlar muvaffaqiyatsiz loyiha haqida so'raganida vazir asabiylasha boshladi."
 ]
 },
+"tough guy": {
+"p": "noun",
+"ipa": "/ˈtʌf ɡaɪ/",
+"def": "(informal) a man who is strong and aggressive and does not show fear or gentle feelings",
+"tr": "qattiqqo'l yigit / bezori",
+"lv": [
+"He acts like a tough guy.",
+"He played a tough guy in the film.",
+"Stop pretending to be a tough guy.",
+"The tough guy cried at the end of the movie.",
+"He tries to look like a tough guy, but he is actually quite shy.",
+"The actor, famous for playing tough guys, surprised audiences with a gentle performance as a caring father."
+],
+"uz": [
+"U o'zini qattiqqo'l yigitdek tutadi.",
+"U filmda bezori yigit rolini o'ynagan.",
+"O'zingni qattiqqo'l qilib ko'rsatishni bas qil.",
+"Qattiqqo'l yigit film oxirida yig'lab yubordi.",
+"U o'zini qattiqqo'l qilib ko'rsatishga urinadi, aslida esa ancha uyatchan.",
+"Qattiqqo'l yigitlar rollari bilan mashhur aktyor g'amxo'r ota obrazidagi yumshoq ijrosi bilan tomoshabinlarni hayratda qoldirdi."
+]
+},
 "toughen": {
 "p": "verb",
 "ipa": "/ˈtʌfn/",
@@ -6752,6 +6818,28 @@ VOCAB_EXTRA_STORE('t', {
 "Gullarni bosib olmaslikka ehtiyot bo'ling.",
 "Har kuni minglab tashrif buyuruvchilar eski so'qmoqni bosib, uni yemirmoqda.",
 "U oyog'ini bosib olgani uchun kechirim so'radi, aslida esa ikkalasi ham yomon raqsga tushayotgan edi."
+]
+},
+"treat well": {
+"p": "phrase",
+"ipa": "/ˌtriːt ˈwel/",
+"def": "to behave in a kind and fair way towards somebody",
+"tr": "yaxshi muomala qilmoq",
+"lv": [
+"Treat your pets well.",
+"My boss treats us well.",
+"They treated the guests very well.",
+"If you treat people well, they will help you.",
+"Companies that treat their staff well usually find it easier to keep them.",
+"Visitors often remark that, despite having little money, the villagers treat strangers remarkably well."
+],
+"uz": [
+"Uy hayvonlaringizga yaxshi qarang.",
+"Xo'jayinim bizga yaxshi muomala qiladi.",
+"Ular mehmonlarni juda yaxshi kutib olishdi.",
+"Agar odamlarga yaxshi muomala qilsangiz, ular sizga yordam beradi.",
+"Xodimlariga yaxshi munosabatda bo'ladigan kompaniyalar odatda ularni saqlab qolishda qiynalmaydi.",
+"Mehmonlar ko'pincha qishloq aholisi pullari kam bo'lsa ham, notanish odamlarga hayratlanarli darajada yaxshi muomala qilishini ta'kidlashadi."
 ]
 },
 "treated": {

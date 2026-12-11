@@ -3960,6 +3960,28 @@ VOCAB_EXTRA_STORE('c', {
 "Avvalgi bayonoti mijozlar orasida chalkashlik keltirib chiqargach, kompaniya izoh berdi."
 ]
 },
+"clarifying": {
+"p": "noun",
+"ipa": "/ˈklærəfaɪɪŋ/",
+"def": "the act of making something clearer or easier to understand, for example by explaining it",
+"tr": "aniqlashtirish / tushuntirish",
+"lv": [
+"This needs clarifying.",
+"The rules need some clarifying.",
+"After some clarifying, the task was easy.",
+"The teacher's clarifying of the question helped everyone.",
+"A little clarifying at the start of a meeting can prevent a lot of confusion later.",
+"Careful clarifying of difficult terms in the margins made the old text accessible to modern readers."
+],
+"uz": [
+"Buni aniqlashtirish kerak.",
+"Qoidalarni biroz aniqlashtirish lozim.",
+"Biroz tushuntirishdan keyin vazifa oson bo'ldi.",
+"O'qituvchining savolni tushuntirib berishi hammaga yordam berdi.",
+"Yig'ilish boshida biroz aniqlik kiritish keyinchalik ko'p chalkashliklarning oldini oladi.",
+"Hoshiyalarda qiyin atamalarning puxta izohlanishi qadimiy matnni zamonaviy o'quvchilar uchun tushunarli qildi."
+]
+},
 "classified": {
 "p": "adjective",
 "ipa": "/ˈklæsɪfaɪd/",
@@ -5786,6 +5808,28 @@ VOCAB_EXTRA_STORE('c', {
 "Yevropalik kolonistlarning kelishi yerlari va turmush tarzidan mahrum bo'lgan mahalliy xalqqa dahshatli ta'sir ko'rsatdi."
 ]
 },
+"colonization": {
+"p": "noun",
+"ipa": "/ˌkɒlənaɪˈzeɪʃn/",
+"def": "the act of taking control of an area or a country and sending people from your own country to live there",
+"tr": "mustamlakalash / joylashib o'zlashtirish",
+"lv": [
+"We learned about colonization.",
+"Colonization changed the island.",
+"The colonization of the land took many years.",
+"Colonization brought new people and new diseases.",
+"The colonization of the region had a deep effect on its language and culture.",
+"Historians continue to debate how the colonization of the continent shaped the economic inequalities that remain today."
+],
+"uz": [
+"Biz mustamlakachilik haqida o'rgandik.",
+"Mustamlakalash orolni o'zgartirib yubordi.",
+"Bu yerlarning o'zlashtirilishi ko'p yillar davom etdi.",
+"Mustamlakachilik yangi odamlar va yangi kasalliklarni olib keldi.",
+"Mintaqaning mustamlakaga aylantirilishi uning tili va madaniyatiga chuqur ta'sir ko'rsatdi.",
+"Tarixchilar qit'aning mustamlakaga aylantirilishi bugungacha saqlanib qolgan iqtisodiy tengsizlikni qanday shakllantirgani haqida hamon bahslashmoqda."
+]
+},
 "colossus": {
 "p": "noun",
 "ipa": "/kəˈlɒsəs/",
@@ -6554,6 +6598,28 @@ VOCAB_EXTRA_STORE('c', {
 "Ingliz tili xalqaro biznesning umumiy tilidir.",
 "Umumiy til bo'lmagani uchun ishchilar imo-ishora va rasmlar orqali muloqot qilishdi.",
 "Umumiy til hamkorlikni osonlashtiradi, lekin u ona tilida so'zlashuvchilarga adolatsiz ustunlik ham berishi mumkin."
+]
+},
+"common speech": {
+"p": "noun",
+"ipa": "/ˌkɒmən ˈspiːtʃ/",
+"def": "the language that ordinary people use in everyday life, rather than formal or written language",
+"tr": "so'zlashuv tili / xalq tili",
+"lv": [
+"This word is common speech.",
+"We use this phrase in common speech.",
+"The book is written in common speech.",
+"Many old words have disappeared from common speech.",
+"The poet deliberately used common speech so that ordinary people could enjoy his work.",
+"Slang often begins on the margins of society before gradually finding its way into common speech."
+],
+"uz": [
+"Bu so'z so'zlashuv tiliga oid.",
+"Biz bu iborani oddiy so'zlashuvda ishlatamiz.",
+"Kitob xalq tilida yozilgan.",
+"Ko'plab eski so'zlar so'zlashuv tilidan yo'qolib ketgan.",
+"Shoir oddiy odamlar ham asarlaridan bahramand bo'lishi uchun ataylab xalq tilidan foydalangan.",
+"Jargon ko'pincha jamiyatning chekkasida paydo bo'lib, asta-sekin umumiy so'zlashuv tiliga kirib boradi."
 ]
 },
 "commoners": {
@@ -10252,6 +10318,28 @@ VOCAB_EXTRA_STORE('c', {
 "Olimlar asr oxirigacha dengiz sathi bir metrga ko'tarilishi mumkinligi haqida ogohlantirmoqda."
 ]
 },
+"council member": {
+"p": "noun",
+"ipa": "/ˈkaʊnsl ˌmembə(r)/",
+"def": "an elected member of a council, especially the council of a town or city",
+"tr": "kengash a'zosi / deputat",
+"lv": [
+"She is a council member.",
+"I wrote to my council member.",
+"The council member visited our school.",
+"Every council member voted for the new park.",
+"Local residents asked their council member to do something about the traffic.",
+"As a council member, she has campaigned tirelessly for affordable housing and better public transport."
+],
+"uz": [
+"U kengash a'zosi.",
+"Men kengash a'zomizga xat yozdim.",
+"Kengash a'zosi maktabimizga tashrif buyurdi.",
+"Har bir kengash a'zosi yangi bog' uchun ovoz berdi.",
+"Mahalliy aholi kengash a'zosidan tirbandlik masalasini hal qilishni so'radi.",
+"Kengash a'zosi sifatida u arzon uy-joy va yaxshiroq jamoat transporti uchun tinimsiz kurashib kelgan."
+]
+},
 "count on": {
 "p": "phrasal verb",
 "ipa": "/ˈkaʊnt ɒn/",
@@ -11308,6 +11396,28 @@ VOCAB_EXTRA_STORE('c', {
 "Ekipajsiz yuk kemalari xarajatlarni kamaytirishi mumkin, lekin ular dengizdagi xavfsizlik va javobgarlik haqida jiddiy savollar tug'diradi."
 ]
 },
+"cricket player": {
+"p": "noun",
+"ipa": "/ˈkrɪkɪt ˌpleɪə(r)/",
+"def": "a person who plays cricket",
+"tr": "kriketchi / kriket o'yinchisi",
+"lv": [
+"He is a cricket player.",
+"My brother wants to be a cricket player.",
+"The cricket player signed my bat.",
+"She is the best cricket player in her school.",
+"Professional cricket players often spend months away from home on tour.",
+"Few cricket players manage to stay at the top of the sport for more than a decade."
+],
+"uz": [
+"U kriketchi.",
+"Akam kriket o'yinchisi bo'lishni xohlaydi.",
+"Kriketchi mening tayog'imga imzo qo'yib berdi.",
+"U maktabidagi eng yaxshi kriket o'yinchisi.",
+"Professional kriketchilar ko'pincha musobaqalar sababli oylab uydan uzoqda bo'lishadi.",
+"Kamdan-kam kriketchilar o'n yildan ortiq vaqt davomida bu sport cho'qqisida qola oladi."
+]
+},
 "crime novel": {
 "p": "noun",
 "ipa": "/ˈkraɪm nɒvl/",
@@ -12274,6 +12384,28 @@ VOCAB_EXTRA_STORE('c', {
 "Xom tovuq uchun alohida kesish taxtasi tutish xavfsizroq.",
 "Yaxshi yog'och kesish taxtasini muntazam moylab tursangiz, yillar davomida xizmat qiladi.",
 "Oziq-ovqat xavfsizligi mutaxassislari pichoqdan qolgan chuqur izlarda bakteriyalar to'plana boshlaganda kesish taxtasini almashtirishni tavsiya qiladi."
+]
+},
+"cutting off": {
+"p": "noun",
+"ipa": "/ˌkʌtɪŋ ˈɒf/",
+"def": "the act of suddenly ending all contact with somebody",
+"tr": "aloqani uzish",
+"lv": [
+"Cutting off hurts.",
+"Cutting off a friend is not easy.",
+"Her cutting off of all contact surprised me.",
+"Cutting off someone without a word can be very painful.",
+"For some people, cutting off a toxic relative is the only way to protect their health.",
+"Psychologists warn that sudden cutting off, without any explanation, often leaves the other person feeling confused and rejected."
+],
+"uz": [
+"Aloqani uzish og'riqli.",
+"Do'st bilan aloqani uzish oson emas.",
+"Uning barcha aloqalarni uzishi meni hayron qoldirdi.",
+"Birov bilan indamay aloqani uzish juda og'ir bo'lishi mumkin.",
+"Ba'zi odamlar uchun zararli qarindosh bilan aloqani uzish sog'lig'ini asrashning yagona yo'lidir.",
+"Psixologlar hech qanday izohsiz aloqani to'satdan uzish ko'pincha boshqa odamni sarosimada va rad etilgan holda qoldirishini ogohlantiradi."
 ]
 },
 "cybercriminal": {

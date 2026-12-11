@@ -1518,6 +1518,28 @@ VOCAB_EXTRA_STORE('d', {
 "Kasallik maktab bo'ylab tarqalgach, dam olish kunlari har bir sinf xonasi puxta tozalandi."
 ]
 },
+"deep red": {
+"p": "adjective",
+"ipa": "/ˌdiːp ˈred/",
+"def": "dark and strong red in colour",
+"tr": "to'q qizil",
+"lv": [
+"The apple is deep red.",
+"She wore a deep red dress.",
+"The sky turned deep red at sunset.",
+"They painted the front door a deep red colour.",
+"The deep red leaves of the maple trees made the park look beautiful in autumn.",
+"The artist mixed several pigments to achieve the deep red tone that gives the painting its warmth."
+],
+"uz": [
+"Olma to'q qizil.",
+"U to'q qizil ko'ylak kiygan edi.",
+"Quyosh botganda osmon to'q qizil tusga kirdi.",
+"Ular eshikni to'q qizil rangga bo'yashdi.",
+"Zarang daraxtlarining to'q qizil barglari kuzda bog'ni juda chiroyli qilib qo'ydi.",
+"Rassom rasmga iliqlik bag'ishlaydigan to'q qizil tusga erishish uchun bir nechta bo'yoqni aralashtirdi."
+]
+},
 "deep-rooted": {
 "p": "adjective",
 "ipa": "/ˌdiːp ˈruːtɪd/",
@@ -2132,6 +2154,28 @@ VOCAB_EXTRA_STORE('d', {
 "Ikki davlatni harbiysizlantirilgan yer tasmasi ajratib turadi.",
 "Harbiysizlantirilgan hududda odamlar kam bo'lgani uchun yovvoyi tabiat gullab-yashnadi.",
 "Mintaqa rasman harbiysizlantirilgan bo'lsa-da, kuzatuvchilar u yerda bir nechta maxfiy harbiy bazalar borligini xabar qilishgan."
+]
+},
+"demilitarize": {
+"p": "verb",
+"ipa": "/ˌdiːˈmɪlɪtəraɪz/",
+"def": "to remove military forces and weapons from an area or a country",
+"tr": "qurolsizlantirmoq / harbiy kuchlardan xoli qilmoq",
+"lv": [
+"They will demilitarize the area.",
+"Both sides agreed to demilitarize the border.",
+"The plan is to demilitarize the island.",
+"The treaty forced the country to demilitarize its coast.",
+"Leaders met to discuss how to demilitarize the region after years of fighting.",
+"Efforts to demilitarize the zone have repeatedly failed because neither side trusts the other to withdraw its troops."
+],
+"uz": [
+"Ular bu hududni qurolsizlantiradi.",
+"Ikki tomon chegarani qurolsizlantirishga kelishdi.",
+"Reja orolni harbiy kuchlardan xoli qilishdan iborat.",
+"Shartnoma mamlakatni o'z qirg'og'ini qurolsizlantirishga majbur qildi.",
+"Rahbarlar yillar davom etgan janglardan so'ng mintaqani qanday qurolsizlantirishni muhokama qilish uchun uchrashishdi.",
+"Hududni qurolsizlantirish urinishlari bir necha bor muvaffaqiyatsiz tugadi, chunki hech bir tomon ikkinchisining qo'shinlarini olib chiqishiga ishonmaydi."
 ]
 },
 "demise": {

@@ -79,7 +79,7 @@ async function load(url, setup){
   // index page: Part 2 by default, Part 1 / Part 2 switch (remembered)
   let w = await load('index.html');
   const P2 = Object.keys(w.VOCAB_DATA), P1 = Object.keys(w.VOCAB_DATA_PART1);
-  assert.strictEqual(P2.length, 112);                  // 0001-0080 + the new topics 0081-0106 and 0107-0112
+  assert.strictEqual(P2.length, 120);                  // 0001-0080 + the new topics 0081-0106, 0107-0112 and 0113-0120
   assert.strictEqual(P1.length, 508);
   const cardKeys = () => [...w.document.querySelectorAll('.topic-card')].map(a => a.getAttribute('href'));
   assert.deepStrictEqual(cardKeys(), P2.map(k => `topic.html?topic=${k}`));
@@ -89,7 +89,7 @@ async function load(url, setup){
   w = await load('index.html');                                    // remembered
   assert.strictEqual(w.document.querySelectorAll('.topic-card').length, 508);
   w.document.querySelector('.part-btn[data-part="2"]').click();
-  assert.strictEqual(w.document.querySelectorAll('.topic-card').length, 112);
+  assert.strictEqual(w.document.querySelectorAll('.topic-card').length, 120);
   assert.strictEqual(store['vocab-part'], '2');
 
   // topics render, examples default to original: every Part 2 topic, and every 25th Part 1 topic plus the last
@@ -260,7 +260,7 @@ async function load(url, setup){
     const d = w.document, btn = d.querySelector('[data-random-word]');
     assert.ok(btn, 'random button on ' + page);
     const total = [w.VOCAB_DATA, w.VOCAB_DATA_PART1].reduce((n, D) => n + Object.values(D).reduce((m, t) => m + t.words.length, 0), 0);
-    assert.strictEqual(total, 14865);   // 14086 - 92 removed people's names + 731 words of topics 0081-0106 + 15 words added to 0001-0004 + 125 words of topics 0107-0112
+    assert.strictEqual(total, 15026);   // 14086 - 92 removed people's names + 731 words of topics 0081-0106 + 15 words added to 0001-0004 + 125 words of topics 0107-0112 + 161 words of topics 0113-0120
     assert.strictEqual(w.VocabRandom.poolSize, total);
     const seen = new Set(), parts = new Set(); let prev = null;
     for (let n = 0; n < 400; n++) {
@@ -921,9 +921,9 @@ async function load(url, setup){
     const D = { '1': w.VOCAB_DATA_PART1, '2': w.VOCAB_DATA }, E = { '1': w.VOCAB_EXAMPLES_PART1, '2': w.VOCAB_EXAMPLES };
     const count = X => Object.values(X).reduce((n, t) => n + t.words.length, 0);
     assert.strictEqual(count(D['1']), 11574);                  // 11662 - 88
-    assert.strictEqual(count(D['2']), 3291);                   // 2424 - 4 + 731 (topics 0081-0106) + 15 (added to 0001-0004) + 125 (topics 0107-0112)
+    assert.strictEqual(count(D['2']), 3452);                   // 2424 - 4 + 731 (topics 0081-0106) + 15 (added to 0001-0004) + 125 (topics 0107-0112) + 161 (topics 0113-0120)
     assert.strictEqual(Object.keys(D['1']).length, 508);       // no topic was removed or emptied
-    assert.strictEqual(Object.keys(D['2']).length, 112);
+    assert.strictEqual(Object.keys(D['2']).length, 120);
     for (const part of ['1', '2']) for (const t of Object.values(D[part])) assert.ok(t.words.length > 0);
     for (const part of ['1', '2']) {
       for (const [k, name] of REMOVED[part]) {
@@ -1009,7 +1009,7 @@ async function load(url, setup){
   { const NEW = {"0107": ["Disappearing Words", 14, "beseech", "squeeze"], "0108": ["Cutting Down, Eating Up", 22, "eat up", "western"], "0109": ["Love Drug", 23, "groom", "matchmaking"], "0110": ["Private Fostering", 27, "foster", "inform"], "0111": ["Barbie's 50th Anniversary", 17, "pull off", "stand by"], "0112": ["Obama Inauguration Party", 22, "inauguration", "live up to"]};   // key: [title, words, first word, last word]
     w = await load('index.html');
     const D = w.VOCAB_DATA, E = w.VOCAB_EXAMPLES, keys = Object.keys(D);
-    assert.deepStrictEqual(keys.slice(106), Object.keys(NEW), 'topics 0107-0112 come after 0106, in order, and are the last ones');
+    assert.deepStrictEqual(keys.slice(106, 112), Object.keys(NEW), 'topics 0107-0112 come after 0106, in order');
     assert.strictEqual(Object.values(NEW).reduce((n, x) => n + x[1], 0), 125);
     for (const [k, [title, n, first, last]] of Object.entries(NEW)) {
       const t = D[k];
@@ -1080,16 +1080,99 @@ async function load(url, setup){
       assert.strictEqual(c.querySelector('.entry-ex').textContent, x.ex);
       assert.strictEqual(c.querySelector('.entry-uzex .uz').textContent, 'UZ' + trp.EX[x.w]);
     });
+    // the main page shows the new topics after 0106
+    const last = [...w.document.querySelectorAll('#topic-list .topic-card')].slice(106, 112);
+    assert.deepStrictEqual(last.map(a => a.getAttribute('href')), Object.keys(NEW).map(k => 'topic.html?topic=' + k));
+    assert.deepStrictEqual(last.map(a => a.querySelector('h2').textContent), Object.values(NEW).map(x => x[0]));
+  }
+
+  // ---- New Part 2 topics 0113-0120 (161 words; "sen", most likely a person's name, was left out) ----
+  { const NEW = {"0113": ["Is Ignoring Someone Ever OK", 26, "ignore", "confrontation"], "0114": ["School for Ex Soldiers", 23, "refugee", "donation"], "0115": ["Story at the Ready", 18, "destine", "spooky"], "0116": ["Academic to Activist", 13, "academic", "percent"], "0117": ["Warm Hands, Warm Heart", 11, "in full", "take out"], "0118": ["Jargon", 23, "glossing", "acknowledge"], "0119": ["Aboriginal Cricketer", 28, "cricketer", "grave"], "0120": ["The Future of Vietnam's Coffee", 19, "drinker", "perspective"]};   // key: [title, words, first word, last word]
+    const LV = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    w = await load('index.html');
+    const D = w.VOCAB_DATA, E = w.VOCAB_EXAMPLES, keys = Object.keys(D);
+    assert.deepStrictEqual(keys.slice(112), Object.keys(NEW), 'topics 0113-0120 come after 0112, in order, and are the last ones');
+    assert.strictEqual(Object.values(NEW).reduce((n, x) => n + x[1], 0), 161);
+    for (const [k, [title, n, first, last]] of Object.entries(NEW)) {
+      const t = D[k];
+      assert.strictEqual(t.title, title, k);
+      assert.strictEqual(t.slug, title.toLowerCase().replace(/'/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), k + ' slug');
+      assert.ok(t.desc && t.desc.split(' ').length >= 6, k + ' desc');
+      assert.strictEqual(t.words.length, n, k + ' word count');
+      assert.strictEqual(t.words[0].w, first, k + ' first word');
+      assert.strictEqual(t.words[n - 1].w, last, k + ' last word');
+      assert.strictEqual(new Set(t.words.map(x => x.w)).size, n, k + ': no word twice');
+      assert.deepStrictEqual(Object.keys(E[k]), t.words.map(x => x.w), k + ': examples for exactly these words');
+      const tr = await w.loadTopicTranslations('2', k);
+      for (const x of t.words) {
+        const id = k + ' ' + x.w;
+        for (const f of ['p', 'ipa', 'def', 'tr', 'ex']) assert.ok(typeof x[f] === 'string' && x[f].trim(), id + ': ' + f);
+        assert.ok(x.ipa.startsWith('/') && x.ipa.endsWith('/'), id + ': ipa');
+        const set = E[k][x.w];
+        assert.ok(Array.isArray(set) && set.length === 6 && set.every(s => s.trim()), id + ': six A1-C2 sentences');
+        assert.strictEqual(new Set(set.concat(x.ex)).size, 7, id + ': seven different sentences');
+        for (const lv of LV.concat('EX')) {
+          const uz = tr[lv] && tr[lv][x.w], en = lv === 'EX' ? x.ex : set[LV.indexOf(lv)];
+          assert.ok(uz && uz.trim(), id + ': ' + lv + ' Uzbek');
+          assert.notStrictEqual(uz, en, id + ': ' + lv + ' Uzbek differs from the English');
+          assert.ok(!/[Ѐ-ӿ‘’ʻʼ]/.test(uz), id + ': ' + lv + ' Uzbek in Latin script with plain apostrophes');
+        }
+        assert.ok(!/[Ѐ-ӿ‘’ʻʼ]/.test(x.tr), id + ': tr in Latin script');
+      }
+      for (const lv of LV.concat('EX')) assert.strictEqual(Object.keys(tr[lv]).length, n, k + ': no extra ' + lv + ' translations');
+    }
+    // the words are kept exactly as given, even odd fragments and lower-case names of things
+    const has = (k, word) => D[k].words.some(x => x.w === word);
+    for (const [k, word] of [['0113', 'expose down'], ['0114', 'do by'], ['0114', 'hundred and one'], ['0115', 'destine'], ['0115', 'cope in'],
+                             ['0116', 'aids'], ['0116', 'anti'], ['0116', 'behalf'], ['0117', 'of each person'], ['0118', 'on that'],
+                             ['0118', 'write on'], ['0118', 'glossing'], ['0119', 'chaperon'], ['0119', 'chaperone'], ['0120', 'vietnam'], ['0120', 'fess']])
+      assert.ok(has(k, word), `${k} keeps "${word}"`);
+    const def = (k, word) => D[k].words.find(x => x.w === word).def;
+    assert.ok(def('0113', 'expose down').startsWith('(here: probably'), 'expose down: meaning from the context');
+    assert.ok(/AIDS/.test(def('0116', 'aids')), 'aids = AIDS');
+    assert.ok(/on behalf of/.test(def('0116', 'behalf')));
+    // "sen" is left out: no word, no examples, no translations, not linked
+    const tr20 = await w.loadTopicTranslations('2', '0120');
+    assert.ok(!D['0120'].words.some(x => x.w.toLowerCase() === 'sen') && !('sen' in E['0120']));
+    for (const lv of LV.concat('EX')) assert.ok(!('sen' in tr20[lv]));
+    assert.ok(!w.VocabInfo.has('sen'));
+    // synonyms: new words have synonyms/opposites, and every one is a topic word or a synonym-dictionary word (clickable)
+    const inTopic = x => w.VocabInfo.has(x), known = x => inTopic(x) || w.VocabInfo.hasExtra(x);
+    let nrel = 0;
+    for (const k of Object.keys(NEW)) for (const x of D[k].words) {
+      const rel = w.adjRelated(x);
+      if (!rel) continue;
+      nrel++;
+      for (const v of rel.syn.concat(rel.ant)) assert.ok(known(v), `${k} ${x.w}: "${v}" is clickable`);
+    }
+    assert.ok(nrel >= 51, 'synonyms for the new words: ' + nrel);
+    for (const v of ['obstinate', 'the silent treatment', 'hall of fame', 'batsman', 'arabica', 'minder', 'indigenous australian', 'in the name of'])
+      assert.ok(!inTopic(v) && w.VocabInfo.hasExtra(v), v + ' is in the synonym dictionary');
+    { const rel = w.adjRelated(D['0114'].words.find(x => x.w === 'stubborn'));
+      assert.ok(rel && rel.syn.includes('obstinate')); }
+    await w.VocabInfo.loadExtra('b');
+    const e = w.VocabInfo.extraEntry('batsman');
+    assert.ok(e && e.lv.length === 6 && e.uz.length === 6 && e.tr.trim(), 'batsman: dictionary entry');
+    // a new topic page works: all words, the Uzbek line under each original example
+    const tp = await load('topic.html?topic=0119');
+    const trp = await tp.loadTopicTranslations('2', '0119'); await new Promise(r => setTimeout(r, 0));
+    assert.strictEqual(tp.document.getElementById('topic-title').textContent, NEW['0119'][0]);
+    assert.strictEqual(tp.document.querySelectorAll('.entry').length, 28);
+    tp.VOCAB_DATA['0119'].words.forEach((x, i) => {
+      const c = tp.document.querySelectorAll('.entry')[i];
+      assert.strictEqual(c.querySelector('.entry-ex').textContent, x.ex);
+      assert.strictEqual(c.querySelector('.entry-uzex .uz').textContent, 'UZ' + trp.EX[x.w]);
+    });
     // the main page shows the new topics last
-    const last = [...w.document.querySelectorAll('#topic-list .topic-card')].slice(-6);
+    const last = [...w.document.querySelectorAll('#topic-list .topic-card')].slice(-8);
     assert.deepStrictEqual(last.map(a => a.getAttribute('href')), Object.keys(NEW).map(k => 'topic.html?topic=' + k));
     assert.deepStrictEqual(last.map(a => a.querySelector('h2').textContent), Object.values(NEW).map(x => x[0]));
     // README (Node only): the content table and the translation file range
     if (typeof require === 'function') {
       const md = require('fs').readFileSync(path.join(__dirname, 'README.md'), 'utf8');
-      assert.ok(md.includes('| Part 2 | **112** | **3,291** | **19,746** |'));
-      assert.ok(md.includes('| **Total** | **620** | **14,865** | **89,190** |'));
-      assert.ok(md.includes('# 0001.js … 0112.js'));
+      assert.ok(md.includes('| Part 2 | **120** | **3,452** | **20,712** |'));
+      assert.ok(md.includes('| **Total** | **628** | **15,026** | **90,156** |'));
+      assert.ok(md.includes('# 0001.js … 0120.js'));
     }
   }
 
@@ -1240,7 +1323,7 @@ async function load(url, setup){
     const star = c => c.querySelector('.topic-star');
     const isDone = c => c.classList.contains('done');
     // every topic card has a star button first in its top-left name block, before the number; nothing completed yet
-    assert.strictEqual(cards().length, 112);
+    assert.strictEqual(cards().length, 120);
     for (const c of cards()) {
       const b = star(c), key = c.querySelector('.topic-number').textContent;
       assert.ok(b && b.tagName === 'BUTTON' && b.type === 'button', key + ': star button');
@@ -1375,6 +1458,40 @@ async function load(url, setup){
                         'Results from the open part come first', 'listed under each', '**/**', '**Enter**', '**Esc**'])
       assert.ok(line.includes(part), 'README search line: ' + part);
     assert.ok(md.includes('# Home page: topic list, search (Part 1 + Part 2), Part 1/2 and Random buttons'));
+  }
+
+  // ---- README (Node only): numbers and file ranges match the data, so the README is updated whenever topics are added ----
+  if (typeof require === 'function') {
+    const fs = require('fs'), md = fs.readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+    w = await load('index.html');
+    const fmt = n => n.toLocaleString('en-US'), b = n => '**' + fmt(n) + '**';
+    const PARTS = { '1': w.VOCAB_DATA_PART1, '2': w.VOCAB_DATA };
+    const stat = D => ({ topics: Object.keys(D).length, words: Object.values(D).reduce((n, t) => n + t.words.length, 0) });
+    const s1 = stat(PARTS['1']), s2 = stat(PARTS['2']);
+    // Content table: Part 1, Part 2 and Total rows (six A1-C2 sentences per word)
+    const row = (name, s) => `| ${name} | ${b(s.topics)} | ${b(s.words)} | ${b(s.words * 6)} |`;
+    assert.ok(md.includes(row('Part 1', s1)), 'README Part 1 row: ' + row('Part 1', s1));
+    assert.ok(md.includes(row('Part 2', s2)), 'README Part 2 row: ' + row('Part 2', s2));
+    const tot = { topics: s1.topics + s2.topics, words: s1.words + s2.words };
+    assert.ok(md.includes(`| **Total** | ${b(tot.topics)} | ${b(tot.words)} | ${b(tot.words * 6)} |`), 'README Total row');
+    const table = md.slice(md.indexOf('## Content'), md.indexOf('## Project structure'));
+    assert.strictEqual((table.match(/^\| (Part \d|\*\*Total\*\*) \|/gm) || []).length, 3, 'exactly three rows in the Content table');
+    // also the example sentences really are six per word in both parts
+    for (const [pt, E] of [['1', w.VOCAB_EXAMPLES_PART1], ['2', w.VOCAB_EXAMPLES]])
+      for (const [k, t] of Object.entries(PARTS[pt])) for (const x of t.words)
+        assert.strictEqual((E[k][x.w] || []).length, 6, `Part ${pt} ${k} ${x.w}: six A1-C2 sentences`);
+    // Project structure: translation file ranges = the first and last topic of each part, and those files exist
+    for (const pt of ['1', '2']) {
+      const keys = Object.keys(PARTS[pt]), first = keys[0], last = keys[keys.length - 1];
+      assert.ok(md.includes(`part${pt}/             # ${first}.js … ${last}.js`), `README part${pt} file range ${first}.js … ${last}.js`);
+      const files = fs.readdirSync(path.join(__dirname, 'translations', 'part' + pt)).filter(f => /^\d{4}\.js$/.test(f)).sort();
+      assert.deepStrictEqual(files, keys.map(k => k + '.js'), `translations/part${pt}: one file per topic`);
+    }
+    // the removed sections stay removed
+    assert.ok(!md.includes('### New in Part 2') && !md.includes('15 words added to existing topics'), 'no "New in Part 2" section');
+    // every feature described in this session is still listed
+    for (const line of ['- 🗂️ **Two parts:**', '- 🔍 **Search:**', '- ⭐ **Completed topics:**', '- 🎧 **PDF and audio:**'])
+      assert.ok(md.split('\n').some(l => l.startsWith(line)), 'README feature line ' + line);
   }
 
   console.log('ALL TESTS PASSED');

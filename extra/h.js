@@ -176,6 +176,28 @@ VOCAB_EXTRA_STORE('h', {
 "Hilol ramzi ko'plab bayroqlar va binolarda uchraydi va turli madaniyatlarda turlicha ma'no anglatadi."
 ]
 },
+"hall of fame": {
+"p": "noun",
+"ipa": "/ˌhɔːl əv ˈfeɪm/",
+"def": "a group of the most famous and respected people in a particular sport or activity; a building where they are honoured",
+"tr": "shon-shuhrat zali / mashhurlar safi",
+"lv": [
+"He is in the hall of fame.",
+"We visited the hall of fame.",
+"She joined the music hall of fame.",
+"Only the greatest players enter the hall of fame.",
+"His long career earned him a place in the football hall of fame.",
+"Being named to the hall of fame is regarded as the highest honour that a retired athlete can receive."
+],
+"uz": [
+"U shon-shuhrat zalida.",
+"Biz shon-shuhrat zaliga bordik.",
+"U musiqa shon-shuhrat zaliga kiritildi.",
+"Faqat eng buyuk o'yinchilar shon-shuhrat zaliga kiradi.",
+"Uzoq faoliyati unga futbol shon-shuhrat zalidan joy olib berdi.",
+"Shon-shuhrat zaliga kiritilish nafaqaga chiqqan sportchi oladigan eng yuksak sharaf hisoblanadi."
+]
+},
 "halting": {
 "p": "adjective, noun",
 "ipa": "/ˈhɔːltɪŋ/",
@@ -746,6 +768,28 @@ VOCAB_EXTRA_STORE('h', {
 "Suratlarim uchun kattaroq qattiq disk kerak.",
 "Qattiq diskingiz buzilib qolishi mumkinligi uchun muntazam zaxira nusxa oling.",
 "SSD disklar tezroq va ishonchliroq bo'lgani uchun an'anaviy qattiq diskning o'rnini deyarli egallab oldi."
+]
+},
+"hard man": {
+"p": "noun",
+"ipa": "/ˈhɑːd mæn/",
+"def": "(informal) a man who is tough and aggressive and does not show gentle feelings",
+"tr": "qattiqqo'l odam / bag'ritosh odam",
+"lv": [
+"He is a hard man.",
+"The boss is a real hard man.",
+"He plays the hard man in the film.",
+"Everyone thinks he is a hard man, but he is kind at home.",
+"The team's captain had a reputation as the hard man of the league.",
+"Behind his image as a political hard man, he was known to friends as a thoughtful and surprisingly gentle person."
+],
+"uz": [
+"U qattiqqo'l odam.",
+"Xo'jayin haqiqiy qattiqqo'l odam.",
+"U filmda bag'ritosh odam rolini o'ynaydi.",
+"Hamma uni qattiqqo'l deb o'ylaydi, lekin uyda u mehribon.",
+"Jamoa sardori ligadagi eng qattiqqo'l o'yinchi sifatida tanilgan edi.",
+"Siyosatdagi qattiqqo'l obrazining ortida u do'stlari orasida mulohazali va kutilmaganda yumshoq odam sifatida tanilgan edi."
 ]
 },
 "hard of hearing": {
@@ -1758,6 +1802,28 @@ VOCAB_EXTRA_STORE('h', {
 "Bizning direktrisamiz juda qattiqqo'l.",
 "Direktrisa o'quv yili oxirida nutq so'zladi.",
 "O'ttiz yil maktab direktori bo'lib ishlagach, uni mamlakatning turli burchaklaridan kelgan sobiq o'quvchilari sharafladi."
+]
+},
+"headstrong": {
+"p": "adjective",
+"ipa": "/ˈhedstrɒŋ/",
+"def": "determined to do things your own way and refusing to listen to advice",
+"tr": "o'jar / o'zbilarmon",
+"lv": [
+"She is headstrong.",
+"My son is a headstrong boy.",
+"The headstrong girl did not listen to anyone.",
+"He was headstrong as a teenager but became calmer later.",
+"Her headstrong nature sometimes got her into trouble, but it also helped her succeed.",
+"The novel tells the story of a headstrong young woman who defies her family's expectations to pursue a career in medicine."
+],
+"uz": [
+"U o'jar.",
+"O'g'lim o'jar bola.",
+"O'jar qiz hech kimga quloq solmadi.",
+"U o'smirligida o'jar edi, lekin keyinchalik vazminroq bo'lib qoldi.",
+"Uning o'zbilarmonligi ba'zan uni muammolarga duchor qilardi, lekin muvaffaqiyatga erishishga ham yordam berdi.",
+"Roman oilasining kutganlariga qarshi chiqib, tibbiyot sohasida faoliyat yuritishga intilgan o'jar yosh ayol haqida hikoya qiladi."
 ]
 },
 "health club": {
@@ -3056,6 +3122,28 @@ VOCAB_EXTRA_STORE('h', {
 "Zararni ko'rgandagina xavfni to'liq angladim.",
 "Bir-birimizni yillar davomida ko'rmasligimizni nihoyat anglab yetdim.",
 "Odamlar ishi va uyini yo'qota boshlamaguncha inqirozning ko'lami to'liq anglanmadi."
+]
+},
+"hit out": {
+"p": "phrasal verb",
+"ipa": "/ˌhɪt ˈaʊt/",
+"def": "to attack somebody suddenly, either by hitting them or by criticizing them strongly",
+"tr": "hujum qilmoq / keskin tanqid qilmoq",
+"lv": [
+"He hit out in anger.",
+"The boy hit out at his brother.",
+"She hit out at the unfair rules.",
+"The coach hit out at the referee after the game.",
+"The singer hit out at newspapers for printing lies about her family.",
+"In a strongly worded statement, the union hit out at the government's decision to cut funding for public hospitals."
+],
+"uz": [
+"U jahl bilan hujum qildi.",
+"Bola akasiga musht tushirdi.",
+"U adolatsiz qoidalarni keskin tanqid qildi.",
+"Murabbiy o'yindan keyin hakamni qattiq tanqid qildi.",
+"Qo'shiqchi oilasi haqida yolg'on chop etgani uchun gazetalarga qarshi keskin chiqdi.",
+"Kasaba uyushmasi keskin ohangdagi bayonotida hukumatning davlat shifoxonalari mablag'ini qisqartirish haqidagi qarorini qattiq tanqid qildi."
 ]
 },
 "hit parade": {

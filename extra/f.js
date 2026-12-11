@@ -4884,6 +4884,28 @@ VOCAB_EXTRA_STORE('f', {
 "Bo'm-bo'sh muzeyda qadamlarimizning aks-sadosi eski zallarni yanada kengroq va jimjitroq qilib ko'rsatdi."
 ]
 },
+"for": {
+"p": "preposition",
+"ipa": "/fə(r)/",
+"def": "instead of somebody, or in order to help or represent them",
+"tr": "uchun / nomidan / o'rniga",
+"lv": [
+"I will do it for you.",
+"Can you speak for me?",
+"She signed the card for all of us.",
+"Our lawyer will speak for us in court.",
+"He accepted the award for his father, who was too ill to attend.",
+"The spokesperson made it clear that she was speaking for the whole organization, not expressing a personal view."
+],
+"uz": [
+"Men buni siz uchun qilaman.",
+"Mening nomimdan gapira olasizmi?",
+"U otkritkaga hammamiz nomidan imzo chekdi.",
+"Advokatimiz sudda biz nomimizdan gapiradi.",
+"U kelishga juda kasal bo'lgan otasi o'rniga mukofotni qabul qilib oldi.",
+"Matbuot kotibi shaxsiy fikrini emas, balki butun tashkilot nomidan gapirayotganini aniq ta'kidladi."
+]
+},
 "for a long time": {
 "p": "phrase",
 "ipa": "/fər ə ˌlɒŋ ˈtaɪm/",

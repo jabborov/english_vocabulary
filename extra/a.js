@@ -1914,6 +1914,28 @@ VOCAB_EXTRA_STORE('a', {
 "Saylovchilar tobora partiyaga a'zolikka e'tibor bermay, nomzodlarni alohida masalalar asosida tanlamoqda."
 ]
 },
+"affront": {
+"p": "noun",
+"ipa": "/əˈfrʌnt/",
+"def": "a remark or an action that insults or offends somebody",
+"tr": "haqorat / tahqir",
+"lv": [
+"It was an affront.",
+"His words were an affront to me.",
+"She saw the joke as a personal affront.",
+"Many workers felt the small pay rise was an affront.",
+"The decision was regarded as an affront to the dignity of the local community.",
+"What the minister intended as a harmless remark was widely interpreted as a deliberate affront to the teachers' profession."
+],
+"uz": [
+"Bu haqorat edi.",
+"Uning so'zlari men uchun haqorat edi.",
+"U hazilni shaxsiy haqorat deb qabul qildi.",
+"Ko'plab ishchilar maoshning ozgina oshirilishini haqorat deb hisobladi.",
+"Bu qaror mahalliy jamoaning qadr-qimmatiga nisbatan haqorat sifatida qabul qilindi.",
+"Vazir zararsiz gap sifatida aytgan so'zlar keng doirada o'qituvchilik kasbini ataylab tahqirlash deb talqin qilindi."
+]
+},
 "after that": {
 "p": "phrase",
 "ipa": "/ˈɑːftə ðæt/",
@@ -5214,6 +5236,28 @@ VOCAB_EXTRA_STORE('a', {
 "Kompaniya aniq texnik bilimlardan ko'ra muammolarni hal qilish qobiliyatini qidiradi."
 ]
 },
+"arabica": {
+"p": "noun",
+"ipa": "/əˈræbɪkə/",
+"def": "a type of coffee plant, or the coffee beans from it, that gives coffee with a mild, rich taste",
+"tr": "arabika (qahva navi)",
+"lv": [
+"I like arabica.",
+"This coffee is made from arabica.",
+"Arabica tastes softer than robusta.",
+"Most of the coffee sold in cafes is arabica.",
+"Arabica grows best at high altitudes, which partly explains its higher price.",
+"Because arabica is so sensitive to temperature, rising global heat poses a real threat to its future production."
+],
+"uz": [
+"Men arabikani yoqtiraman.",
+"Bu qahva arabikadan tayyorlangan.",
+"Arabikaning ta'mi robustaga qaraganda yumshoqroq.",
+"Kafelarda sotiladigan qahvaning aksariyati arabikadir.",
+"Arabika baland tog'li joylarda yaxshi o'sadi, bu qisman uning narxi qimmatroq ekanini tushuntiradi.",
+"Arabika haroratga juda sezgir bo'lgani uchun global isish uning kelajakdagi yetishtirilishiga jiddiy xavf tug'diradi."
+]
+},
 "arbitrarily": {
 "p": "adverb",
 "ipa": "/ˈɑːbɪtrərəli/",
@@ -6026,6 +6070,28 @@ VOCAB_EXTRA_STORE('a', {
 "Olimlar iqlim kutilganidan tezroq o'zgarayotganini ta'kidlashadi.",
 "Vazir hech qanday dalil keltirmasdan raqamlar soxtalashtirilganini da'vo qildi.",
 "Siyosat ish berishini da'vo qilish bir narsa, uni ishonchli ma'lumotlar bilan isbotlash esa butunlay boshqa narsa."
+]
+},
+"assertive": {
+"p": "adjective",
+"ipa": "/əˈsɜːtɪv/",
+"def": "expressing opinions or wishes strongly and with confidence, so that people pay attention",
+"tr": "qat'iyatli / o'ziga ishongan",
+"lv": [
+"She is very assertive.",
+"Try to be more assertive at work.",
+"He spoke in an assertive voice.",
+"Being assertive is not the same as being rude.",
+"Assertive managers make their expectations clear without making staff feel threatened.",
+"Learning to be assertive rather than aggressive can transform the way people handle disagreements at home and at work."
+],
+"uz": [
+"U juda qat'iyatli.",
+"Ishda qat'iyatliroq bo'lishga harakat qiling.",
+"U qat'iy ohangda gapirdi.",
+"Qat'iyatli bo'lish qo'pol bo'lish degani emas.",
+"Qat'iyatli rahbarlar xodimlarni qo'rqitmasdan o'z talablarini aniq bildiradi.",
+"Tajovuzkor emas, balki qat'iyatli bo'lishni o'rganish odamlarning uyda va ishda kelishmovchiliklarni hal qilish usulini tubdan o'zgartirishi mumkin."
 ]
 },
 "assignment": {
