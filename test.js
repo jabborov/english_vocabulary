@@ -1494,91 +1494,200 @@ async function load(url, setup){
       assert.ok(md.split('\n').some(l => l.startsWith(line)), 'README feature line ' + line);
   }
 
-  // ---- Idioms (Essential English Idioms, Elementary): a tab next to Part 2 lists Lessons 01-13 and the review R01 as
-  //      topic-style cards; idioms.html?lesson=NN is the lesson page (idiom cards + exercises) ----
+  // ---- Idioms (Essential English Idioms): a tab next to Part 2 lists the lessons as topic-style cards under a heading per level —
+  //      Elementary 01-13 + review R01, Intermediate 14-27 + review R02, Advanced 28-39 + review R03;
+  //      idioms.html?lesson=NN is the lesson page ----
   {
     store['vocab-part'] = '2'; delete store['vocab-done'];
     w = await load('index.html');
     let d = w.document;
-    const I = w.IDIOMS_DATA, INFO = w.IDIOMS_INFO;
-    const LK = Object.keys(I).sort(), LES = LK.filter(k => !I[k].review);
-    // keys: 01-13 then R01 (sorted, because "10"-"13" come first in Object.keys)
-    assert.deepStrictEqual(LK, ['01','02','03','04','05','06','07','08','09','10','11','12','13','R01']);
-    assert.deepStrictEqual(INFO.book + ' · ' + INFO.level, 'Essential English Idioms · Elementary');
+    const I = w.IDIOMS_DATA, INFO = w.IDIOMS_INFO, LK = w.IDIOMS_ORDER;
+    const pad = n => String(n).padStart(2, '0'), range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => pad(a + i));
+    // order: each review after its lessons (keys "10"-"27" would come first in Object.keys)
+    assert.deepStrictEqual(LK, [...range(1, 13), 'R01', ...range(14, 27), 'R02', ...range(28, 39), 'R03']);
+    assert.deepStrictEqual(Object.keys(I).sort(), [...LK].sort());
+    const LES = LK.filter(k => !I[k].review), ELEM = range(1, 13), INTER = range(14, 27), ADV = range(28, 39);
+    assert.strictEqual(INFO.book, 'Essential English Idioms');
+    assert.deepStrictEqual(INFO.levels, ['Elementary', 'Intermediate', 'Advanced']);
     assert.ok(INFO.sep.startsWith('The symbol (S) indicates that an idiom is separable'));
-    // data: 12 idioms per lesson, 156 idioms, 342 examples; every idiom has text, meaning and 2+ examples
+    LK.forEach(k => assert.strictEqual(I[k].level, ELEM.includes(k) || k === 'R01' ? 'Elementary' : INTER.includes(k) || k === 'R02' ? 'Intermediate' : 'Advanced', k));
+    // data: 12 idioms per lesson (Lesson 32 of the book: 11); every idiom has text, meaning and 2+ examples; no double spaces
+    const nI = k => k === '32' ? 11 : 12;
     for (const k of LES) {
       assert.strictEqual(I[k].title, 'Lesson ' + Number(k));
-      assert.strictEqual(I[k].items.length, 12, k);
+      assert.strictEqual(I[k].items.length, nI(k), k);
       for (const it of I[k].items) {
         assert.ok(it.p && it.def && Array.isArray(it.ex) && it.ex.length >= 2, k + ' ' + it.p);
         assert.ok(!('s' in it) || it.s === true, k + ' ' + it.p);
         assert.ok(!/  |^\s|\s$/.test([it.p, it.def, it.also || '', it.note || '', ...it.ex].join('|')), k + ' ' + it.p + ': spaces');
         if (/\(S\)/.test(it.def)) assert.ok(it.s, k + ' ' + it.p + ': a separable meaning -> S');
+        // IPA (British, Oxford style, IPA "ɡ"), Uzbek meaning (Latin script, ASCII apostrophe), synonyms and opposites
+        assert.ok(/^\/[^/]+\/(, \/[^/]+\/)*$/.test(it.ipa) && !/g|\(r\)/.test(it.ipa), k + ' ' + it.p + ' ipa: ' + it.ipa);
+        assert.ok(it.tr && !/[\u0400-\u04FF\u02BB\u2018\u2019`]/.test(it.tr), k + ' ' + it.p + ' tr: ' + it.tr);
+        assert.ok(Array.isArray(it.syn) && it.syn.length >= 1 && Array.isArray(it.ant), k + ' ' + it.p + ' syn/ant');
+        [...it.syn, ...it.ant].forEach(x => assert.ok(x && x === x.trim() && (!/^to /.test(x) || /^to (date|and fro|say nothing of)$/.test(x)) && x !== it.p, k + ' ' + it.p + ' related: ' + x));   // no infinitive "to"
+        assert.strictEqual(new Set([...it.syn, ...it.ant]).size, it.syn.length + it.ant.length, k + ' ' + it.p + ' no repeats');
+        assert.deepStrictEqual(Object.keys(it), ['p', 'ipa', 'def', 'tr', 's', 'also', 'note', 'syn', 'ant', 'ex'].filter(f => f in it), k + ' ' + it.p + ' field order');
       }
     }
-    const all = LES.flatMap(k => I[k].items);
-    assert.strictEqual(all.length, 156);
-    assert.strictEqual(all.reduce((n, x) => n + x.ex.length, 0), 342);
-    assert.strictEqual(new Set(all.map(x => x.p)).size, 156, 'no idiom twice');
-    const L1 = I['01'], L2 = I['02'];
-    assert.deepStrictEqual(L1.items.map(x => x.p), ['to get in/to get on', 'to get out of/to get off', 'to put on', 'to take off', 'to call up',
+    const all = LES.flatMap(k => I[k].items), nEx = a => a.reduce((n, x) => n + x.ex.length, 0);
+    const elem = ELEM.flatMap(k => I[k].items), inter = INTER.flatMap(k => I[k].items), adv = ADV.flatMap(k => I[k].items);
+    assert.deepStrictEqual([elem.length, nEx(elem), inter.length, nEx(inter), adv.length, nEx(adv)], [156, 342, 168, 366, 143, 306]);
+    assert.strictEqual(all.length, 467);
+    assert.strictEqual(all.filter(x => x.s).length, 42 + inter.filter(x => x.s).length + adv.filter(x => x.s).length);
+    assert.strictEqual(elem.filter(x => x.s).length, 42);
+    const by = p => all.find(x => x.p === p);
+    // a few as written (IPA without "to" / placeholders; linking r before a vowel, as in Part 1 and Part 2)
+    assert.deepStrictEqual([by('to get in/to get on').ipa, by('to get in/to get on').tr], ['/ɡet ɪn/, /ɡet ɒn/', '(transportga) chiqmoq / o\'tirmoq']);
+    assert.strictEqual(by('to put (someone) on').ipa, '/pʊt ˈɒn/');
+    for (const [p, ipa] of [['sooner or later', '/ˌsuːnər ɔː ˈleɪtə/'], ['to wear off', '/weər ˈɒf/'], ['to cover up', '/ˌkʌvər ˈʌp/'], ['more or less', '/ˌmɔːr ɔː ˈles/']])
+      assert.strictEqual(by(p).ipa, ipa, p);
+    assert.deepStrictEqual([by('to let up').syn, by('to let up').ant], [['ease off', 'slacken', 'abate', 'subside'], ['intensify', 'increase']]);
+    assert.deepStrictEqual(I['01'].items.map(x => x.p), ['to get in/to get on', 'to get out of/to get off', 'to put on', 'to take off', 'to call up',
       'to turn on', 'to turn off', 'right away', 'to pick up', 'sooner or later', 'to get up', 'at first']);
-    assert.deepStrictEqual(L2.items.map(x => x.p), ['to dress up', 'at last', 'as usual', 'to find out', 'to look at', 'to look for',
-      'all right', 'all along', 'little by little', 'to tire out', 'to call on', 'never mind']);
     assert.deepStrictEqual(I['13'].items.map(x => x.p), ['to break down', 'to turn out', 'once in a blue moon', 'to give up', 'to cross out',
       'to take for granted', 'to take something into account', 'to make clear', 'clear-cut', 'to have on', 'to come to', 'to call for']);
-    const by = p => all.find(x => x.p === p);
+    assert.deepStrictEqual(I['14'].items.map(x => x.p), ['to eat in/to eat out', 'cut and dried', 'to look after', 'to feel like', 'once and for all',
+      'to hear from', 'to hear of', 'to make fun of', 'to come true', 'as a matter of fact', 'to have one’s way', 'to look forward to']);
+    assert.deepStrictEqual(I['27'].items.map(x => x.p), ['to take on', 'to take down', 'to fall through', 'to fall behind', 'to give in', 'to give off',
+      'to give out', 'to have it in for', 'to have it out with', 'to hold off', 'to hold out', 'to hold over']);
+    assert.deepStrictEqual(I['28'].items.map(x => x.p), ['to let up', 'to lay off', 'to bring out', 'to bring back', 'to wait up for',
+      'to leave (someone or something) alone', 'let alone', 'to break off', 'to wear off', 'to wear down', 'on the whole', 'touch and go']);
+    assert.deepStrictEqual(I['39'].items.map(x => x.p), ['to goof off', 'to talk back to', 'to be in', 'to be out', 'to draw the line at',
+      'to get out of line', 'dry run', 'to play by ear', 'to be in (someone’s) shoes', 'to keep after', 'to fix up', 'to be had']);
     // the pasted text is kept; only unmistakable typos and broken words were fixed
     assert.strictEqual(by('to get out of/to get off').note, 'To get out of is used for cars, to get off is used for all other forms of transportation.');
     for (const p of ['to lie down', 'on purpose', 'to get along with someone (something)', 'had better (do something)', 'over and over (again)', 'first-rate', 'clear-cut'])
       assert.ok(by(p), 'fixed: ' + p);
-    assert.ok(!all.some(x => /lie d own|p urpose|wi th|d o something|ag ain|first- rate|clear- cut/.test(x.p)));
-    assert.strictEqual(by('to get up').note, 'For the last definition a noun phrase must separate the verb and particle.');   // kept as given
-    assert.ok(by('to call up').ex.includes("I forgot to call up Mr. Jones yesterday I'd better call him now."));                 // kept as given
-    assert.strictEqual(by('to be used').def, 'to be accustomed to');                                                            // kept as given
+    assert.ok(by('to hear of').ex.includes('Byron strongly disagreed with my request by saying, «I won’t hear of it!»'));
+    assert.strictEqual(by('to shut up').note, 'The second definition of this idiom is impolite in formal situations.');
+    assert.ok(by('a lost cause').ex[1].includes('the missing girl'));
+    assert.ok(by('to look on').ex[0].includes('the police and firefighters rescued'));
+    const raw = JSON.stringify(all) + JSON.stringify(LK.map(k => I[k].exercises));
+    assert.ok(!/lie d own|p urpose|wi th|d o something|ag ain|first- rate|clear- cut|hear of if|forma l|mi ssing|wo rd|firelighters|\]ob|EXERÑ/.test(raw), 'typos fixed');
+    // Advanced (Lessons 28-39): typos fixed, lost colon / bullets / stray marks restored
+    assert.ok(!/certainty not|son Alien|\.stood|pronoun if\.|bask\.|as on adjective|Scan was|ones chest|falling to show|– ;|easy\),/.test(raw), 'Advanced typos fixed');
+    assert.deepStrictEqual([by('to get off one’s chest').def, by('to get off one’s chest').s], ['to express one’s true feelings', true]);
+    assert.deepStrictEqual([by('to let up').def, by('to let up').also], ['to slacken, to lessen in intensity; to relax or ease one’s effort', 'related idiom: to take it easy']);
+    assert.deepStrictEqual([by('to buy up').def, by('to buy up').s], ['to buy the complete stock of', true]);
+    assert.deepStrictEqual(by('to beat around the bush').ex, ['Our boss beats around the bush so much that no one in the office knows exactly what he wants us to do.',
+      'Instead of beating around the bush, Melinda explained her objection in very clear terms.']);
+    assert.strictEqual(by('to carry on').def, 'to continue as before; to conduct, to engage in; to behave in an immature manner');
+    assert.strictEqual(by('to carry on').ex[0], 'Even in the face of disaster, the inhabitants carried on as though nothing had happened.');
+    assert.strictEqual(by('the last straw').def, 'the final event in a series of unacceptable actions (It is the last straw that breaks the camel’s back.)');
+    assert.ok(by('face-to-face').note.startsWith('This idiom can be used both as an adjective'));
+    assert.ok(by('to step on').note.endsWith('followed by the pronoun it.'));
+    assert.ok(adv.find(x => x.p === 'to stand up').ex[0].startsWith('My old car has stood up well'));   // Lesson 31 (Lesson 2 has another one)
+    assert.ok(by('to cop out').ex[1].includes('for failing to show up'));
+    assert.strictEqual(by('to give (someone) a break').ex[1], 'When the students heard how much homework the teacher wanted them to do over the holiday, they begged, «Give us a break, Professor Doyle!»');
+    assert.deepStrictEqual([by('to wear down').also, by('to wear down').note], ['to wear away, to wear through', 'Compare with to wear out (to become useless from wear) in Lesson 8.']);
+    assert.strictEqual(by('to keep one’s word').note, 'An idiom with the opposite meaning is to break one’s word.');
+    assert.strictEqual(by('to play by ear').note, 'The pronoun it is often used with the second definition.');
+    assert.strictEqual(by('to bow out').note, 'The related idiom to want out indicates that someone desires to bow out.');
+    // kept as given (Advanced)
+    assert.strictEqual(by('narrow-minded').def, 'not willing to accept the ideas of others (the opposite of narrow minded is broad-minded)');
+    assert.strictEqual(by('to be with (someone)').def, 'to support, to back (also: to go along with); to understand or follow what someone is saying');
+    assert.strictEqual(by('to drop off').def, 'to fall asleep; to take to a certain location (S); to decrease (for the third definition, also: to fall off)');
+    assert.ok(by('to keep one’s head').ex[1].startsWith('When the boat starting sinking'));
+    // kept as given
+    assert.strictEqual(by('to get up').note, 'For the last definition a noun phrase must separate the verb and particle.');
+    assert.ok(by('to call up').ex.includes("I forgot to call up Mr. Jones yesterday I'd better call him now."));
+    assert.strictEqual(by('to be used').def, 'to be accustomed to');
+    assert.ok(by('to cut off').ex[0].endsWith('the extra length..'));
+    assert.strictEqual(by('to give off').def, 'to release, to produce, to release');
     // meaning, other forms (also), note and S taken apart from the "idiom : meaning (also: …) (S) note" line
-    assert.deepStrictEqual(by('to call up'), { p: 'to call up', def: 'to telephone', s: true, also: 'to give someone a call',
-      note: 'To call can be used instead of to call up, as in the first example below.', ex: by('to call up').ex });
-    assert.deepStrictEqual([by('to look over').def, by('to look over').also, by('to look over').s, by('to look over').note],
-      ['to examine, to inspect closely', 'to go over, to read over, to check over', true, 'Go over is different from the other forms because it is not separable.']);
-    assert.strictEqual(by('to have (time) off').also, 'to take time off (S)');
-    assert.strictEqual(by('would rather (do something)').also, 'would just as soon (do something) as (do something else)');
-    assert.strictEqual(by('to burn up').also, 'to tick off');                                                                    // "(also - to tick off )"
-    assert.strictEqual(by('to burn down').def, 'to burn slowly, but completely (usually said of candles); to destroy completely by fire (S)');  // only the 2nd meaning
-    assert.strictEqual(by("to take one's (my, his, your, etc.) time").note, 'This idiom is often used in the imperative form. (See the first example.)');
-    assert.strictEqual(all.filter(x => x.s).length, 42);
-    // exercises: every lesson A (10 x a/b/c, italic words in the sentence) and B (blanks = answers); the review: match, tf, 3 x fill
+    assert.deepStrictEqual(by('to call up'), { p: 'to call up', ipa: '/kɔːl ʌp/', def: 'to telephone', tr: "qo'ng'iroq qilmoq / telefon qilmoq", s: true,
+      also: 'to give someone a call', note: 'To call can be used instead of to call up, as in the first example below.',
+      syn: ['phone', 'ring', 'call'], ant: [], ex: by('to call up').ex });
+    assert.deepStrictEqual([by('to see off').def, by('to see off').also, by('to see off').s, by('to see off').note],
+      ['to say good-bye upon departure by train, airplane, bus, etc.', 'to send off', true, 'A noun or pronoun must divide the idiom.']);
+    assert.deepStrictEqual([by('to tell apart').def, by('to tell apart').also, by('to tell apart').s], ['to distinguish between', 'to pick apart, to tell from', true]);
+    // "(also: …)" in the middle of the meaning, or two of them: kept in the meaning
+    assert.strictEqual(by('to pass out').def, 'to distribute (also: to hand out) (S); to lose consciousness');
+    assert.strictEqual(by('to set out').def, 'to start traveling toward a place (also: to set off, to head out); to arrange or display neatly (also: to lay out) (S)');
+    assert.ok(!by('to pass out').also && !by('to set out').also);
+    assert.strictEqual(by('to burn down').def, 'to burn slowly, but completely (usually said of candles); to destroy completely by fire (S)');
+    assert.strictEqual(by('to knock oneself out').note, 'A reflexive pronoun must divide the idiom.');
+    // lines without a bullet: one more example, or the rest of the previous one
+    assert.strictEqual(by('be in touch (with)').ex[1], 'I certainly enjoyed seeing you again after all these years. Let’s be sure to keep in touch.');
+    assert.ok(by('to clean out').ex[2].endsWith('selling all its remaining products at very reduced prices.'));
+    assert.ok(by('to meet (someone) halfway').ex[0].endsWith('agreed on $4,250.'));
+    assert.strictEqual(by('to be the matter').ex.length, 4);
+    // exercises: Elementary lessons A (choice) + B (fill); Intermediate lessons A (choice) + questions to answer orally;
+    //            Advanced lessons: an idiom for the italicized words (sub) + questions to answer orally
     const fillCount = x => (x.paras || x.items).join(' ').split('___').length - 1;
     for (const k of LES) {
-      const [A, B] = I[k].exercises;
+      const [A, B] = I[k].exercises, el = ELEM.includes(k);
       assert.strictEqual(I[k].exercises.length, 2, k);
-      assert.strictEqual(A.type, 'choice'); assert.strictEqual(B.type, 'fill');
-      assert.ok(A.title.startsWith('A. Choose the appropriate idiomatic expression'), k);
-      assert.ok(B.title.startsWith('B. Fill in each blank with the appropriate form of an idiomatic expression from this unit'), k);
+      if (ADV.includes(k)) {
+        assert.deepStrictEqual([A.type, B.type], ['sub', 'oral'], k);
+        assert.strictEqual(A.title, 'Substitute an idiomatic expression for the word or words in italics, making any necessary grammatical changes as well. Then complete each sentence appropriately with your own idea. Also try to use idioms from previous lessons' + (k === '34' ? '' : '.'), k);
+        assert.strictEqual(A.items.length, k === '36' ? 9 : 10, k);
+        A.items.forEach((q, n) => {
+          assert.ok(q.q && !/^\d/.test(q.q) && q.hl.length && q.hl.every(h => q.q.includes(h)), k + ' italic words in the sentence: ' + q.q);
+          assert.ok(q.ans.length >= 1 && q.ans.every(a => typeof a === 'string' ? a : a.length > 1 && a.every(Boolean)), k + ' ' + n);
+          assert.strictEqual('done' in q, k === '28' && n === 0, k + ' only the example of Lesson 28 is answered');
+        });
+        assert.ok(B.title.startsWith('Answer these questions orally by making use of the idiomatic expressions studied in this lesson'), k);
+        assert.ok(B.items.length >= 5 && B.items.every(q => q && !/^\d/.test(q)), k);
+        assert.ok(!('ans' in B), k);
+        continue;
+      }
+      assert.deepStrictEqual([A.type, B.type], el ? ['choice', 'fill'] : ['choice', 'oral'], k);
+      assert.ok(A.title.startsWith(el ? 'A. Choose the appropriate idiomatic expression' : 'Choose the appropriate idiomatic expression'), k);
       assert.strictEqual(A.items.length, 10, k);
       for (const q of A.items) {
         assert.strictEqual(q.opts.length, 3, k + ' ' + q.q);
         assert.ok([0, 1, 2].includes(q.ans), k + ' ' + q.q);
         assert.ok(q.hl.length && q.hl.every(h => q.q.includes(h)), k + ' italic words in the sentence: ' + q.q);
+        q.opts.forEach(o => { const m = / \(Lesson (\d+)\)$/.exec(o); if (m) assert.ok(+m[1] < +k, k + ' option from an earlier lesson: ' + o); });
       }
-      assert.strictEqual(fillCount(B), B.ans.length, k + ' one answer per blank');
-      assert.ok(B.ans.every(a => typeof a === 'string' ? a : a.length > 1 && a.every(Boolean)), k);
+      if (el) {
+        assert.ok(B.title.startsWith('B. Fill in each blank with the appropriate form of an idiomatic expression from this unit'), k);
+        assert.strictEqual(fillCount(B), B.ans.length, k + ' one answer per blank');
+        assert.ok(B.ans.every(a => typeof a === 'string' ? a : a.length > 1 && a.every(Boolean)), k);
+      } else {
+        assert.ok(B.title.startsWith('Answer these questions orally by making use of the idiomatic expressions studied in this lesson'), k);
+        assert.ok(B.items.length >= 6 && B.items.every(q => q && !/^\d/.test(q)), k);
+        assert.ok(!('ans' in B), k + ' oral questions have no answers');
+      }
     }
-    assert.deepStrictEqual(LES.map(k => I[k].exercises[0].items.map(q => 'abc'[q.ans]).join('')),
-      ['bcbabcacbc', 'ccabaabbba', 'acabbacbca', 'cacabcabba', 'bacbababcb', 'abccbaacbc', 'cbaacccbba', 'baccacbcab', 'accbaabcbb', 'ccbbaacaba', 'acbabacbac', 'bacaccaaba', 'aabcccaabc']);
+    assert.deepStrictEqual(LES.filter(k => !ADV.includes(k)).map(k => I[k].exercises[0].items.map(q => 'abc'[q.ans]).join('')),
+      ['bcbabcacbc', 'ccabaabbba', 'acabbacbca', 'cacabcabba', 'bacbababcb', 'abccbaacbc', 'cbaacccbba', 'baccacbcab', 'accbaabcbb', 'ccbbaacaba', 'acbabacbac', 'bacaccaaba', 'aabcccaabc', 'cabaccabba', 'ccabacacbc', 'bacbbbccba', 'abacacabba', 'caaabbcbac', 'babbcaabbc', 'cabbabcbab', 'babccabbac', 'accabcbaba', 'cbbcbaacbc', 'ccbaabbcbc', 'ccaabbcaca', 'bcaabcabbc', 'cabbcbbaac']);
     assert.deepStrictEqual(I['01'].exercises[1].ans, ['turns off', 'right away', 'gets up', 'sooner or later', 'turns on', 'takes off', 'puts on']);
-    const R = I['R01'];
-    assert.strictEqual(R.title, 'Review: Lessons 1 to 13'); assert.strictEqual(R.items.length, 0);
-    assert.deepStrictEqual(R.exercises.map(x => x.type), ['match', 'tf', 'fill', 'fill', 'fill']);
-    const [RA, RB, RC, RD, RE] = R.exercises;
-    assert.strictEqual(RA.left.length, 12); assert.strictEqual(RA.right.length, 12); assert.strictEqual(RA.ans, 'dlagfikbcehj');
-    assert.strictEqual(new Set(RA.ans).size, 12);
-    assert.ok(RA.right.includes('until now') && RA.right.includes('modern, current'));          // "9." -> "g.", "modem" -> "modern"
-    RA.left.forEach((p, i) => assert.ok(all.some(x => x.p === p || x.p.replace(/^to /, '') === p || x.p.startsWith(p + ' (')), 'review idiom from a lesson: ' + p));
-    assert.strictEqual(RB.items.length, 12); assert.strictEqual(RB.ans, 'FFTTFTFTFTFF');
-    for (const x of [RC, RD, RE]) assert.strictEqual(fillCount(x), x.ans.length);
-    assert.deepStrictEqual([RC, RD, RE].map(x => x.list.length), [6, 9, 9]);
+    const first = a => [].concat(a)[0];
+    assert.deepStrictEqual(I['28'].exercises[0].items.map(q => q.ans.map(first).join(' + ')), ['broke off', 'wore off', 'wait up for', 'On the whole',
+      'lay off', 'bring back', 'touch and go', 'let alone', 'let up', 'to leave me alone']);
+    assert.strictEqual(I['28'].exercises[0].items[0].done, 'Mary broke off her relationship with Paul because she couldn’t put up with him anymore.');
+    assert.deepStrictEqual(I['31'].exercises[0].items[4].ans, [['are wasting your breath', 'waste your breath'], 'narrow-minded']);
+    assert.deepStrictEqual(I['39'].exercises[0].items.map(q => q.ans.map(first).join(' + ')), ['goofing off', 'talked back to', 'wasn’t in', 'draws the line at',
+      'get out of line', 'a dry run', 'play by ear', 'be in Ted’s shoes', 'keep after', 'fix him up']);
+    assert.ok(I['28'].exercises[0].items[7].q.includes('and certainly not the'));
+    assert.ok(I['30'].exercises[0].items[5].q.includes('our son Allen is always joking'));
+    assert.ok(I['34'].exercises[0].items[0].q.startsWith('At the amusement center, Sean was about to'));
+    assert.ok(I['29'].exercises[0].items[6].q.includes('Felix doesn’t have the necessary talent'));        // kept as given
+    assert.strictEqual(I['29'].exercises[1].items.length, 7);                                            // page number "8." left out
+    assert.ok(I['36'].exercises[1].items[0].endsWith('if he or she says, «Check that out!»'));            // the question goes on on the next line
+    // reviews
+    for (const [k, title, ans, tf, lists] of [['R01', 'Review: Lessons 1 to 13', 'dlagfikbcehj', 'FFTTFTFTFTFF', [6, 9, 9]],
+                                             ['R02', 'Review: Lessons 14 to 27', 'ickeglbdjafh', 'TFTTFTFFTTFT', [6, 9, 7]],
+                                             ['R03', 'Review: Lessons 28 to 39', 'eiafgbkldhcj', 'TFTFTTFFFTFT', [9, 9, 9]]]) {
+      const R = I[k];
+      assert.strictEqual(R.title, title); assert.strictEqual(R.items.length, 0);
+      assert.deepStrictEqual(R.exercises.map(x => x.type), ['match', 'tf', 'fill', 'fill', 'fill']);
+      const [RA, RB, ...RF] = R.exercises;
+      assert.strictEqual(RA.left.length, 12); assert.strictEqual(RA.right.length, 12); assert.strictEqual(RA.ans, ans);
+      assert.strictEqual(new Set(RA.ans).size, 12);
+      RA.left.forEach(p => assert.ok(all.some(x => (' ' + x.p + ' ').includes(' ' + p + ' ')), k + ' review idiom from a lesson: ' + p));
+      assert.strictEqual(RB.items.length, 12); assert.strictEqual(RB.ans, tf);
+      for (const x of RF) assert.strictEqual(fillCount(x), x.ans.length, k + ' ' + x.title);
+      assert.deepStrictEqual(RF.map(x => x.list.length), lists);
+    }
+    assert.ok(I['R01'].exercises[0].right.includes('until now') && I['R01'].exercises[0].right.includes('modern, current'));   // "9." -> "g.", "modem" -> "modern"
+    assert.strictEqual(I['R01'].exercises[0].given, 1); assert.strictEqual(I['R02'].exercises[0].given, 0); assert.strictEqual(I['R03'].exercises[0].given, 0);
+    assert.ok(I['R03'].exercises[2].title.endsWith('Some expressions come from Lessons 1 to 27.'));          // "l to 27" -> "1 to 27"
+    assert.ok(I['R03'].exercises[3].list.includes('to keep one’s head') && I['R03'].exercises[3].list.includes('to keep one’s fingers crossed'));   // "one s"
+    assert.strictEqual(I['R03'].exercises[4].items[3], 'We just went to the store an hour ago to buy more beer, and already there isn’t enough ___.');
 
     // main page: Idioms button right after Part 2, a tab like Part 1 / Part 2 (remembered)
     const ib = d.querySelector('.part-btn[data-part="idioms"]');
@@ -1588,30 +1697,35 @@ async function load(url, setup){
     assert.strictEqual(ib.getAttribute('aria-pressed'), 'true');
     assert.ok(ib.classList.contains('active') && !d.querySelector('.part-btn[data-part="2"]').classList.contains('active'));
     assert.strictEqual(store['vocab-part'], 'idioms');
-    assert.strictEqual(d.querySelector('#topic-list .idioms-book').textContent, 'Essential English Idioms · Elementary · 13 lessons + review');
+    // a heading before each level, then its lesson cards and its review card
+    assert.deepStrictEqual([...d.querySelectorAll('#topic-list > *')].map(e => e.classList.contains('idioms-book') ? e.textContent : e.getAttribute('href')),
+      ['Essential English Idioms · Elementary · 13 lessons + review', ...[...ELEM, 'R01'].map(k => `idioms.html?lesson=${k}`),
+       'Essential English Idioms · Intermediate · 14 lessons + review', ...[...INTER, 'R02'].map(k => `idioms.html?lesson=${k}`),
+       'Essential English Idioms · Advanced · 12 lessons + review', ...[...ADV, 'R03'].map(k => `idioms.html?lesson=${k}`)]);
     let cards = [...d.querySelectorAll('.topic-card')];
-    assert.deepStrictEqual(cards.map(a => a.getAttribute('href')), LK.map(k => `idioms.html?lesson=${k}`), 'cards in order 01 … 13, R01');
+    const TYPE = { choice: 'choose', fill: 'fill in the blanks', match: 'match', tf: 'true or false', oral: 'questions', sub: 'use an idiom' };
     cards.forEach((c, i) => {
       const L = I[LK[i]];
       assert.strictEqual(c.querySelector('.topic-number').textContent, LK[i]);
       assert.strictEqual(c.querySelector('h2').textContent, L.title);
       if (L.review) {
         assert.strictEqual(c.querySelector('.topic-count').textContent, '5 exercises');
+        assert.strictEqual(c.querySelector('p').textContent, L.exercises.map(x => x.title.split('.')[0] + ' · ' + TYPE[x.type]).join(' — '));
         assert.strictEqual(c.querySelector('p').textContent, 'A · match — B · true or false — C · fill in the blanks — D · fill in the blanks — E · fill in the blanks');
         assert.strictEqual(c.querySelector('.topic-open').textContent, 'Open review →');
       } else {
-        assert.strictEqual(c.querySelector('.topic-count').textContent, '12 idioms · exercises');
+        assert.strictEqual(c.querySelector('.topic-count').textContent, `${nI(LK[i])} idioms · exercises`);
         assert.strictEqual(c.querySelector('p').textContent, L.items.map(x => x.p).join(' · '));
         assert.strictEqual(c.querySelector('.topic-open').textContent, 'Open lesson →');
       }
     });
     // completed star works for lessons too, separately from the parts
     cards[0].querySelector('.topic-star').click();
-    cards[13].querySelector('.topic-star').click();
-    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['idioms:01', 'idioms:R01']);
+    cards[LK.indexOf('R02')].querySelector('.topic-star').click();
+    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['idioms:01', 'idioms:R02']);
     w = await load('index.html'); d = w.document;                    // tab and stars remembered
     assert.strictEqual(d.querySelector('.part-btn[data-part="idioms"]').getAttribute('aria-pressed'), 'true');
-    assert.deepStrictEqual([...d.querySelectorAll('.topic-card.done')].map(a => a.dataset.done), ['idioms:01', 'idioms:R01']);
+    assert.deepStrictEqual([...d.querySelectorAll('.topic-card.done')].map(a => a.dataset.done), ['idioms:01', 'idioms:R02']);
     // the main search still finds only Part 1 / Part 2 words (an idiom-only text finds nothing)
     const gs = d.getElementById('global-search');
     gs.value = 'to give someone a call'; gs.dispatchEvent(new w.Event('input'));
@@ -1629,10 +1743,11 @@ async function load(url, setup){
     for (const k of LK) {
       const L = I[k], lw = await load(`idioms.html?lesson=${k}`), D = lw.document, i = LK.indexOf(k);
       assert.strictEqual(D.title, `Idioms · ${L.title} — English Vocabulary`);
-      assert.strictEqual(D.getElementById('topic-number').textContent, `Idioms · ${L.review ? 'Review' : k} · Essential English Idioms · Elementary`);
+      assert.strictEqual(D.getElementById('topic-number').textContent, `Idioms · ${L.review ? 'Review' : k} · Essential English Idioms · ${L.level}`);
       assert.strictEqual(D.getElementById('topic-title').textContent, L.title);
       assert.strictEqual(D.getElementById('topic-title-nav').textContent, `Idioms · ${k} · ${L.title}`);
       assert.strictEqual(D.querySelector('nav .back').getAttribute('href'), 'index.html?part=idioms');
+      // previous / next in the card order (R01 between Lesson 13 and Lesson 14)
       assert.deepStrictEqual([...D.querySelectorAll('#lesson-nav a')].map(a => a.getAttribute('href')),
         [LK[i - 1], LK[i + 1]].filter(Boolean).map(x => `idioms.html?lesson=${x}`));
       const blocks = [...D.querySelectorAll('#exercises .ex-block')];
@@ -1650,6 +1765,31 @@ async function load(url, setup){
             assert.deepStrictEqual([...box.querySelectorAll('.opt')].map(o => o.textContent), x.items[n].opts.map((o, j) => 'abc'[j] + '.' + o));
           });
         }
+        if (x.type === 'sub') {
+          // the sentence with the italicized words underlined; one box per idiom (placeholder: the words it replaces); the example answered
+          const qs = [...b.querySelectorAll('.ex-q')];
+          assert.strictEqual(qs.length, x.items.length);
+          assert.strictEqual(b.querySelector('.ex-hint').textContent, 'Type the idiom for the underlined words, then finish the sentence with your own idea.');
+          qs.forEach((box, n) => {
+            const it = x.items[n];
+            assert.strictEqual(box.querySelector('.q').textContent, (n + 1) + '.' + it.q);
+            assert.deepStrictEqual([...box.querySelectorAll('.q em')].map(e => e.textContent), it.hl, k + ' italic ' + n);
+            const ins = [...box.querySelectorAll('input.blank')];
+            if (it.done) {
+              assert.ok(box.classList.contains('ex-example') && !ins.length);
+              assert.strictEqual(box.querySelector('.sub-done').textContent, 'EXAMPLE' + it.done);
+            } else {
+              assert.strictEqual(ins.length, it.ans.length, k + ' boxes ' + n);
+              assert.deepStrictEqual(ins.map(e => e.placeholder), it.ans.map((_, j) => it.hl.length === it.ans.length ? it.hl[j] : it.hl.join(' … ')));
+            }
+          });
+          assert.deepStrictEqual([...b.querySelectorAll('input.blank')].map(e => e.dataset.b), x.items.filter(it => !it.done).flatMap(it => it.ans).map((_, j) => String(j)));
+          assert.deepStrictEqual([...b.querySelectorAll('.ex-tools .pill')].map(e => e.textContent), ['Check', 'Show answers', 'Reset']);
+        }
+        if (x.type === 'oral') {
+          assert.deepStrictEqual([...b.querySelectorAll('.ex-oral li')].map(e => e.textContent), x.items, k);
+          assert.ok(!b.querySelector('button, input, .ex-score'), k + ' oral: nothing to check');
+        }
         if (x.type === 'fill') {
           assert.strictEqual(b.querySelectorAll('.blank').length, x.ans.length, k + ' blanks');
           assert.deepStrictEqual([...b.querySelectorAll('.blank-n')].map(e => e.textContent), x.ans.map((_, j) => String(j + 1)));
@@ -1664,18 +1804,19 @@ async function load(url, setup){
           assert.deepStrictEqual([...b.querySelectorAll('.ex-list .pill')].map(e => e.textContent), x.list || []);
         }
       });
+      assert.strictEqual(!!D.querySelector('.ex-sub'), L.exercises.some(x => x.type !== 'oral'));
       if (L.review) {
         assert.strictEqual(D.querySelector('.search-box').style.display, 'none');
         assert.strictEqual(D.querySelectorAll('#entries .entry').length, 0);
         assert.strictEqual(D.getElementById('no-results').style.display, 'none');
         continue;
       }
-      assert.strictEqual(D.getElementById('count').textContent, '12 idioms');
+      assert.strictEqual(D.getElementById('count').textContent, `${nI(k)} idioms`);
       const es = [...D.querySelectorAll('#entries .entry')];
-      assert.strictEqual(es.length, 12);
+      assert.strictEqual(es.length, nI(k));
       es.forEach((e, j) => {
         const it = L.items[j];
-        assert.strictEqual(e.querySelector('.entry-no').textContent, String(j + 1).padStart(2, '0'));
+        assert.strictEqual(e.querySelector('.entry-no').textContent, pad(j + 1));
         assert.strictEqual(e.querySelector('.entry-word').textContent, it.p);
         assert.deepStrictEqual([...e.querySelectorAll('.entry-pos')].map(x => x.textContent), it.s ? ['idiom', 'S'] : ['idiom']);
         // an inline "(S)" becomes a small S tag after that meaning
@@ -1684,22 +1825,160 @@ async function load(url, setup){
         assert.strictEqual(e.querySelector('.entry-also') ? e.querySelector('.entry-also').textContent : null, it.also ? 'ALSO' + it.also.replace(/\(S\)/g, 'S') : null);
         assert.strictEqual(e.querySelector('.entry-note') ? e.querySelector('.entry-note').textContent : null, it.note ? 'NOTE' + it.note.replace(/\(S\)/g, 'S') : null);
         assert.deepStrictEqual(exTexts(e), it.ex);
+        // transcription, synonyms / opposites (next to it, as on the topic pages) and the Uzbek meaning under the meaning
+        assert.strictEqual(e.querySelector('.entry-top .entry-ipa').textContent, it.ipa);
+        const rel = e.querySelector('.entry-top .entry-related');
+        assert.strictEqual(rel.textContent, ['Synonyms: ' + it.syn.join(', '), ...(it.ant.length ? ['Opposites: ' + it.ant.join(', ')] : [])].join(' · '));
+        assert.strictEqual(e.querySelector('.entry-def + .entry-tr').textContent, it.tr);
+        // clickable like on the topic pages: a word of Part 1 / Part 2 (dotted) or of the synonym dictionary (green)
+        const VI = lw.VocabInfo, links = [...rel.querySelectorAll('.wi-link')];
+        assert.deepStrictEqual(links.map(b => b.textContent), [...it.syn, ...it.ant].filter(w => VI.has(w) || VI.hasExtra(w)), k + ' ' + it.p + ' links');
+        links.forEach(b => {
+          assert.deepStrictEqual([b.dataset.of, b.dataset.ofp, b.classList.contains('wi-extra')], [it.p, 'idiom', !VI.has(b.textContent)]);
+        });
+      });
+      // Uzbek translation of every example (translations/idioms/<lesson>.js), right after its English sentence
+      const uzd = await lw.loadTopicTranslations('idioms', k); await new Promise(r => setTimeout(r, 0));
+      assert.deepStrictEqual(Object.keys(uzd), ['EX'], k);
+      assert.deepStrictEqual(Object.keys(uzd.EX), L.items.map(x => x.p), k + ' one entry per idiom');
+      L.items.forEach(x => {
+        assert.strictEqual(uzd.EX[x.p].length, x.ex.length, k + ' ' + x.p + ' one Uzbek sentence per example');
+        uzd.EX[x.p].forEach(u => assert.ok(u && u === u.trim() && !/  |[\u0400-\u04FF\u02BB\u2018\u2019`]/.test(u), k + ' ' + x.p + ': ' + u));
+      });
+      [...D.querySelectorAll('#entries .entry')].forEach((e, j) => {
+        const it = L.items[j];
+        assert.deepStrictEqual([...e.querySelectorAll('.entry-uzex .uz')].map(u => u.textContent), uzd.EX[it.p].map(u => 'UZ' + u), k + ' UZ lines');
+        assert.deepStrictEqual([...e.querySelectorAll('.entry-ex, .entry-uzex')].map(x => x.className), it.ex.flatMap(() => ['entry-ex', 'entry-uzex']));
       });
       // search inside the lesson: idiom, meaning, also, note and examples; highlighted
       const s = D.getElementById('search');
-      const want = q => L.items.filter(x => [x.p, x.def, x.also, x.note, ...x.ex].join('\n').toLowerCase().includes(q)).map(x => x.p);
+      const want = q => L.items.filter(x => [x.p, x.def, x.tr, x.also, x.note, ...x.ex].join('\n').toLowerCase().includes(q)).map(x => x.p);
       for (const q of ['to', 'up', 'once', 'the']) {
         s.value = q.toUpperCase(); s.dispatchEvent(new lw.Event('input'));
         const got = [...D.querySelectorAll('#entries .entry-word')].map(x => x.textContent);
         assert.deepStrictEqual(got, want(q), k + ' search ' + q);
-        assert.strictEqual(D.getElementById('count').textContent, `${got.length} of 12 idioms`);
+        assert.strictEqual(D.getElementById('count').textContent, `${got.length} of ${nI(k)} idioms`);
         assert.strictEqual(D.getElementById('no-results').style.display, got.length ? 'none' : '');
         D.querySelectorAll('#entries mark').forEach(m => assert.strictEqual(m.textContent.toLowerCase(), q));
       }
       s.value = 'zzzz'; s.dispatchEvent(new lw.Event('input'));
       assert.strictEqual(D.getElementById('no-results').style.display, '');
       s.dispatchEvent(new lw.KeyboardEvent('keydown', { key: 'Escape' }));
-      assert.strictEqual(D.querySelectorAll('#entries .entry').length, 12);
+      assert.strictEqual(D.querySelectorAll('#entries .entry').length, nI(k));
+    }
+    // ---- clickable idiom synonyms / opposites: the same links and popup (word-info.js) as on the topic pages ----
+    {
+      let pw = await load('idioms.html?lesson=28'), P = pw.document, VI = pw.VocabInfo;
+      const known = x => VI.has(x) || VI.hasExtra(x);
+      const card = p => [...P.querySelectorAll('#entries .entry')].find(e => e.querySelector('.entry-word').textContent === p);
+      const bd = P.querySelector('.wi-backdrop'), body = () => P.getElementById('wi-body');
+      const it = I['28'].items[0], c0 = card('to let up');
+      assert.strictEqual(it.p, 'to let up');
+      // the line: synonyms, then opposites; a word with an entry is a button, the others plain text, in the order of the data
+      const [bs, ba] = c0.querySelectorAll('.entry-related b');
+      assert.deepStrictEqual([bs.textContent, ba.textContent], [it.syn.join(', '), it.ant.join(', ')]);
+      assert.deepStrictEqual([...bs.querySelectorAll('.wi-link')].map(x => x.textContent), it.syn.filter(known));
+      assert.deepStrictEqual([...ba.querySelectorAll('.wi-link')].map(x => x.textContent), it.ant.filter(known));
+      // both kinds of link: a Part 1 / Part 2 word (normal colour) and a synonym-dictionary word (green)
+      const topicLink = [...c0.querySelectorAll('.wi-link')].find(x => VI.has(x.textContent));
+      const greenLink = [...c0.querySelectorAll('.wi-link')].find(x => !VI.has(x.textContent));
+      assert.ok(topicLink && greenLink, 'to let up has both kinds of link');
+      assert.ok(!topicLink.classList.contains('wi-extra') && greenLink.classList.contains('wi-extra'));
+      assert.strictEqual(greenLink.getAttribute('title'), 'Show translation, explanation and examples');
+      assert.notStrictEqual(pw.getComputedStyle(greenLink).color, pw.getComputedStyle(topicLink).color, 'green differs from the normal colour');
+      // a click opens the popup: the idiom as title, ALL its synonyms / opposites that have an entry, the clicked one highlighted
+      assert.ok(!bd.classList.contains('open'));
+      topicLink.click();
+      assert.ok(bd.classList.contains('open'));
+      await VI.open(topicLink.dataset.w, topicLink.dataset.of, topicLink.dataset.ofp); await new Promise(r => setTimeout(r, 0));   // wait for UZ lines / dictionary entries
+      assert.ok(!body().querySelector('.wi-loading'), 'everything loaded');
+      assert.strictEqual(P.getElementById('wi-title').textContent, 'to let up');
+      assert.deepStrictEqual([...body().querySelectorAll('.wi-sec')].map(x => x.textContent), [it.syn.some(known) && 'Synonyms', it.ant.some(known) && 'Opposites'].filter(Boolean));
+      assert.deepStrictEqual([...body().querySelectorAll('.wi-word')].map(x => x.dataset.w), [...it.syn, ...it.ant].filter(known));
+      assert.deepStrictEqual([...body().querySelectorAll('.wi-current')].map(x => x.dataset.w), [topicLink.textContent]);
+      const miss = [...it.syn, ...it.ant].filter(x => !known(x));
+      assert.strictEqual(body().querySelector('.wi-none') ? body().querySelector('.wi-none').textContent : '', miss.length ? 'Not in Part 1 or Part 2 yet: ' + miss.join(', ') : '');
+      // each word as on the topic pages: a topic word with its meanings, UZ lines and a link to its topic; a dictionary word in green
+      for (const row of body().querySelectorAll('.wi-word')) {
+        const word = row.dataset.w;
+        assert.strictEqual(row.querySelector('.wi-w').textContent, word);
+        if (!VI.has(word)) { checkExtraRow(pw, row); continue; }
+        assert.ok(!row.classList.contains('wi-xword'));
+        const ms = VI.meanings(word);
+        assert.strictEqual(row.querySelectorAll('.wi-m').length, ms.length, word);
+        [...row.querySelectorAll('.wi-m')].forEach((m, i) => {
+          const src = ms[i].sources[0];
+          assert.strictEqual(m.querySelector('.wi-tr').textContent, ms[i].tr, word);
+          assert.strictEqual(m.querySelector('.wi-src a').getAttribute('href'), `topic.html?topic=${src.topicKey}${src.part === '1' ? '&part=1' : ''}&word=${encodeURIComponent(src.item.w)}`);
+          assert.strictEqual(m.querySelectorAll('.wi-exuz').length, m.querySelectorAll('.wi-ex').length, 'UZ for ' + word);
+        });
+      }
+      P.getElementById('wi-close').click();
+      assert.ok(!bd.classList.contains('open'));
+      // an opposite and a green word open the same list, with that word highlighted
+      for (const l of [ba.querySelector('.wi-link'), greenLink]) {
+        l.click();
+        await VI.open(l.dataset.w, l.dataset.of, l.dataset.ofp); await new Promise(r => setTimeout(r, 0));
+        assert.strictEqual(P.getElementById('wi-title').textContent, 'to let up');
+        assert.deepStrictEqual([...body().querySelectorAll('.wi-word')].map(x => x.dataset.w), [...it.syn, ...it.ant].filter(known));
+        assert.deepStrictEqual([...body().querySelectorAll('.wi-current')].map(x => [x.dataset.w, x.classList.contains('wi-xword')]), [[l.textContent, !VI.has(l.textContent)]]);
+        P.dispatchEvent(new pw.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));   // Escape closes the popup
+        assert.ok(!bd.classList.contains('open'));
+      }
+      // each idiom card gives its own lists to the popup (not those of another card)
+      const it2 = I['28'].items[1], l2 = card(it2.p).querySelector('.entry-related .wi-link');
+      l2.click();
+      assert.strictEqual(P.getElementById('wi-title').textContent, it2.p);
+      assert.deepStrictEqual([...body().querySelectorAll('.wi-word')].map(x => x.dataset.w), [...it2.syn, ...it2.ant].filter(known));
+      P.getElementById('wi-close').click();
+      // after a search the cards are drawn again: the links still work
+      const sr = P.getElementById('search');
+      sr.value = 'slacken'; sr.dispatchEvent(new pw.Event('input'));
+      const l3 = card('to let up').querySelector('.entry-related .wi-link');
+      l3.click();
+      assert.ok(bd.classList.contains('open') && P.getElementById('wi-title').textContent === 'to let up');
+      P.getElementById('wi-close').click();
+      sr.value = ''; sr.dispatchEvent(new pw.Event('input'));
+      // ⇄ Synonyms off hides the line with its links
+      P.getElementById('related-toggle').click();
+      assert.strictEqual(pw.getComputedStyle(card('to let up').querySelector('.entry-related')).display, 'none');
+      P.getElementById('related-toggle').click();
+      assert.notStrictEqual(pw.getComputedStyle(card('to let up').querySelector('.entry-related')).display, 'none');
+      delete store['vocab-related'];
+      // the same idiom in two lessons (to stand up: Lesson 3 and Lesson 31): each page uses its own lesson's lists
+      for (const k of ['03', '31']) {
+        pw = await load(`idioms.html?lesson=${k}`); P = pw.document; VI = pw.VocabInfo;
+        const x = I[k].items.find(y => y.p === 'to stand up'), l = card('to stand up').querySelector('.entry-related .wi-link');
+        assert.ok(x && l, k + ' to stand up has a link');
+        l.click();
+        assert.deepStrictEqual([...P.querySelectorAll('#wi-body .wi-word')].map(y => y.dataset.w), [...x.syn, ...x.ant].filter(known), k);
+        P.getElementById('wi-close').click();
+      }
+      assert.notStrictEqual(JSON.stringify(I['03'].items.find(y => y.p === 'to stand up').syn), JSON.stringify(I['31'].items.find(y => y.p === 'to stand up').syn));
+      // a review page has no idiom cards, so no links; the popup is there but closed
+      pw = await load('idioms.html?lesson=R03');
+      assert.strictEqual(pw.document.querySelectorAll('.wi-link').length, 0);
+      assert.ok(pw.document.querySelector('.wi-backdrop') && !pw.document.querySelector('.wi-backdrop').classList.contains('open'));
+      // every lesson: all words with an entry are links (checked per card above); in total 1,440 topic words and 333 dictionary words
+      let nt = 0, nx = 0;
+      LES.forEach(k => I[k].items.forEach(x => [...x.syn, ...x.ant].forEach(v => { if (VI.has(v)) nt++; else if (VI.hasExtra(v)) nx++; })));
+      assert.deepStrictEqual([nt, nx], [1440, 333]);
+    }
+    // ⇄ Synonyms (on unless turned off) and 文 Translate (off unless turned on): the same buttons and saved settings as the topic pages
+    {
+      delete store['vocab-related']; delete store['vocab-translate'];
+      let tw = await load('idioms.html?lesson=05'), H = tw.document.documentElement;
+      const rb = tw.document.getElementById('related-toggle'), tb = tw.document.getElementById('translate-toggle');
+      assert.deepStrictEqual([rb.textContent, tb.textContent], ['⇄ Synonyms', '文 Translate']);
+      assert.deepStrictEqual([rb.getAttribute('aria-pressed'), tb.getAttribute('aria-pressed'), H.getAttribute('data-related'), H.getAttribute('data-translate')], ['true', 'false', null, null]);
+      rb.click(); tb.click();
+      assert.deepStrictEqual([rb.getAttribute('aria-pressed'), tb.getAttribute('aria-pressed'), H.getAttribute('data-related'), H.getAttribute('data-translate')], ['false', 'true', 'off', 'on']);
+      assert.deepStrictEqual([store['vocab-related'], store['vocab-translate']], ['off', 'on']);
+      tw = await load('idioms.html?lesson=R03'); H = tw.document.documentElement;          // remembered on the next page
+      assert.deepStrictEqual([H.getAttribute('data-related'), H.getAttribute('data-translate'), tw.document.getElementById('translate-toggle').getAttribute('aria-pressed')], ['off', 'on', 'true']);
+      tw.document.getElementById('related-toggle').click(); tw.document.getElementById('translate-toggle').click();
+      assert.deepStrictEqual([H.getAttribute('data-related'), H.getAttribute('data-translate'), store['vocab-related'], store['vocab-translate']], [null, null, 'on', 'off']);
+      delete store['vocab-related']; delete store['vocab-translate'];
     }
     // unknown lesson -> Lesson 1
     w = await load('idioms.html?lesson=99');
@@ -1737,66 +2016,141 @@ async function load(url, setup){
     Bx.querySelector('.ex-reset').click();
     assert.ok(bl.every(x => x.value === '' && x.className === 'blank'));
     assert.strictEqual(Bx.querySelector('.ex-score').textContent, '');
+    // exercise A of an Intermediate lesson (14): all right
+    w = await load('idioms.html?lesson=14'); d = w.document;
+    const A14 = d.querySelector('.ex-block[data-type="choice"]');
+    A14.querySelectorAll('.ex-q').forEach((box, n) => box.querySelectorAll('.opt')[I['14'].exercises[0].items[n].ans].click());
+    assert.strictEqual(A14.querySelector('.ex-score').textContent, '10 / 10 correct · all answered');
+    assert.deepStrictEqual([...A14.querySelectorAll('.q em')].map(e => e.textContent).slice(0, 2), ['to watch', 'want to consider']);
 
-    // review: match (the first one given), true or false, fill in with the idiom list
-    w = await load('idioms.html?lesson=R01'); d = w.document;
-    const M = d.querySelector('.ex-block[data-type="match"]'), sels = [...M.querySelectorAll('.m-sel')];
-    assert.strictEqual(sels.length, 12);
-    assert.ok(sels[0].disabled && sels[0].value === 'd');
-    assert.deepStrictEqual([...M.querySelectorAll('.m-w')].map(e => e.textContent), RA.left);
-    assert.deepStrictEqual([...M.querySelectorAll('.match-right li')].map(e => e.textContent), RA.right);
-    sels.slice(1).forEach((s, j) => s.value = j === 0 ? 'a' : RA.ans[j + 1]);
-    M.querySelector('.ex-check').click();
-    assert.strictEqual(M.querySelector('.ex-score').textContent, '10 / 11 correct');
-    assert.ok(sels[1].classList.contains('wrong') && sels[2].classList.contains('right') && !sels[0].classList.contains('right'));
-    M.querySelector('.ex-show').click();
-    assert.strictEqual(M.querySelector('.ex-key').textContent, RA.ans.split('').map((a, j) => `${j + 1}. ${a}`).join(' · '));
-    M.querySelector('.ex-reset').click();
-    assert.ok(sels.slice(1).every(s => s.value === '') && sels[0].value === 'd');
-    const TF = d.querySelector('.ex-block[data-type="tf"]'), tq = [...TF.querySelectorAll('.ex-q')];
-    assert.deepStrictEqual(tq.map(q => q.querySelector('.q').textContent), RB.items.map((t, j) => (j + 1) + '.' + t));
-    tq.forEach((q, j) => q.querySelector(`.opt[data-k="${j === 0 ? 'T' : RB.ans[j]}"]`).click());
-    assert.strictEqual(TF.querySelector('.ex-score').textContent, '11 / 12 correct · all answered');
-    assert.ok(tq[0].querySelector('.opt[data-k="T"]').classList.contains('wrong') && tq[0].querySelector('.opt[data-k="F"]').classList.contains('right'));
-    const E = d.querySelectorAll('.ex-block[data-type="fill"]')[2], eb = [...E.querySelectorAll('.blank')];
-    RE.ans.forEach((a, j) => eb[j].value = a);
-    E.querySelector('.ex-check').click();
-    assert.strictEqual(E.querySelector('.ex-score').textContent, `${RE.ans.length} / ${RE.ans.length} correct`);
+    // Advanced exercise (Lesson 31): one box per idiom; Check ignores case, spaces, curly quotes and a final . ! ?, accepts the other forms
+    w = await load('idioms.html?lesson=31'); d = w.document;
+    const X31 = I['31'].exercises[0], S31 = d.querySelector('.ex-block[data-type="sub"]'), sb = [...S31.querySelectorAll('input.blank')];
+    const flat31 = X31.items.flatMap(q => q.ans);
+    assert.strictEqual(sb.length, 11);
+    flat31.forEach((a, j) => sb[j].value = j === 0 ? '  GOING   through. ' : j === 1 ? 'goes without saying!' : j === 4 ? 'waste your breath' : j === 6 ? 'stood her up' : [].concat(a).slice(-1)[0]);
+    S31.querySelector('.ex-check').click();
+    assert.strictEqual(S31.querySelector('.ex-score').textContent, '10 / 11 correct');
+    assert.deepStrictEqual(sb.map(x => x.classList.contains('right')), flat31.map((_, j) => j !== 6));
+    S31.querySelector('.ex-show').click();
+    assert.strictEqual(S31.querySelector('.ex-key').textContent, X31.items.map((q, n) => `${n + 1}. ${q.ans.map(a => [].concat(a).join(' / ')).join(' + ')}`).join(' · '));
+    assert.ok(S31.querySelector('.ex-key').textContent.includes('5. are wasting your breath / waste your breath + narrow-minded'));
+    S31.querySelector('.ex-reset').click();
+    assert.ok(sb.every(x => x.value === '' && x.className === 'blank') && S31.querySelector('.ex-key').hidden);
+    assert.strictEqual(S31.querySelector('.ex-score').textContent, '');
+    // Lesson 28: the book's example is shown answered and has no box; "Show answers" starts at no. 2
+    w = await load('idioms.html?lesson=28'); d = w.document;
+    const S28 = d.querySelector('.ex-block[data-type="sub"]');
+    assert.strictEqual(S28.querySelectorAll('input.blank').length, 9);
+    [...S28.querySelectorAll('input.blank')].forEach((b, j) => b.value = [].concat(I['28'].exercises[0].items[j + 1].ans[0])[0]);
+    S28.querySelector('.ex-check').click();
+    assert.strictEqual(S28.querySelector('.ex-score').textContent, '9 / 9 correct');
+    S28.querySelector('.ex-show').click();
+    assert.ok(S28.querySelector('.ex-key').textContent.startsWith('2. wore off · 3. wait up for · 4. On the whole / By and large'));
+    // Lesson 34: "It figures" is right without the final period
+    w = await load('idioms.html?lesson=34'); d = w.document;
+    const b34 = d.querySelectorAll('.ex-block[data-type="sub"] input.blank');
+    b34[4].value = 'it figures'; d.querySelector('.ex-block[data-type="sub"] .ex-check').click();
+    assert.ok(b34[4].classList.contains('right') && b34[0].classList.contains('wrong'));
 
-    // README (Node only): the Idioms line, the counts and the two files
+    // reviews: match (R01: the first one given), true or false, fill in with the idiom list
+    for (const k of ['R01', 'R02', 'R03']) {
+      w = await load(`idioms.html?lesson=${k}`); d = w.document;
+      const [RA, RB, , , RE] = I[k].exercises, g = RA.given || 0;
+      const M = d.querySelector('.ex-block[data-type="match"]'), sels = [...M.querySelectorAll('.m-sel')];
+      assert.strictEqual(sels.length, 12);
+      assert.deepStrictEqual(sels.map(s => s.disabled), sels.map((_, j) => j < g));
+      if (g) assert.strictEqual(sels[0].value, RA.ans[0]);
+      assert.deepStrictEqual([...M.querySelectorAll('.m-w')].map(e => e.textContent), RA.left);
+      assert.deepStrictEqual([...M.querySelectorAll('.match-right li')].map(e => e.textContent), RA.right);
+      sels.slice(g).forEach((s, j) => s.value = j === 0 ? (RA.ans[g] === 'a' ? 'b' : 'a') : RA.ans[j + g]);
+      M.querySelector('.ex-check').click();
+      assert.strictEqual(M.querySelector('.ex-score').textContent, `${11 - g} / ${12 - g} correct`);
+      assert.ok(sels[g].classList.contains('wrong') && sels[g + 1].classList.contains('right'));
+      M.querySelector('.ex-show').click();
+      assert.strictEqual(M.querySelector('.ex-key').textContent, RA.ans.split('').map((a, j) => `${j + 1}. ${a}`).join(' · '));
+      M.querySelector('.ex-reset').click();
+      assert.ok(sels.slice(g).every(s => s.value === ''));
+      const TF = d.querySelector('.ex-block[data-type="tf"]'), tq = [...TF.querySelectorAll('.ex-q')];
+      assert.deepStrictEqual(tq.map(q => q.querySelector('.q').textContent), RB.items.map((t, j) => (j + 1) + '.' + t));
+      tq.forEach((q, j) => q.querySelector(`.opt[data-k="${j === 0 ? (RB.ans[0] === 'T' ? 'F' : 'T') : RB.ans[j]}"]`).click());
+      assert.strictEqual(TF.querySelector('.ex-score').textContent, '11 / 12 correct · all answered');
+      assert.ok(tq[0].querySelector(`.opt[data-k="${RB.ans[0]}"]`).classList.contains('right'));
+      const E = d.querySelectorAll('.ex-block[data-type="fill"]')[2], eb = [...E.querySelectorAll('.blank')];
+      RE.ans.forEach((a, j) => eb[j].value = [].concat(a)[0]);
+      E.querySelector('.ex-check').click();
+      assert.strictEqual(E.querySelector('.ex-score').textContent, `${RE.ans.length} / ${RE.ans.length} correct`);
+    }
+
+    // README (Node only): the Idioms line, the counts, the lessons table and the two files
     if (typeof require === 'function') {
       const md = require('fs').readFileSync(path.join(__dirname, 'README.md'), 'utf8');
-      assert.ok(md.includes(`**Idioms:** ${LES.length} lessons, ${all.length} idioms, ${all.reduce((n, x) => n + x.ex.length, 0)} example sentences; every lesson has exercises A and B, plus a review of Lessons 1 to ${LES.length} (${R.exercises.length} exercises).`), 'README Idioms counts');
+      assert.ok(md.includes(`**Idioms:** ${LES.length} lessons, ${all.length} idioms, ${nEx(all)} example sentences; every lesson has exercises (Lessons 1–13: A and B; Lessons 14–27: A and questions to answer orally; Lessons 28–39: an idiom for the underlined words, and questions to answer orally), plus three reviews (Lessons 1 to 13, Lessons 14 to 27 and Lessons 28 to 39, 5 exercises each).`), 'README Idioms counts');
+      assert.ok(md.includes('**Idioms:** 39 lessons, 467 idioms, 1014 example sentences;'));
       assert.ok(md.split('\n').some(l => l.startsWith('- 💬 **Idioms:** the **Idioms** button next to **Part 2**')), 'README Idioms feature line');
-      for (const part of ['*Essential English Idioms* (Elementary)', '**Review: Lessons 1 to 13**', '**Open lesson →**', '**ALSO**', '**NOTE**',
-                          '**Check**', '**Show answers**', '**← All lessons**'])
+      for (const part of ['*Essential English Idioms* (**Elementary**: Lessons 1–13, **Intermediate**: Lessons 14–27, **Advanced**: Lessons 28–39)', 'under a heading for each level',
+                          '**Review: Lessons 1 to 13**', '**Review: Lessons 14 to 27**', '**Review: Lessons 28 to 39**', '**Open lesson →**', '**ALSO**', '**NOTE**',
+                          '**Check**', '**Show answers**', 'questions to answer orally with the lesson\'s idioms',
+                          'In Lessons 28–39 you type the idiom that replaces the underlined words of each sentence (one box per idiom',
+                          '(*look*, *take*, *get*, *call*, *make*, *put*, *give*, *keep* and *go* idioms)', '**← All lessons**'])
         assert.ok(md.includes(part), 'README Idioms: ' + part);
       assert.ok(md.includes('├── idioms.html            # Idiom lesson page'));
       assert.ok(md.includes('├── idioms.js              # Idiom lessons'));
       // "### Idioms lessons" (under Content): source, fixes and answer-key notes, then one row per lesson from the data
       const sec = md.slice(md.indexOf('### Idioms lessons'), md.indexOf('## Project structure'));
       assert.ok(md.indexOf('## Content') < md.indexOf('### Idioms lessons') && sec.length > 0, 'README Idioms lessons section under Content');
-      for (const part of ['From *Essential English Idioms* (Elementary). Each lesson has 12 idioms',
-                          '*to get of* → *to get off*', '*lie d own* → *lie down*',
-                          'The answer keys of the exercises are not in the book text', 'some blanks accept more than one answer'])
+      for (const part of ['From *Essential English Idioms*: **Elementary** (Lessons 1–13), **Intermediate** (Lessons 14–27) and **Advanced** (Lessons 28–39). Each lesson has 12 idioms (Lesson 32: 11)',
+                          '*to get of* → *to get off*', '*lie d own* → *lie down*', '*hear of if* → *hear of it*', '*camel’s bask* → *camel’s back*',
+                          'In Lessons 28–39 only the idiom is checked; the end of each sentence is the learner\'s own idea.',
+                          'The answer keys of the exercises are not in the book text', 'some blanks accept more than one answer',
+                          'The questions to answer orally have no answers.'])
         assert.ok(sec.includes(part), 'README Idioms lessons: ' + part);
-      const TYPE = { choice: 'choose', fill: 'fill in', match: 'match', tf: 'true or false' };
-      const exs = L => L.exercises.map(x => x.title.split('.')[0] + ' ' + TYPE[x.type]).join(', ');
-      const nEx = L => L.items.reduce((n, x) => n + x.ex.length, 0);
-      const wantRows = ['| Lesson | Idioms | Example sentences | Exercises |', '|---|---|---|---|']
+      const TT = { choice: 'choose', fill: 'fill in', match: 'match', tf: 'true or false', oral: 'questions', sub: 'use an idiom' };
+      const exs = L => L.exercises.map(x => (/^[A-E]\./.test(x.title) ? x.title[0] + ' ' : '') + TT[x.type]).join(', ');
+      const wantRows = ['| Level | Lesson | Idioms | Example sentences | Exercises |', '|---|---|---|---|---|']
         .concat(LK.map(k => I[k].review
-          ? `| ${I[k].title} | – | – | ${exs(I[k])} |`
-          : `| ${k} · ${I[k].title} | ${I[k].items.length} | ${nEx(I[k])} | ${exs(I[k])} |`))
-        .concat(`| **All lessons** | **${all.length}** | **${all.reduce((n, x) => n + x.ex.length, 0)}** | **${LK.reduce((n, k) => n + I[k].exercises.length, 0)}** |`);
+          ? `| ${I[k].level} | ${I[k].title} | – | – | ${exs(I[k])} |`
+          : `| ${I[k].level} | ${k} · ${I[k].title} | ${I[k].items.length} | ${nEx(I[k].items)} | ${exs(I[k])} |`))
+        .concat(`| **All lessons** | | **${all.length}** | **${nEx(all)}** | **${LK.reduce((n, k) => n + I[k].exercises.length, 0)}** |`);
       const gotRows = sec.split('\n').filter(l => l.startsWith('|'));
       assert.deepStrictEqual(gotRows, wantRows, 'README Idioms lessons table');
-      assert.ok(gotRows.includes('| **All lessons** | **156** | **342** | **31** |'));
+      assert.ok(gotRows.includes('| **All lessons** | | **467** | **1014** | **93** |'));
+      assert.ok(gotRows.includes('| Advanced | 32 · Lesson 32 | 11 | 23 | use an idiom, questions |'));
+      assert.ok(gotRows.includes('| Advanced | Review: Lessons 28 to 39 | – | – | A match, B true or false, C fill in, D fill in, E fill in |'));
+      assert.ok(gotRows.includes('| Intermediate | 14 · Lesson 14 | 12 | 25 | choose, questions |'));
       // its totals row is not called **Total**, so the Content table keeps exactly three Part / Total rows
       assert.ok(!sec.includes('| **Total** |'));
-      // the other lines that mention the lessons
       assert.ok(md.includes('Saved in the browser, separately for Part 1, Part 2 and the idiom lessons (the lesson cards have the same star).'));
-      assert.ok(md.includes('#   (the Idioms button lists the idiom lessons and the review)'));
-      assert.ok(md.includes('# Idiom lessons: meaning, other forms, usage note, separable (S), examples, exercises, review'));
+      assert.ok(md.includes('#   (the Idioms button lists the idiom lessons and the reviews)'));
+      assert.ok(md.includes('# Idiom lessons: IPA, meaning, Uzbek meaning, other forms, usage note, separable (S), synonyms, opposites, examples, exercises, review'));
+      // IPA, Uzbek meaning, synonyms / opposites and the Uzbek translations of the examples
+      for (const part of ['each idiom is a card with its transcription (IPA), synonyms and opposites, its meaning and Uzbek meaning',
+                          '**⇄ Synonyms** shows or hides the synonyms and opposites (clickable like on a topic page: see *Synonym details*), and **文 Translate** shows the Uzbek translation (**UZ**) under each example sentence',
+                          "The search box searches the lesson's idioms, meanings (English and Uzbek), notes and examples.",
+                          "the IPA is British, in the style of the Oxford Learner's Dictionaries, without the infinitive *to*",
+                          '│   └── idioms/            # 01.js … 39.js: the idiom lessons\' example sentences (idiom -> one sentence per example)'])
+        assert.ok(md.includes(part), 'README Idioms translations: ' + part);
+      // clickable idiom synonyms / opposites: the Synonyms line, Synonym details and word-info.js in the file tree
+      const mdLine = start => md.split('\n').find(l => l.startsWith(start)) || '';
+      const synLine = mdLine('- 🔄 **Synonyms and opposites:**'), detLine = mdLine('- 🔎 **Synonym details:**');
+      const lu = by('to let up');
+      assert.ok(synLine.includes(`and for every idiom of the idiom lessons, which has its own list (e.g. *to let up → ${lu.syn[0]}, ${lu.syn[1]} / ${lu.ant[0]}*). Turn them on or off with the **⇄ Synonyms** button.`), 'README Synonyms line: idioms');
+      assert.ok(synLine.startsWith('- 🔄 **Synonyms and opposites:** shown for adjectives, nouns, verbs, adverbs, determiners and pronouns'), 'README Synonyms line: Part 1 / Part 2 kept');
+      for (const part of ["The idioms' synonyms and opposites on the idiom lesson pages work the same way: a word of Part 1 or Part 2 or of the synonym dictionary can be clicked",
+                          "the popup has the idiom as its title and shows all of that idiom's synonyms and opposites that have an entry",
+                          '(from its own lesson, so *to stand up* in Lesson 3 and in Lesson 31 shows different words)',
+                          'The others — mostly phrases such as *ease off* — stay plain text and are listed in the popup as "Not in Part 1 or Part 2 yet".'])
+        assert.ok(detLine.includes(part), 'README Synonym details: ' + part);
+      // the facts in that text, from the data and the popup's word lists
+      const st3 = I['03'].items.find(x => x.p === 'to stand up'), st31 = I['31'].items.find(x => x.p === 'to stand up');
+      assert.ok(st3 && st31 && JSON.stringify([st3.syn, st3.ant]) !== JSON.stringify([st31.syn, st31.ant]), 'to stand up: Lesson 3 and Lesson 31 have different lists');
+      const vw = await load('idioms.html?lesson=01'), VIr = vw.VocabInfo;
+      const rel = all.flatMap(x => [...x.syn, ...x.ant]);
+      assert.ok(rel.includes('ease off') && !VIr.has('ease off') && !VIr.hasExtra('ease off'), '"ease off" has no entry');
+      const nTopic = rel.filter(v => VIr.has(v)).length, nDict = rel.filter(v => !VIr.has(v) && VIr.hasExtra(v)).length;
+      assert.ok(detLine.includes(`Of the idioms' ${rel.length.toLocaleString('en-US')} synonyms and opposites, ${nTopic.toLocaleString('en-US')} are words of Part 1 or Part 2 and ${nDict} come from the synonym dictionary.`), 'README Synonym details: counts');
+      assert.deepStrictEqual([rel.length, nTopic, nDict], [2585, 1440, 333]);
+      assert.ok(md.includes('├── word-info.js           # Synonym/opposite details popup (dotted underline links); topic pages and idiom lessons (an idiom uses its own syn/ant lists)'), 'README file tree: word-info.js');
     }
   }
 

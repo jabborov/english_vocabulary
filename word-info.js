@@ -7,6 +7,8 @@
 // The clicked word is highlighted.
 // Usage: load after data.js, data_part1.js, examples*.js, synonyms.js, tr-loader.js and extra/index.js;
 // build the lists with window.VocabInfo.list(words, item).
+// An item that has its own lists (item.syn / item.ant, e.g. an idiom of idioms.html) uses them in the popup;
+// otherwise the popup takes the lists from synonyms.js (window.adjRelated).
 (function(){
   const PARTS = [
     { part: '1', data: window.VOCAB_DATA_PART1 || {} },
@@ -61,8 +63,14 @@
     return out;
   }
 
+  // Owners with their own synonym / opposite lists (item.syn / item.ant), by word and part of speech
+  const ownLists = {};
+  const ownKey = (w, p) => norm(w) + '\u0001' + String(p || '');
+  const relatedOf = (w, p) => ownLists[ownKey(w, p)] || (window.adjRelated ? window.adjRelated({ w, p }) : null);
+
   // HTML for a list of synonyms/opposites of `owner` (a word item): words with any entry are clickable.
   function list(words, owner){
+    if(Array.isArray(owner.syn) || Array.isArray(owner.ant)) ownLists[ownKey(owner.w, owner.p)] = { syn: owner.syn || [], ant: owner.ant || [] };
     return (words || []).map(w => {
       const cls = has(w) ? 'wi-link' : hasExtra(w) ? 'wi-link wi-extra' : '';
       return cls
@@ -206,7 +214,7 @@
   let opener = null, shown = null;   // shown = { word, ofW, ofP } of the open popup
   function render(){
     const { word, ofW, ofP } = shown;
-    const rel = window.adjRelated ? window.adjRelated({ w: ofW, p: ofP }) : null;
+    const rel = relatedOf(ofW, ofP);
     const known = w => has(w) || hasExtra(w);
     const syn = rel ? rel.syn.filter(known) : (known(word) ? [word] : []);
     const ant = rel ? rel.ant.filter(known) : [];

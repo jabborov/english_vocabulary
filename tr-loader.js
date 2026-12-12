@@ -1,5 +1,6 @@
 // Loads the Uzbek translations of the example sentences one topic at a time.
 // Each file translations/part<P>/<topic>.js calls VOCAB_TR_STORE(part, topic, {A1:{word:uz}, A2:…, B1:…, B2:…, C1:…, C2:…, EX:…}).
+// Idiom lessons: translations/idioms/<lesson>.js calls VOCAB_TR_STORE('idioms', lesson, {EX:{idiom:[uz, …]}}) (one per example).
 // EX = the original example sentence of each word (shown when no level is selected).
 // A <script> tag is used instead of fetch() so the pages also work when opened from disk (file://).
 (function(){
@@ -25,7 +26,8 @@
       (waiting[key] = waiting[key] || []).push(resolve);
       if(!first) return;
       const s = document.createElement('script');
-      s.src = `translations/part${part}/${topic}.js`;
+      // Part 1 / Part 2: translations/part<P>/<topic>.js; idiom lessons: translations/idioms/<lesson>.js
+      s.src = part === 'idioms' ? `translations/idioms/${topic}.js` : `translations/part${part}/${topic}.js`;
       s.onerror = () => done(key, {});
       document.head.appendChild(s);
     });

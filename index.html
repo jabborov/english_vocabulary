@@ -109,6 +109,7 @@
   /* Translate off by default; the on state comes from <html data-translate="on">. */
   [data-translate="on"] .translate-btn{ border-color: var(--accent); color: var(--accent); }
   .idioms-book{ font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+  .topic-card + .idioms-book{ margin-top: 34px; }
   .empty-part{ border: 1px dashed var(--line); border-radius: 10px; padding: 32px 26px; color: var(--muted); text-align: center; font-size: 14.5px; }
 
   .global-search{ margin-top: 28px; position: relative; }
@@ -311,16 +312,19 @@
       return;
     }
     const done = new Set(loadDone());
-    if(part === 'idioms'){
-      // the book the idioms come from, above the lesson cards
-      const I = window.IDIOMS_INFO || {}, n = Object.values(topics).filter(L => !L.review).length;
-      const head = document.createElement('div');
-      head.className = 'idioms-book mono';
-      head.textContent = [I.book, I.level, `${n} lessons`].filter(Boolean).join(' · ') + (n < Object.keys(topics).length ? ' + review' : '');
-      list.appendChild(head);
-    }
-    // idiom lessons: keys "10"…"13" would come before "01" in Object.keys, so sort them (01 … 13, then R01 = review)
-    (part === 'idioms' ? Object.keys(topics).sort() : Object.keys(topics)).forEach(key => {
+    // idiom lessons: in the order of IDIOMS_ORDER (each review after its lessons), under a heading per level
+    const keys = part === 'idioms' ? (window.IDIOMS_ORDER || Object.keys(topics).sort()).filter(k => topics[k]) : Object.keys(topics);
+    let level = null;
+    keys.forEach(key => {
+      if(part === 'idioms' && topics[key].level !== level){
+        level = topics[key].level;
+        const I = window.IDIOMS_INFO || {}, inLevel = keys.filter(k => topics[k].level === level);
+        const n = inLevel.filter(k => !topics[k].review).length;
+        const head = document.createElement('div');
+        head.className = 'idioms-book mono';
+        head.textContent = [I.book, level, `${n} lessons`].filter(Boolean).join(' · ') + (n < inLevel.length ? ' + review' : '');
+        list.appendChild(head);
+      }
       const a = document.createElement('a');
       a.className = 'topic-card';
       a.dataset.done = part + ':' + key;
@@ -337,7 +341,7 @@
           </div>
           <span class="topic-count mono">${L.review ? `${L.exercises.length} exercises` : `${L.items.length} idioms${L.exercises && L.exercises.length ? ' · exercises' : ''}`}</span>
         </div>
-        <p>${L.review ? L.exercises.map(x => x.title.split('.')[0] + ' · ' + ({choice: 'choose', fill: 'fill in the blanks', match: 'match', tf: 'true or false'})[x.type]).join(' — ') : L.items.map(it => it.p).join(' · ')}</p>
+        <p>${L.review ? L.exercises.map(x => x.title.split('.')[0] + ' · ' + ({choice: 'choose', fill: 'fill in the blanks', match: 'match', tf: 'true or false', oral: 'questions', sub: 'use an idiom'})[x.type]).join(' — ') : L.items.map(it => it.p).join(' · ')}</p>
         <span class="topic-open">${L.review ? 'Open review →' : 'Open lesson →'}</span>
       `;
         setStar(a, done.has(a.dataset.done));
