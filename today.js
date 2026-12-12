@@ -1,8 +1,10 @@
 // Today: words picked for daily review with the "☆ Today" button on the word cards (topic pages).
-// The list is stored in localStorage "vocab-today" as word ids ("0004|cramped", Part 1: "p1:0001|self-sufficient"),
+// The list is stored in localStorage "vocab-today" as word ids ("0004|cramped", Part 1: "p1:0001|self-sufficient",
+// idiom lessons: "id:28|to let up"),
 // the same ids as the learning status. On the main page the "★ Today" button (#today-open) opens the list,
 // with Clear and Copy URL. A copied link (index.html?today=id~id~…) opens the same list on another device.
-// Usage: load after data.js, data_part1.js, examples.js, examples_part1.js, irregular.js, synonyms.js, tr-loader.js.
+// Usage: load after data.js, data_part1.js, idioms.js, examples.js, examples_part1.js, idioms_examples.js, irregular.js,
+// synonyms.js, tr-loader.js.
 (function(){
   const KEY = 'vocab-today';
   const LEVELS = ['A1','A2','B1','B2','C1','C2'];
@@ -33,6 +35,12 @@
   PARTS.forEach(P => Object.keys(P.data).forEach(k => P.data[k].words.forEach(item => {
     byId[`${P.prefix}${k}|${item.w}`] = { part: P.part, topicKey: k, topicTitle: P.data[k].title, item, examples: P.examples };
   })));
+  // Idiom lessons (idioms.js): the idiom as a word item (w = idiom, p = "idiom"; ex = the book's examples, a list)
+  const IDI = window.IDIOMS_DATA || {};
+  Object.keys(IDI).forEach(k => (IDI[k].items || []).forEach(x => {
+    const item = { w: x.p, p: 'idiom', ipa: x.ipa || '', def: x.def, tr: x.tr, ex: x.ex, syn: x.syn || [], ant: x.ant || [] };
+    byId[`id:${k}|${x.p}`] = { part: 'idioms', topicKey: k, topicTitle: IDI[k].title, item, examples: window.IDIOMS_EXAMPLES || {}, idiom: true };
+  }));
   const known = list => list.filter((id, i) => byId[id] && list.indexOf(id) === i);
 
   // ----- Styles (uses the page's theme variables) -----
@@ -186,13 +194,14 @@
     const levels = getGroups().flatMap(g => GROUPS[g]);   // e.g. A + C -> A1, A2, C1, C2
     const set = (e.examples[e.topicKey] || {})[e.item.w];
     const list = set ? levels.map(lv => ({ lv, en: set[LEVELS.indexOf(lv)] })).filter(x => x.en) : [];
-    return list.length ? list : [{ lv: null, en: e.item.ex }];
+    if(list.length) return list;
+    return e.idiom ? e.item.ex.map((en, j) => ({ lv: null, en, j })) : [{ lv: null, en: e.item.ex }];   // an idiom: all the book's examples
   }
 
   function itemHTML(id){
     const e = byId[id], it = e.item;
     const vf = window.verbForms ? window.verbForms(it) : null;
-    const rel = window.adjRelated ? window.adjRelated(it) : null;
+    const rel = e.idiom ? { syn: it.syn, ant: it.ant } : window.adjRelated ? window.adjRelated(it) : null;   // an idiom has its own lists
     const relParts = rel ? [
       rel.syn.length ? `<i class="lbl">Synonyms:</i> <b>${window.VocabInfo ? window.VocabInfo.list(rel.syn, it) : rel.syn.join(', ')}</b>` : '',
       rel.ant.length ? `<i class="lbl">Opposites:</i> <b>${window.VocabInfo ? window.VocabInfo.list(rel.ant, it) : rel.ant.join(', ')}</b>` : ''
@@ -200,7 +209,7 @@
     const uzAll = window.getTopicTranslations ? (window.getTopicTranslations(e.part, e.topicKey) || {}) : {};
     const exs = examplesOf(e).map((x, i, all) => {
       if(!x.lv){
-        const uz0 = (uzAll.EX || {})[it.w];   // original example (no level selected)
+        const uz0 = e.idiom ? ((uzAll.EX || {})[it.w] || [])[x.j] : (uzAll.EX || {})[it.w];   // original example (no level selected)
         return `<div class="td-ex">${x.en}</div>` + (uz0 ? `<div class="td-uzex"><i class="lbl">UZ</i>${uz0}</div>` : '');
       }
       const uz = (uzAll[x.lv] || {})[it.w];
@@ -208,12 +217,13 @@
       return `<div class="td-ex${grp}"><i class="lv">${x.lv}</i><span class="t">${x.en}</span></div>` +
         (uz ? `<div class="td-uzex"><i class="lbl">UZ</i>${uz}</div>` : '');
     }).join('');
-    const href = `topic.html?topic=${e.topicKey}${e.part === '1' ? '&part=1' : ''}&q=${encodeURIComponent(it.w)}`;
+    const href = e.idiom ? `idioms.html?lesson=${e.topicKey}&q=${encodeURIComponent(it.w)}`
+                         : `topic.html?topic=${e.topicKey}${e.part === '1' ? '&part=1' : ''}&q=${encodeURIComponent(it.w)}`;
     return `<div class="td-item" data-id="${esc(id)}">
       <div class="td-top">
-        <a class="td-word" href="${href}" title="Open in its topic">${it.w}</a>
+        <a class="td-word" href="${href}" title="${e.idiom ? 'Open in its lesson' : 'Open in its topic'}">${esc(it.w)}</a>
         <span class="td-pos">${it.p}</span>
-        <span class="td-ipa">${it.ipa}</span>
+        <span class="td-ipa">${esc(it.ipa)}</span>
         ${vf ? `<span class="td-forms"><i class="lbl">Past:</i> <b>${vf.past}</b> · <i class="lbl">Past participle:</i> <b>${vf.participle}</b></span>` : ''}
         ${relParts.length ? `<span class="td-forms td-related">${relParts.join(' · ')}</span>` : ''}
         <button class="td-remove" type="button" title="Remove this word from Today">× Remove</button>
@@ -225,7 +235,7 @@
         <div class="td-status" role="group" aria-label="Learning status">
           ${STATUSES.map(s => `<button type="button" class="td-st" data-status="${s.key}" aria-pressed="false">${s.label}</button>`).join('')}
         </div>
-        <div class="td-src">Part ${e.part} · ${e.topicKey} · ${e.topicTitle}</div>
+        <div class="td-src">${e.idiom ? 'Idioms' : 'Part ' + e.part} · ${e.topicKey} · ${e.topicTitle}</div>
       </div>
     </div>`;
   }

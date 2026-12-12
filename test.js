@@ -1839,7 +1839,9 @@ async function load(url, setup){
       });
       // Uzbek translation of every example (translations/idioms/<lesson>.js), right after its English sentence
       const uzd = await lw.loadTopicTranslations('idioms', k); await new Promise(r => setTimeout(r, 0));
-      assert.deepStrictEqual(Object.keys(uzd), ['EX'], k);
+      // EX = the book's examples (kept first, unchanged), then the A1-C2 level sentences of idioms_examples.js
+      assert.deepStrictEqual(Object.keys(uzd), ['EX', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], k);
+      for (const lv of ['A1', 'A2', 'B1', 'B2', 'C1', 'C2']) assert.deepStrictEqual(Object.keys(uzd[lv]), L.items.map(x => x.p), k + ' ' + lv);
       assert.deepStrictEqual(Object.keys(uzd.EX), L.items.map(x => x.p), k + ' one entry per idiom');
       L.items.forEach(x => {
         assert.strictEqual(uzd.EX[x.p].length, x.ex.length, k + ' ' + x.p + ' one Uzbek sentence per example');
@@ -2080,6 +2082,195 @@ async function load(url, setup){
       RE.ans.forEach((a, j) => eb[j].value = [].concat(a)[0]);
       E.querySelector('.ex-check').click();
       assert.strictEqual(E.querySelector('.ex-score').textContent, `${RE.ans.length} / ${RE.ans.length} correct`);
+    }
+
+    // ---- Idiom cards like the topic cards: Memorized / Weak / Need to Learn, ☆ Today, ⤓ Last word, Oxford ↗ and A / B / C ----
+    //      (the same saved settings as Part 1 / Part 2: vocab-status, vocab-today, vocab-last, vocab-level; idiom id "id:<lesson>|<idiom>")
+    {
+      const KEYS = ['vocab-level', 'vocab-status', 'vocab-today', 'vocab-last', 'vocab-translate'];
+      KEYS.forEach(x => delete store[x]);
+      const EXS = w.IDIOMS_EXAMPLES, LVS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+      // data: idioms_examples.js has A1-C2 for every idiom of every lesson; the book's examples (ex) are kept and not repeated
+      assert.deepStrictEqual(Object.keys(EXS).sort(), [...LES].sort());   // (integer-like keys come out of order)
+      let nLv = 0;
+      for (const k of LES) {
+        assert.deepStrictEqual(Object.keys(EXS[k]), I[k].items.map(x => x.p), k);
+        for (const x of I[k].items) {
+          const set = EXS[k][x.p];
+          assert.ok(set.length === 6 && set.every(t => t && t === t.trim() && !/  /.test(t)), k + ' ' + x.p + ': six sentences');
+          assert.ok(!set.some(t => x.ex.includes(t)), k + ' ' + x.p + ': a new sentence, not a book example');
+          nLv += set.length;
+        }
+      }
+      assert.strictEqual(nLv, 2802);
+      assert.strictEqual(nEx(all), 1014, 'the book examples are all kept');
+
+      // every card has them (Lesson 1; Oxford is searched without "to", placeholders and alternatives)
+      const pw1 = await load('idioms.html?lesson=01');
+      const q1 = p => decodeURIComponent([...pw1.document.querySelectorAll('#entries .entry')].find(e => e.querySelector('.entry-word').textContent === p).querySelector('.dict-link').href.split('?q=')[1]);
+      assert.deepStrictEqual(['to get in/to get on', 'to call up', 'right away'].map(q1), ['get in', 'call up', 'right away']);
+      assert.strictEqual(pw1.document.querySelectorAll('#entries .entry-actions').length, I['01'].items.length);
+      const pw3 = await load('idioms.html?lesson=31');
+      assert.strictEqual(decodeURIComponent(pw3.document.querySelectorAll('#entries .dict-link')[2].href.split('?q=')[1]), 'put on');   // to put (someone) on
+      let pw = await load('idioms.html?lesson=28'), P = pw.document;
+      const it = I['28'].items[0], set = EXS['28'][it.p];
+      const first = () => P.querySelector('#entries .entry');
+      const cardOf = p => [...P.querySelectorAll('#entries .entry')].find(e => e.querySelector('.entry-word').textContent === p);
+      assert.strictEqual(it.p, 'to let up');
+      // the buttons of a card, as on a topic page
+      assert.strictEqual(first().dataset.id, 'id:28|to let up');
+      assert.deepStrictEqual([...first().querySelectorAll('.entry-actions .status-group .pill')].map(b => b.textContent),
+        ['Memorized', 'Weak', 'Need to Learn', '☆ Today', '⤓ Last word']);
+      assert.deepStrictEqual([...first().querySelectorAll('.status-btn')].map(b => b.dataset.status), ['memorized', 'weak', 'learn']);
+      const ox = first().querySelector('.entry-actions .dict-link');
+      assert.deepStrictEqual([ox.textContent, ox.getAttribute('href'), ox.target, ox.rel],
+        ['Oxford ↗', 'https://www.oxfordlearnersdictionaries.com/search/english/?q=let%20up', '_blank', 'noopener']);
+
+      // A / B / C: in the top bar, any combination, saved in vocab-level; all off = the book's examples
+      assert.deepStrictEqual([...P.querySelectorAll('#level-bar .level-btn')].map(b => [b.textContent, b.getAttribute('aria-pressed')]), [['A', 'false'], ['B', 'false'], ['C', 'false']]);
+      assert.deepStrictEqual(exTexts(first()), it.ex);
+      assert.strictEqual(P.getElementById('count').textContent, `${I['28'].items.length} idioms`);
+      const lv = g => P.querySelector(`.level-btn[data-level="${g}"]`);
+      lv('A').click(); lv('C').click();
+      assert.strictEqual(store['vocab-level'], '["A","C"]');
+      assert.deepStrictEqual([...P.querySelectorAll('.level-btn.active')].map(b => b.textContent), ['A', 'C']);
+      assert.deepStrictEqual(exTexts(first()), [0, 1, 4, 5].map(i => set[i]));
+      assert.deepStrictEqual([...first().querySelectorAll('.ex-lv')].map(x => x.textContent), ['A1', 'A2', 'C1', 'C2']);
+      assert.deepStrictEqual([...first().querySelectorAll('.entry-ex')].map(e => e.classList.contains('ex-grp')), [false, false, true, false], 'more space where C starts');
+      assert.strictEqual(P.getElementById('count').textContent, `${I['28'].items.length} idioms · A1 + A2 + C1 + C2 examples`);
+      // each level sentence with its Uzbek translation (translations/idioms/28.js A1-C2), the book examples' ones (EX) kept
+      let tr28 = await pw.loadTopicTranslations('idioms', '28'); await new Promise(r => setTimeout(r, 0));
+      assert.deepStrictEqual([...first().querySelectorAll('.entry-uzex .uz')].map(u => u.textContent), ['A1', 'A2', 'C1', 'C2'].map(x => 'UZ' + tr28[x][it.p]));
+      assert.strictEqual(tr28.EX[it.p].length, it.ex.length);
+      // every lesson with A + B + C on: six sentences and six Uzbek lines per idiom, in A1-C2 order
+      lv('B').click();
+      for (const k of LES) {
+        const lw = await load(`idioms.html?lesson=${k}`), trk = await lw.loadTopicTranslations('idioms', k); await new Promise(r => setTimeout(r, 0));
+        [...lw.document.querySelectorAll('#entries .entry')].forEach((e, j) => {
+          const x = I[k].items[j];
+          assert.deepStrictEqual(exTexts(e), EXS[k][x.p], k + ' ' + x.p);
+          assert.deepStrictEqual([...e.querySelectorAll('.ex-lv')].map(t => t.textContent), LVS);
+          assert.deepStrictEqual([...e.querySelectorAll('.entry-uzex .uz')].map(u => u.textContent), LVS.map(v => 'UZ' + trk[v][x.p]), k + ' ' + x.p + ' UZ');
+        });
+      }
+      pw = await load('idioms.html?lesson=28'); P = pw.document;   // (loading a page closes the one before)
+      tr28 = await pw.loadTopicTranslations('idioms', '28'); await new Promise(r => setTimeout(r, 0));
+      assert.deepStrictEqual([...P.querySelectorAll('.level-btn.active')].map(b => b.textContent), ['A', 'B', 'C']);
+      lv('A').click(); lv('B').click(); lv('C').click();          // all off again
+      assert.deepStrictEqual(JSON.parse(store['vocab-level']), []);
+      assert.deepStrictEqual(exTexts(first()), it.ex);
+      assert.deepStrictEqual([...first().querySelectorAll('.entry-uzex .uz')].map(u => u.textContent), tr28.EX[it.p].map(u => 'UZ' + u));
+      // a search finds the sentences that are shown
+      lv('A').click();
+      const sr = P.getElementById('search');
+      sr.value = set[0].slice(0, 12); sr.dispatchEvent(new pw.Event('input'));
+      assert.ok([...P.querySelectorAll('#entries .entry-word')].map(x => x.textContent).includes(it.p));
+      sr.value = ''; sr.dispatchEvent(new pw.Event('input'));
+      // the setting is shared: the topic pages and the next idiom page start with A on
+      pw = await load('topic.html?topic=0001'); assert.deepStrictEqual([...pw.document.querySelectorAll('.level-btn.active')].map(b => b.textContent), ['A']);
+      pw = await load('idioms.html?lesson=28'); P = pw.document;
+      assert.deepStrictEqual([...P.querySelectorAll('.level-btn.active')].map(b => b.textContent), ['A']);
+      delete store['vocab-level'];
+
+      // Memorized / Weak / Need to Learn: one at a time, click again to clear; coloured left border; saved in vocab-status
+      pw = await load('idioms.html?lesson=28'); P = pw.document;
+      const st = s => first().querySelector(`.status-btn[data-status="${s}"]`);
+      st('weak').click();
+      assert.ok(first().classList.contains('is-weak') && st('weak').classList.contains('active') && st('weak').getAttribute('aria-pressed') === 'true');
+      assert.deepStrictEqual(JSON.parse(store['vocab-status']), { 'id:28|to let up': 'weak' });
+      st('memorized').click();
+      assert.ok(first().classList.contains('is-memorized') && !first().classList.contains('is-weak'));
+      assert.deepStrictEqual(pw.getComputedStyle(first()).borderLeftWidth, '3px');
+      st('memorized').click();
+      assert.ok(!first().className.includes('is-'));
+      assert.deepStrictEqual(JSON.parse(store['vocab-status']), {});
+      st('learn').click();
+      cardOf('to lay off').querySelector('.status-btn[data-status="weak"]').click();
+      assert.deepStrictEqual(JSON.parse(store['vocab-status']), { 'id:28|to let up': 'learn', 'id:28|to lay off': 'weak' });
+      // the same idiom in two lessons has two ids (to stand up: Lesson 3 and Lesson 31)
+      const p31 = await load('idioms.html?lesson=31');
+      [...p31.document.querySelectorAll('#entries .entry')].find(e => e.querySelector('.entry-word').textContent === 'to stand up').querySelector('.status-btn[data-status="memorized"]').click();
+      const p03 = await load('idioms.html?lesson=03');
+      assert.ok(![...p03.document.querySelectorAll('#entries .entry')].find(e => e.querySelector('.entry-word').textContent === 'to stand up').className.includes('is-'));
+      assert.strictEqual(JSON.parse(store['vocab-status'])['id:31|to stand up'], 'memorized');
+
+      // ☆ Today: adds / removes the idiom (vocab-today); ⤓ Last word: one mark, moves, click again to remove (vocab-last)
+      pw = await load('idioms.html?lesson=28'); P = pw.document;
+      assert.ok(first().classList.contains('is-learn') && cardOf('to lay off').classList.contains('is-weak'), 'status remembered');
+      const tb = () => first().querySelector('.today-btn');
+      tb().click();
+      assert.deepStrictEqual([tb().textContent, tb().getAttribute('aria-pressed'), JSON.parse(store['vocab-today'])], ['★ Today', 'true', ['id:28|to let up']]);
+      tb().click();
+      assert.deepStrictEqual([tb().textContent, JSON.parse(store['vocab-today'])], ['☆ Today', []]);
+      tb().click(); cardOf('to lay off').querySelector('.today-btn').click();
+      assert.deepStrictEqual(JSON.parse(store['vocab-today']), ['id:28|to let up', 'id:28|to lay off']);
+      const lb = c => c.querySelector('.last-btn');
+      lb(first()).click();
+      assert.strictEqual(JSON.parse(store['vocab-last']), 'id:28|to let up');
+      assert.ok(lb(first()).classList.contains('active') && first().querySelector('.entry-top .entry-last').textContent === '⤓ Last word');
+      assert.strictEqual(first().querySelector('.entry-ipa').nextElementSibling.className, 'entry-last', 'the mark after the transcription');
+      lb(cardOf('to lay off')).click();                         // the mark moves
+      assert.strictEqual(JSON.parse(store['vocab-last']), 'id:28|to lay off');
+      assert.ok(!first().querySelector('.entry-last') && cardOf('to lay off').querySelector('.entry-last'));
+      lb(cardOf('to lay off')).click();                         // click again: no Last word
+      assert.ok(!('vocab-last' in store) && !P.querySelector('.entry-last'));
+      lb(first()).click();
+      assert.deepStrictEqual(pw.VocabLast.parse('id:28|to let up'), { id: 'id:28|to let up', part: 'idioms', topicKey: '28', title: 'Lesson 28', w: 'to let up',
+        url: 'idioms.html?lesson=28&word=to%20let%20up' });
+      assert.strictEqual(pw.VocabLast.parse('id:28|no such idiom'), null);
+      assert.strictEqual(pw.VocabLast.parse('id:99|to let up'), null);
+      // the Part ids still work
+      assert.strictEqual(pw.VocabLast.parse('0001|abundant').url, 'topic.html?topic=0001&word=abundant');
+
+      // opened with ?word= (Last word) -> that idiom flashes; with ?q= (Today list) -> searched; all remembered
+      pw = await load('idioms.html?lesson=28&word=to%20let%20up'); P = pw.document;
+      assert.ok(first().classList.contains('is-target') && first().classList.contains('is-learn'));
+      assert.ok(first().querySelector('.today-btn').classList.contains('active') && first().querySelector('.entry-last'));
+      pw = await load('idioms.html?lesson=28&q=to%20lay%20off'); P = pw.document;
+      assert.strictEqual(P.getElementById('search').value, 'to lay off');
+      assert.deepStrictEqual([...P.querySelectorAll('#entries .entry-word')].map(x => x.textContent), ['to lay off']);
+      // a review page has no idiom cards: no A / B / C, no card buttons
+      pw = await load('idioms.html?lesson=R03');
+      assert.strictEqual(pw.document.getElementById('level-bar').style.display, 'none');
+      assert.strictEqual(pw.document.querySelectorAll('.level-btn, .status-btn, .today-btn, .last-btn, .dict-link').length, 0);
+
+      // main page: ⤓ Last word goes to the idiom; ★ Today lists the idioms with their lesson, status and sentences
+      pw = await load('index.html'); P = pw.document;
+      assert.ok(!P.getElementById('last-word').disabled);
+      assert.strictEqual(P.getElementById('last-word').title, 'Go to your Last word: "to let up" (Idioms · 28 · Lesson 28)');
+      assert.strictEqual(P.querySelector('#today-open .today-count').textContent, '(2)');
+      P.getElementById('today-open').click();
+      tr28 = await pw.loadTopicTranslations('idioms', '28'); await new Promise(r => setTimeout(r, 0));
+      const tds = [...P.querySelectorAll('.td-item')];
+      assert.deepStrictEqual(tds.map(x => x.dataset.id), ['id:28|to let up', 'id:28|to lay off']);
+      const t0 = tds[0];
+      assert.deepStrictEqual([t0.querySelector('.td-word').textContent, t0.querySelector('.td-word').getAttribute('href'), t0.querySelector('.td-word').title],
+        ['to let up', 'idioms.html?lesson=28&q=to%20let%20up', 'Open in its lesson']);
+      assert.deepStrictEqual([t0.querySelector('.td-pos').textContent, t0.querySelector('.td-ipa').textContent, t0.querySelector('.td-en').textContent, t0.querySelector('.td-uz').textContent],
+        ['idiom', it.ipa, it.def, it.tr]);
+      assert.strictEqual(t0.querySelector('.td-src').textContent, 'Idioms · 28 · Lesson 28');
+      assert.ok(t0.querySelector('.td-related .wi-link'), 'its own synonyms, clickable');
+      assert.ok(t0.classList.contains('is-learn') && tds[1].classList.contains('is-weak'));
+      // no level on: all the book's examples with their Uzbek lines
+      assert.deepStrictEqual([...t0.querySelectorAll('.td-ex')].map(x => x.textContent), it.ex);
+      assert.deepStrictEqual([...t0.querySelectorAll('.td-uzex')].map(x => x.textContent), tr28.EX[it.p].map(u => 'UZ' + u));
+      // B on: the B1 and B2 sentences with theirs
+      P.querySelector('.td-lv[data-level="B"]').click();
+      const t0b = P.querySelector('.td-item');
+      assert.deepStrictEqual([...t0b.querySelectorAll('.td-ex .t')].map(x => x.textContent), [set[2], set[3]]);
+      assert.deepStrictEqual([...t0b.querySelectorAll('.td-uzex')].map(x => x.textContent), ['B1', 'B2'].map(v => 'UZ' + tr28[v][it.p]));
+      // the status buttons in the list change the same status
+      t0b.querySelector('.td-st[data-status="memorized"]').click();
+      assert.strictEqual(JSON.parse(store['vocab-status'])['id:28|to let up'], 'memorized');
+      // × Remove takes the idiom off the list
+      P.querySelectorAll('.td-item')[1].querySelector('.td-remove').click();
+      assert.deepStrictEqual(JSON.parse(store['vocab-today']), ['id:28|to let up']);
+      assert.strictEqual(P.querySelector('#today-open .today-count').textContent, '(1)');
+      // an unknown idiom id is not listed
+      store['vocab-today'] = JSON.stringify(['id:28|to let up', 'id:28|no such idiom']);
+      pw = await load('index.html');
+      assert.strictEqual(pw.document.querySelector('#today-open .today-count').textContent, '(1)');
+      KEYS.forEach(x => delete store[x]);
     }
 
     // README (Node only): the Idioms line, the counts, the lessons table and the two files

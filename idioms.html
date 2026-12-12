@@ -170,6 +170,28 @@
   /* A little more space where a new level group starts (A → B, B → C) */
   .entry-ex.has-lv ~ .entry-ex.has-lv.ex-grp{ margin-top: 14px; }
 
+  /* Learning status, Today, Last word and the Oxford link (same as the topic pages) */
+  .entry-actions{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap: 10px;
+    margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  }
+  .status-group{ display:flex; flex-wrap:wrap; gap: 6px; }
+  .status-btn{ font-size: 12px; padding: 3px 9px; }
+  .status-btn.active[data-status="memorized"]{ color: var(--ok); border-color: var(--ok); }
+  .status-btn.active[data-status="weak"]{ color: var(--weak); border-color: var(--weak); }
+  .status-btn.active[data-status="learn"]{ color: var(--accent); border-color: var(--accent); }
+  .today-btn.active{ color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+  .last-btn.active{ color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+  .entry.is-memorized{ border-left: 3px solid var(--ok); }
+  .entry.is-weak{ border-left: 3px solid var(--weak); }
+  .entry.is-learn{ border-left: 3px solid var(--accent); }
+  .entry-last{ font-family:'JetBrains Mono',monospace; font-size: 11px; color: var(--accent);
+    border: 1px dashed var(--accent); border-radius: 4px; padding: 1px 7px; white-space: nowrap; }
+  @keyframes entry-flash{ from{ box-shadow: 0 0 0 3px var(--accent); } to{ box-shadow: 0 0 0 3px transparent; } }
+  .entry.is-target{ animation: entry-flash 2.4s ease-out; }
+  .dict-link{ font-family:'JetBrains Mono',monospace; font-size: 12px; color: var(--muted); }
+  .dict-link:hover{ color: var(--accent); }
+
   /* ----- Idioms ----- */
   .entry-also{ font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
   .entry-also .lbl, .entry-note .lbl{ font-family:'JetBrains Mono',monospace; font-style: normal; font-size: 11px; color: var(--accent);
@@ -177,7 +199,7 @@
   .entry-also b{ color: var(--text); font-weight: 500; }
   .entry-note{ font-size: 13.5px; color: var(--muted); margin-bottom: 8px; }
   .entry-pos.sep{ cursor: help; }
-  .entry-ex + .entry-ex{ margin-top: 4px; }
+  .entry-ex:not(.has-lv) + .entry-ex:not(.has-lv), .entry-uzex + .entry-ex:not(.has-lv){ margin-top: 4px; }
   .entry mark, .ex-q mark{ background: var(--accent-dim); color: inherit; border-radius: 2px; }
 
   .exercises{ margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line); }
@@ -245,11 +267,16 @@
     header.head{ padding: 32px 0 22px; }
     header.head h1{ font-size: 23px; }
     #topic-title-nav{ display:none; }
+    nav .wrap{ height:auto; flex-wrap:wrap; padding-top:10px; padding-bottom:10px; gap:8px 10px; }
+    .nav-right{ display:contents; }
+    .back{ margin-right:auto; }
+    .level-bar{ order:3; width:100%; }
+    .level-bar .pill{ flex:1; height:32px; }
     .blank{ width: 120px; }
     .sub-a .blank{ width: 100%; max-width: 260px; margin: 4px 0; }
   }
   @media print{
-    nav, .search-box, .theme-toggle, .ex-tools{ display:none; }
+    nav, .search-box, .theme-toggle, .level-bar, .status-group, .ex-tools{ display:none; }
   }
 </style>
 </head>
@@ -260,6 +287,7 @@
     <a class="back" href="index.html?part=idioms">← All lessons</a>
     <div class="nav-right">
       <span id="topic-title-nav" class="mono"></span>
+      <div class="level-bar" id="level-bar" role="group" aria-label="Example sentence CEFR level" title="Example sentence level"></div>
       <button class="random-btn related-btn" id="related-toggle" type="button" aria-pressed="true" title="Show or hide synonyms and opposites">⇄ Synonyms</button>
       <button class="random-btn translate-btn" id="translate-toggle" type="button" aria-pressed="false" title="Show or hide the Uzbek translation of the example sentences">文 Translate</button>
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light and dark mode" type="button">
@@ -297,6 +325,7 @@
 </footer>
 
 <script src="idioms.js"></script>
+<script src="idioms_examples.js"></script>
 <!-- the words of Part 1 and Part 2 and the synonym dictionary: clickable synonyms / opposites (word-info.js), as on the topic pages -->
 <script src="data.js"></script>
 <script src="examples.js"></script>
@@ -305,6 +334,7 @@
 <script src="extra/index.js"></script>
 <script src="word-info.js"></script>
 <script src="tr-loader.js"></script>
+<script src="last-word.js"></script>
 <script src="scroll.js"></script>
 <script>
   const DATA = window.IDIOMS_DATA || {};
@@ -351,49 +381,256 @@
     if(it.ant && it.ant.length) parts.push(`<i class="lbl">Opposites:</i> <b>${words(it.ant)}</b>`);
     return parts.length ? `<span class="entry-forms entry-related">${parts.join(' · ')}</span>` : '';
   }
-  // Uzbek translation of each example (translations/idioms/<lesson>.js: EX = idiom -> [one sentence per example]),
-  // shown while 文 Translate is on
-  let lessonUz = {};
-  function uzHTML(it, j){
-    const uz = ((lessonUz.EX || {})[it.p] || [])[j];
-    return uz ? `<div class="entry-uzex"><div class="uz"><i class="lbl">UZ</i>${esc(uz)}</div></div>` : '';
+  // ----- Persistent storage helpers (same as the topic pages) -----
+  function loadJSON(key, fallback){
+    try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; }
   }
+  function saveJSON(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
+  }
+
+  // ----- CEFR level of the example sentences: A (A1 + A2), B (B1 + B2), C (C1 + C2), any combination -----
+  // Saved in "vocab-level", shared with the topic pages, Today and Random. No group on = the book's examples.
+  const LEVELS = ['A1','A2','B1','B2','C1','C2'];
+  const GROUPS = { A: ['A1','A2'], B: ['B1','B2'], C: ['C1','C2'] };
+  const examples = (window.IDIOMS_EXAMPLES || {})[lessonKey] || {};   // idiom -> [A1, A2, B1, B2, C1, C2]
+  function savedGroups(v){
+    if(!Array.isArray(v)) v = [v];
+    const on = v.filter(x => typeof x === 'string').map(x => LEVELS.includes(x) ? x[0] : x);
+    return Object.keys(GROUPS).filter(g => on.includes(g));
+  }
+  let groups = savedGroups(loadJSON('vocab-level', null));
+  const shownLevels = () => groups.flatMap(g => GROUPS[g]);
+  // The sentences shown for an idiom: [{lv, en, j}] (lv = null: the book's example number j)
+  function examplesFor(it){
+    const set = examples[it.p];
+    if(groups.length && set){
+      const list = shownLevels().map(lv => ({ lv, en: set[LEVELS.indexOf(lv)] })).filter(x => x.en);
+      if(list.length) return list;
+    }
+    return it.ex.map((en, j) => ({ lv: null, en, j }));
+  }
+
+  // Uzbek translations (translations/idioms/<lesson>.js): EX = idiom -> [one per book example], A1 … C2 = idiom -> sentence.
+  // Shown while 文 Translate is on.
+  let lessonUz = {};
+  const uzLine = uz => uz ? `<div class="entry-uzex"><div class="uz"><i class="lbl">UZ</i>${esc(uz)}</div></div>` : '';
+  function exampleHTML(it, q){
+    return examplesFor(it).map((x, i, all) => {
+      if(!x.lv) return `<div class="entry-ex">${hl(x.en, q)}</div>` + uzLine(((lessonUz.EX || {})[it.p] || [])[x.j]);
+      const grp = i > 0 && all[i - 1].lv[0] !== x.lv[0] ? ' ex-grp' : '';   // first sentence of a new group
+      return `<div class="entry-ex has-lv${grp}"><i class="ex-lv">${x.lv}</i><span class="ex-t">${hl(x.en, q)}</span></div>` +
+        uzLine((lessonUz[x.lv] || {})[it.p]);
+    }).join('');
+  }
+
+  // Runs change() without moving what the reader is looking at (the card in the middle of the screen stays in place).
+  let keepPad = 0;
+  function keepPosition(change){
+    const navB = document.querySelector('nav').getBoundingClientRect().bottom;
+    const mid = navB + (window.innerHeight - navB) / 2;
+    const cards = entriesEl.querySelectorAll('.entry');
+    let index = -1, before = 0;
+    for(let i = 0; i < cards.length; i++){
+      const r = cards[i].getBoundingClientRect();
+      if(r.bottom > mid){ index = i; before = r.top; break; }
+    }
+    const endBefore = entriesEl.getBoundingClientRect().bottom;
+    change();
+    if(keepPad){ document.body.style.paddingBottom = ''; keepPad = 0; }
+    const card = index >= 0 ? entriesEl.querySelectorAll('.entry')[index] : null;
+    const target = card ? window.scrollY + card.getBoundingClientRect().top - before
+                        : window.scrollY + entriesEl.getBoundingClientRect().bottom - endBefore;
+    const missing = Math.ceil(target + window.innerHeight - document.documentElement.scrollHeight);
+    if(missing > 0){
+      keepPad = missing;
+      document.body.style.paddingBottom = (parseFloat(getComputedStyle(document.body).paddingBottom) + missing) + 'px';
+    }
+    window.scrollTo(0, target);
+  }
+
+  // A / B / C buttons (a review has no idiom cards: no buttons there)
+  const levelBar = document.getElementById('level-bar');
+  if(L.review) levelBar.style.display = 'none';
+  else Object.keys(GROUPS).forEach(g => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pill level-btn'; b.dataset.level = g; b.textContent = g;
+    b.title = `Show ${GROUPS[g].join(' and ')} example sentences (can be combined with the other buttons; turn all off for the original)`;
+    levelBar.appendChild(b);
+  });
+  function syncLevelButtons(){
+    levelBar.querySelectorAll('.level-btn').forEach(b => {
+      const on = groups.includes(b.dataset.level);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  levelBar.addEventListener('click', e => {
+    const b = e.target.closest('.level-btn');
+    if(!b) return;
+    const g = b.dataset.level;
+    groups = Object.keys(GROUPS).filter(x => x === g ? !groups.includes(x) : groups.includes(x));
+    saveJSON('vocab-level', groups);
+    syncLevelButtons();
+    keepPosition(render);
+  });
+  syncLevelButtons();
+
+  // ----- Learning status, Today and Last word: the same settings ("vocab-status", "vocab-today", "vocab-last") as Part 1 / Part 2.
+  // An idiom's id: "id:<lesson>|<idiom>", e.g. "id:28|to let up".
+  const STATUSES = [
+    { key: 'memorized', label: 'Memorized' },
+    { key: 'weak',      label: 'Weak' },
+    { key: 'learn',     label: 'Need to Learn' }
+  ];
+  const statusMap = loadJSON('vocab-status', {});
+  const statusId = it => `id:${lessonKey}|${it.p}`;
+  function applyStatus(div, status){
+    STATUSES.forEach(s => div.classList.toggle(`is-${s.key}`, s.key === status));
+    div.querySelectorAll('.status-btn').forEach(b => {
+      const on = b.dataset.status === status;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  entriesEl.addEventListener('click', e => {
+    const b = e.target.closest('.status-btn');
+    if(!b) return;
+    const div = b.closest('.entry'), id = div.dataset.id;
+    const next = statusMap[id] === b.dataset.status ? null : b.dataset.status;
+    if(next) statusMap[id] = next; else delete statusMap[id];
+    saveJSON('vocab-status', statusMap);
+    applyStatus(div, next);
+  });
+
+  let todayList = loadJSON('vocab-today', []);
+  if(!Array.isArray(todayList)) todayList = [];
+  function applyToday(div){
+    const on = todayList.includes(div.dataset.id), b = div.querySelector('.today-btn');
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.textContent = on ? '★ Today' : '☆ Today';
+  }
+  entriesEl.addEventListener('click', e => {
+    const b = e.target.closest('.today-btn');
+    if(!b) return;
+    const div = b.closest('.entry'), id = div.dataset.id;
+    todayList = loadJSON('vocab-today', []);            // may have changed in another tab
+    if(!Array.isArray(todayList)) todayList = [];
+    todayList = todayList.includes(id) ? todayList.filter(x => x !== id) : todayList.concat(id);
+    saveJSON('vocab-today', todayList);
+    applyToday(div);
+  });
+  function refreshToday(){
+    todayList = loadJSON('vocab-today', []);
+    if(!Array.isArray(todayList)) todayList = [];
+    entriesEl.querySelectorAll('.entry').forEach(applyToday);
+  }
+  window.addEventListener('pageshow', refreshToday);
+  window.addEventListener('storage', e => { if(e.key === 'vocab-today') refreshToday(); });
+
+  let lastId = (window.VocabLast && window.VocabLast.get()) ? window.VocabLast.get().id : null;
+  const LAST_TITLE = 'Your Last word (opened by the Last word button on the main page)';
+  function applyLast(div){
+    const on = div.dataset.id === lastId, b = div.querySelector('.last-btn');
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const top = div.querySelector('.entry-top');
+    let mark = top.querySelector('.entry-last');
+    if(on && !mark){
+      mark = document.createElement('span');
+      mark.className = 'entry-last'; mark.title = LAST_TITLE; mark.textContent = '⤓ Last word';
+      (top.querySelector('.entry-ipa') || top.querySelector('.entry-pos:last-of-type')).after(mark);
+    } else if(!on && mark) mark.remove();
+  }
+  function refreshLast(){
+    const X = window.VocabLast && window.VocabLast.get();
+    lastId = X ? X.id : null;
+    entriesEl.querySelectorAll('.entry').forEach(applyLast);
+  }
+  entriesEl.addEventListener('click', e => {
+    const b = e.target.closest('.last-btn');
+    if(!b || !window.VocabLast) return;
+    const id = b.closest('.entry').dataset.id, current = window.VocabLast.get();
+    window.VocabLast.set(current && current.id === id ? null : id);   // click the marked idiom again to remove the mark
+    keepPosition(refreshLast);
+  });
+  window.addEventListener('pageshow', refreshLast);
+  window.addEventListener('storage', e => { if(e.key === 'vocab-last') refreshLast(); });
+
+  // ----- Dictionary: Oxford Learner's Dictionaries (searched without "to", placeholders and alternatives) -----
+  const oxfordQuery = p => String(p).split('/')[0].replace(/\([^)]*\)/g, ' ').replace(/^\s*to\s+/i, '').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+  const oxfordUrl = p => `https://www.oxfordlearnersdictionaries.com/search/english/?q=${encodeURIComponent(oxfordQuery(p))}`;
+
+  let targetId = params.get('word') ? `id:${lessonKey}|${params.get('word')}` : null;
 
   // ----- Idiom cards (same design as the word cards of a topic) -----
   function render(){
     const q = searchEl.value.trim().toLowerCase();
     const shown = L.items.map((it, i) => ({ it, i }))
-      .filter(({ it }) => !q || [it.p, it.def, it.tr, it.also, it.note, ...it.ex].join('\n').toLowerCase().includes(q));
+      .filter(({ it }) => !q || [it.p, it.def, it.tr, it.also, it.note, ...examplesFor(it).map(x => x.en)].join('\n').toLowerCase().includes(q));
     entriesEl.innerHTML = shown.map(({ it, i }) => `
-      <article class="entry">
+      <article class="entry" data-id="${esc(statusId(it))}">
         <span class="entry-no">${String(i + 1).padStart(2, '0')}</span>
         <div class="entry-top">
           <span class="entry-word">${hl(it.p, q)}</span>
           <span class="entry-pos">idiom</span>
           ${it.s ? `<span class="entry-pos sep" title="${SEP_TITLE}">S</span>` : ''}
           ${it.ipa ? `<span class="entry-ipa">${esc(it.ipa)}</span>` : ''}
+          ${statusId(it) === lastId ? `<span class="entry-last" title="${LAST_TITLE}">⤓ Last word</span>` : ''}
           ${relatedHTML(it)}
         </div>
         <div class="entry-def">${sTag(hl(it.def, q))}</div>
         ${it.tr ? `<div class="entry-tr">${hl(it.tr, q)}</div>` : ''}
         ${it.also ? `<div class="entry-also"><i class="lbl">ALSO</i><b>${sTag(hl(it.also, q))}</b></div>` : ''}
         ${it.note ? `<div class="entry-note"><i class="lbl">NOTE</i>${sTag(hl(it.note, q))}</div>` : ''}
-        ${it.ex.map((x, j) => `<div class="entry-ex">${hl(x, q)}</div>` + uzHTML(it, j)).join('')}
+        ${exampleHTML(it, q)}
+        <div class="entry-actions">
+          <div class="status-group" role="group" aria-label="Learning status">
+            ${STATUSES.map(s => `<button type="button" class="pill status-btn" data-status="${s.key}">${s.label}</button>`).join('')}
+            <button type="button" class="pill today-btn" aria-pressed="false" title="Add this idiom to today's review list (shown on the main page)">☆ Today</button>
+            <button type="button" class="pill last-btn" aria-pressed="false" title="Mark this idiom as your Last word (the Last word button on the main page opens it)">⤓ Last word</button>
+          </div>
+          <a class="dict-link" href="${oxfordUrl(it.p)}" target="_blank" rel="noopener">Oxford ↗</a>
+        </div>
       </article>`).join('');
-    countEl.textContent = q ? `${shown.length} of ${L.items.length} idioms` : `${L.items.length} idioms`;
+    entriesEl.querySelectorAll('.entry').forEach(div => {
+      applyStatus(div, statusMap[div.dataset.id] || null);
+      applyToday(div); applyLast(div);
+      if(div.dataset.id === targetId) div.classList.add('is-target');
+    });
+    countEl.textContent = (q ? `${shown.length} of ${L.items.length} idioms` : `${L.items.length} idioms`) + (groups.length ? ` · ${shownLevels().join(' + ')} examples` : '');
     noResultsEl.style.display = shown.length || L.review ? 'none' : '';
   }
   searchEl.addEventListener('input', render);
-  if(window.loadTopicTranslations && !L.review){
-    window.loadTopicTranslations('idioms', lessonKey).then(d => { lessonUz = d; render(); });
-  }
   searchEl.addEventListener('keydown', ev => { if(ev.key === 'Escape'){ searchEl.value = ''; render(); } });
   document.addEventListener('keydown', ev => {
     if(ev.key === '/' && !L.review && document.activeElement !== searchEl && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
       ev.preventDefault(); searchEl.focus();
     }
   });
+  if(!L.review) searchEl.value = params.get('q') || '';   // opened from the Today list: idioms.html?lesson=NN&q=<idiom>
   render();
+  if(window.loadTopicTranslations && !L.review){
+    window.loadTopicTranslations('idioms', lessonKey).then(d => { lessonUz = d; keepPosition(render); });
+  }
+
+  // Opened with ?word=<idiom> (the main page's Last word button): scroll to that idiom and flash it.
+  if(targetId){
+    const wanted = targetId;
+    let userMoved = false;
+    const stop = () => { userMoved = true; };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(ev => window.addEventListener(ev, stop, { once: true, passive: true }));
+    const centre = () => {
+      if(userMoved) return;
+      const el = [...entriesEl.querySelectorAll('.entry')].find(e => e.dataset.id === wanted);
+      if(el && el.scrollIntoView) el.scrollIntoView({ block: 'center' });
+    };
+    centre();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(centre);
+    window.addEventListener('load', () => { centre(); setTimeout(centre, 300); });
+    setTimeout(() => { targetId = null; }, 2500);
+  }
 
   // ----- Exercises: choice (a/b/c), fill (blanks), match (letters), tf (true/false), sub (idiom for the underlined words), oral -----
   // The answers are not in the book text; they were worked out (see idioms.js).
