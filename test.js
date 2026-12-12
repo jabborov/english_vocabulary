@@ -1494,5 +1494,199 @@ async function load(url, setup){
       assert.ok(md.split('\n').some(l => l.startsWith(line)), 'README feature line ' + line);
   }
 
+  // ---- Idioms: a tab next to Part 2 lists the lessons as topic-style cards; idioms.html?lesson=NN is the lesson page ----
+  {
+    store['vocab-part'] = '2'; delete store['vocab-done'];
+    w = await load('index.html');
+    let d = w.document;
+    const I = w.IDIOMS_DATA, LK = Object.keys(I);
+    assert.deepStrictEqual(LK, LK.map((_, i) => String(i + 1).padStart(2, '0')), 'lessons numbered 01, 02, …');
+    assert.ok(LK.length >= 2);
+    // data: every idiom has its text, meaning and examples; the pasted text is kept
+    for (const k of LK) {
+      assert.strictEqual(I[k].title, 'Lesson ' + Number(k));
+      assert.ok(I[k].items.length > 0, k);
+      for (const it of I[k].items) {
+        assert.ok(it.p && it.def && Array.isArray(it.ex) && it.ex.length >= 2, k + ' ' + it.p);
+        assert.ok(!('s' in it) || it.s === true, k + ' ' + it.p + ': s is true or absent');
+      }
+    }
+    const L1 = I['01'], L2 = I['02'];
+    assert.deepStrictEqual(L1.items.map(x => x.p), ['to get in/to get on', 'to get out of/to get off', 'to put on', 'to take off', 'to call up',
+      'to turn on', 'to turn off', 'right away', 'to pick up', 'sooner or later', 'to get up', 'at first']);
+    assert.deepStrictEqual(L2.items.map(x => x.p), ['to dress up', 'at last', 'as usual', 'to find out', 'to look at', 'to look for',
+      'all right', 'all along', 'little by little', 'to tire out', 'to call on', 'never mind']);
+    assert.deepStrictEqual(L1.items.filter(x => x.s).map(x => x.p), ['to put on', 'to take off', 'to call up', 'to turn on', 'to turn off', 'to pick up']);
+    assert.deepStrictEqual(L2.items.filter(x => x.s).map(x => x.p), ['to find out', 'to tire out']);
+    const by = (L, p) => L.items.find(x => x.p === p);
+    assert.strictEqual(by(L1, 'to call up').also, 'to give someone a call');
+    assert.strictEqual(by(L1, 'to turn off').also, 'to switch off, to shut off');
+    assert.strictEqual(by(L2, 'to call on').also, 'to drop in on');
+    assert.strictEqual(by(L1, 'to get out of/to get off').note, 'To get out of is used for cars, to get off is used for all other forms of transportation.');   // "get of" typo fixed
+    assert.strictEqual(by(L1, 'to get up').note, 'For the last definition a noun phrase must separate the verb and particle.');   // kept as given
+    assert.ok(by(L1, 'to call up').ex.includes("I forgot to call up Mr. Jones yesterday I'd better call him now."));                 // kept as given
+    assert.ok(by(L2, 'never mind').ex.includes('When he spilled his drink on my coat, I said, "Never mind. It needs to be cleaned anyway."'));
+    assert.strictEqual(L1.items.concat(L2.items).reduce((n, x) => n + x.ex.length, 0), 51);
+    // exercises: Lesson 1 has A (10 questions, 3 options each) and B (7 blanks); Lesson 2 has none
+    const XA = L1.exercises.a, XB = L1.exercises.b;
+    assert.strictEqual(XA.items.length, 10);
+    for (const q of XA.items) {
+      assert.strictEqual(q.opts.length, 3, q.q);
+      assert.ok(q.ans >= 0 && q.ans < 3, q.q);
+      for (const h of q.hl) assert.ok(q.q.includes(h), 'italic words are in the sentence: ' + h);
+    }
+    assert.deepStrictEqual(XA.items.map(q => 'abc'[q.ans]).join(''), 'bcbabcacbc');
+    assert.strictEqual(XB.paras.join(' ').split('___').length - 1, XB.ans.length);
+    assert.deepStrictEqual(XB.ans, ['turns off', 'right away', 'gets up', 'sooner or later', 'turns on', 'takes off', 'puts on']);
+    assert.ok(!L2.exercises);
+
+    // main page: Idioms button right after Part 2, a tab like Part 1 / Part 2 (remembered)
+    const ib = d.querySelector('.part-btn[data-part="idioms"]');
+    assert.ok(ib && ib.tagName === 'BUTTON' && ib.textContent === 'Idioms');
+    assert.strictEqual(ib.previousElementSibling.dataset.part, '2');
+    ib.click();
+    assert.strictEqual(ib.getAttribute('aria-pressed'), 'true');
+    assert.ok(ib.classList.contains('active'));
+    assert.ok(!d.querySelector('.part-btn[data-part="2"]').classList.contains('active'));
+    assert.strictEqual(store['vocab-part'], 'idioms');
+    let cards = [...d.querySelectorAll('.topic-card')];
+    assert.deepStrictEqual(cards.map(a => a.getAttribute('href')), LK.map(k => `idioms.html?lesson=${k}`));
+    cards.forEach((c, i) => {
+      const L = I[LK[i]];
+      assert.strictEqual(c.querySelector('.topic-number').textContent, LK[i]);
+      assert.strictEqual(c.querySelector('h2').textContent, L.title);
+      assert.strictEqual(c.querySelector('.topic-count').textContent, `${L.items.length} idioms${L.exercises ? ' · exercises' : ''}`);
+      assert.strictEqual(c.querySelector('p').textContent, L.items.map(x => x.p).join(' · '));
+      assert.strictEqual(c.querySelector('.topic-open').textContent, 'Open lesson →');
+    });
+    // completed star works for lessons too, separately from the parts
+    cards[0].querySelector('.topic-star').click();
+    assert.deepStrictEqual(JSON.parse(store['vocab-done']), ['idioms:01']);
+    assert.ok(cards[0].classList.contains('done'));
+    w = await load('index.html'); d = w.document;                    // tab and star remembered
+    assert.strictEqual(d.querySelector('.part-btn[data-part="idioms"]').getAttribute('aria-pressed'), 'true');
+    assert.strictEqual(d.querySelectorAll('.topic-card').length, LK.length);
+    assert.ok(d.querySelector('.topic-card').classList.contains('done'));
+    // the main search still finds only Part 1 / Part 2 words (an idiom-only text finds nothing)
+    const gs = d.getElementById('global-search');
+    gs.value = 'to give someone a call'; gs.dispatchEvent(new w.Event('input'));
+    assert.strictEqual(d.querySelector('#search-results .search-empty').textContent, 'No words match your search.');
+    gs.value = ''; gs.dispatchEvent(new w.Event('input'));
+    d.querySelector('.part-btn[data-part="2"]').click();
+    assert.strictEqual(d.querySelectorAll('.topic-card').length, 120);
+    assert.ok(!d.querySelector('.topic-card').classList.contains('done'), 'Part 2 0001 not completed by the lesson star');
+    w = await load('index.html?part=idioms');                         // ?part=idioms opens the tab (the lesson page's back link)
+    assert.strictEqual(w.document.querySelectorAll('.topic-card').length, LK.length);
+    delete store['vocab-done']; store['vocab-part'] = '2';
+
+    // lesson pages: topic-page design, one card per idiom
+    for (const k of LK) {
+      const L = I[k], lw = await load(`idioms.html?lesson=${k}`), D = lw.document;
+      assert.strictEqual(D.title, `Idioms · ${L.title} — English Vocabulary`);
+      assert.strictEqual(D.getElementById('topic-number').textContent, `Idioms · ${k}`);
+      assert.strictEqual(D.getElementById('topic-title').textContent, L.title);
+      assert.strictEqual(D.getElementById('topic-title-nav').textContent, `Idioms · ${k} · ${L.title}`);
+      assert.strictEqual(D.querySelector('nav .back').getAttribute('href'), 'index.html?part=idioms');
+      assert.strictEqual(D.getElementById('count').textContent, `${L.items.length} idioms`);
+      const es = [...D.querySelectorAll('#entries .entry')];
+      assert.strictEqual(es.length, L.items.length);
+      es.forEach((e, i) => {
+        const it = L.items[i];
+        assert.strictEqual(e.querySelector('.entry-no').textContent, String(i + 1).padStart(2, '0'));
+        assert.strictEqual(e.querySelector('.entry-word').textContent, it.p);
+        assert.deepStrictEqual([...e.querySelectorAll('.entry-pos')].map(x => x.textContent), it.s ? ['idiom', 'S'] : ['idiom']);
+        assert.strictEqual(e.querySelector('.entry-def').textContent, it.def);
+        assert.strictEqual(e.querySelector('.entry-also') ? e.querySelector('.entry-also').textContent : null, it.also ? 'ALSO' + it.also : null);
+        assert.strictEqual(e.querySelector('.entry-note') ? e.querySelector('.entry-note').textContent : null, it.note ? 'NOTE' + it.note : null);
+        assert.deepStrictEqual(exTexts(e), it.ex);
+      });
+      // search inside the lesson: idiom, meaning, also, note and examples; highlighted
+      const s = D.getElementById('search');
+      const want = q => L.items.filter(x => [x.p, x.def, x.also, x.note, ...x.ex].join('\n').toLowerCase().includes(q)).map(x => x.p);
+      for (const q of ['to', 'up', 'once', 'transportation', 'the']) {
+        s.value = q.toUpperCase(); s.dispatchEvent(new lw.Event('input'));
+        const got = [...D.querySelectorAll('#entries .entry-word')].map(x => x.textContent);
+        assert.deepStrictEqual(got, want(q), k + ' search ' + q);
+        assert.strictEqual(D.getElementById('count').textContent, `${got.length} of ${L.items.length} idioms`);
+        assert.strictEqual(D.getElementById('no-results').style.display, got.length ? 'none' : '');
+        D.querySelectorAll('#entries mark').forEach(m => assert.strictEqual(m.textContent.toLowerCase(), q));
+      }
+      s.value = 'zzzz'; s.dispatchEvent(new lw.Event('input'));
+      assert.strictEqual(D.querySelectorAll('#entries .entry').length, 0);
+      assert.strictEqual(D.getElementById('no-results').style.display, '');
+      s.dispatchEvent(new lw.KeyboardEvent('keydown', { key: 'Escape' }));
+      assert.strictEqual(D.querySelectorAll('#entries .entry').length, L.items.length);
+      // previous / next lesson links
+      const i = LK.indexOf(k);
+      assert.deepStrictEqual([...D.querySelectorAll('#lesson-nav a')].map(a => a.getAttribute('href')),
+        [LK[i - 1], LK[i + 1]].filter(Boolean).map(x => `idioms.html?lesson=${x}`));
+      assert.strictEqual(D.getElementById('exercises').hidden, !L.exercises);
+    }
+    // unknown lesson -> the first one
+    w = await load('idioms.html?lesson=99');
+    assert.strictEqual(w.document.getElementById('topic-title').textContent, I[LK[0]].title);
+
+    // Lesson 1 exercises
+    w = await load('idioms.html?lesson=01'); d = w.document;
+    assert.strictEqual(d.querySelector('#ex-a h3').textContent, XA.title);
+    const qs = [...d.querySelectorAll('#ex-a .ex-q')];
+    assert.strictEqual(qs.length, 10);
+    qs.forEach((box, n) => {
+      const q = XA.items[n];
+      assert.strictEqual(box.querySelector('.q').textContent, (n + 1) + '.' + q.q);
+      assert.deepStrictEqual([...box.querySelectorAll('.q em')].map(x => x.textContent), q.hl);
+      assert.deepStrictEqual([...box.querySelectorAll('.opt')].map(x => x.textContent), q.opts.map((o, i) => 'abc'[i] + '.' + o));
+    });
+    // right answer: green; wrong: red + the right one green; a second click changes nothing
+    qs[0].querySelectorAll('.opt')[XA.items[0].ans].click();
+    assert.deepStrictEqual([...qs[0].querySelectorAll('.opt')].map(o => o.className.replace('pill opt', '').trim()),
+      [0, 1, 2].map(i => i === XA.items[0].ans ? 'right' : ''));
+    const wrong = (XA.items[1].ans + 1) % 3;
+    qs[1].querySelectorAll('.opt')[wrong].click();
+    assert.ok(qs[1].querySelectorAll('.opt')[wrong].classList.contains('wrong'));
+    assert.ok(qs[1].querySelectorAll('.opt')[XA.items[1].ans].classList.contains('right'));
+    qs[1].querySelectorAll('.opt')[XA.items[1].ans].click();
+    assert.strictEqual(d.getElementById('a-score').textContent, '1 / 2 correct');
+    qs.slice(2).forEach((box, n) => box.querySelectorAll('.opt')[XA.items[n + 2].ans].click());
+    assert.strictEqual(d.getElementById('a-score').textContent, '9 / 10 correct · all answered');
+    d.getElementById('a-reset').click();
+    assert.strictEqual(d.querySelectorAll('#ex-a .right, #ex-a .wrong, #ex-a .done').length, 0);
+    assert.strictEqual(d.getElementById('a-score').textContent, '');
+    // B: 7 numbered blanks; Check ignores case and extra spaces; Show answers; Reset
+    assert.strictEqual(d.querySelector('#ex-b h3').textContent, XB.title);
+    const bl = [...d.querySelectorAll('#ex-b .blank')];
+    assert.strictEqual(bl.length, 7);
+    assert.deepStrictEqual([...d.querySelectorAll('#ex-b .blank-n')].map(x => x.textContent), ['1', '2', '3', '4', '5', '6', '7']);
+    assert.strictEqual(d.querySelectorAll('#ex-b .ex-para').length, 2);
+    assert.strictEqual(d.querySelectorAll('#ex-b .ex-para')[0].textContent.replace(/\d/g, ''), XB.paras[0].replace(/___/g, '').replace(/\d/g, ''));
+    XB.ans.forEach((a, i) => bl[i].value = i === 3 ? 'at first' : i === 1 ? '  RIGHT   away ' : a);
+    d.getElementById('b-check').click();
+    assert.strictEqual(d.getElementById('b-score').textContent, '6 / 7 correct');
+    assert.deepStrictEqual(bl.map(x => x.className.replace('blank', '').trim()), ['right', 'right', 'right', 'wrong', 'right', 'right', 'right']);
+    const key = d.getElementById('b-key');
+    assert.ok(key.hidden);
+    d.getElementById('b-show').click();
+    assert.ok(!key.hidden);
+    assert.strictEqual(key.textContent, XB.ans.map((a, i) => `${i + 1}. ${a}`).join(' · '));
+    d.getElementById('b-show').click();
+    assert.ok(key.hidden);
+    d.getElementById('b-reset').click();
+    assert.ok(bl.every(x => x.value === '' && x.className === 'blank'));
+    assert.strictEqual(d.getElementById('b-score').textContent, '');
+
+    // README (Node only): the Idioms line, the counts and the two files
+    if (typeof require === 'function') {
+      const md = require('fs').readFileSync(path.join(__dirname, 'README.md'), 'utf8');
+      const nI = LK.reduce((n, k) => n + I[k].items.length, 0), nE = LK.reduce((n, k) => n + I[k].items.reduce((m, x) => m + x.ex.length, 0), 0);
+      const withEx = LK.filter(k => I[k].exercises).map(k => I[k].title);
+      assert.ok(md.includes(`**Idioms:** ${LK.length} lessons, ${nI} idioms, ${nE} example sentences; ${withEx.join(', ')} has exercises A and B.`), 'README Idioms counts');
+      assert.ok(md.split('\n').some(l => l.startsWith('- 💬 **Idioms:** the **Idioms** button next to **Part 2**')), 'README Idioms feature line');
+      for (const part of ['**Open lesson →**', '**ALSO**', '**NOTE**', '**Check**', '**Show answers**', '**← All lessons**'])
+        assert.ok(md.includes(part), 'README Idioms: ' + part);
+      assert.ok(md.includes('├── idioms.html            # Idiom lesson page'));
+      assert.ok(md.includes('├── idioms.js              # Idiom lessons'));
+    }
+  }
+
   console.log('ALL TESTS PASSED');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

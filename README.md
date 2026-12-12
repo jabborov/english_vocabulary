@@ -22,7 +22,7 @@ For each word you get:
 
 - 🗂️ **Two parts:** topics are split into Part 1 and Part 2.
 - 🔍 **Search:** the search box on the main page finds any word, Uzbek translation or meaning in **both Part 1 and Part 2**, whichever part is open. Each result shows its part and topic (e.g. `Part 1 · 0001 · Blood Doping`) and opens that topic in the right part. Results from the open part come first; a word that is in both parts is listed under each. Press **/** to jump to the search box, **Enter** to open the first result and **Esc** to clear.
-- 💬 **Idioms:** the **Idioms** button next to **Part 2** on the main page opens the Idioms page. Idioms are grouped by lesson (**Lesson 1**, …); each one has its meaning, other forms (*also:*), a usage note when there is one, and example sentences. Separable idioms are marked **S**: the object can go between the verb and the particle (*put on your coat* / *put your coat on*). The search box on the Idioms page searches the idioms, meanings, notes and examples of every lesson. **← All topics** goes back to the main page.
+- 💬 **Idioms:** the **Idioms** button next to **Part 2** on the main page lists the idiom lessons as cards, like the topics of Part 1 and Part 2 (number, title, idiom count, the lesson's idioms and a ☆ star to mark the lesson completed). **Open lesson →** opens the lesson page, which has the same design as a topic page: each idiom is a card with its meaning, other forms (**ALSO**), a usage note (**NOTE**) and example sentences. Separable idioms are marked **S**: the object can go between the verb and the particle (*put on your coat* / *put your coat on*). The search box searches the lesson's idioms, meanings, notes and examples. Lessons with exercises end with them: **A** (choose the answer; right answers turn green, wrong ones red) and **B** (fill in the blanks, with **Check** and **Show answers**). **← All lessons** goes back to the lesson list; links at the bottom open the previous and next lesson.
 - 🔤 **Transcription:** British IPA for every word.
 - 🔁 **Irregular verbs:** past simple and past participle forms (e.g. *go → went → gone*).
 - 🔄 **Synonyms and opposites:** shown for adjectives, nouns, verbs, adverbs, determiners and pronouns (e.g. *cheap → expensive*, *success → failure*, *increase → decrease*, *quickly → slowly*, *many → few*). Turn them on or off with the **⇄ Synonyms** button.
@@ -48,16 +48,17 @@ For each word you get:
 
 Example sentences = the A1–C2 sentences (six per word). Every word also has its original example sentence, and all sentences have Uzbek translations.
 
-**Idioms:** 1 lesson, 12 idioms, 26 example sentences.
+**Idioms:** 2 lessons, 24 idioms, 51 example sentences; Lesson 1 has exercises A and B.
 
 ## Project structure
 
 ```
 english_vocabulary/
 ├── index.html             # Home page: topic list, search (Part 1 + Part 2), Part 1/2 and Random buttons
+│                          #   (the Idioms button lists the idiom lessons)
 ├── topic.html             # Topic page: all words of one topic
-├── idioms.html            # Idioms page: idioms by lesson, search in all lessons
-├── idioms.js              # Idioms: meaning, other forms, usage note, separable (S), examples
+├── idioms.html            # Idiom lesson page: idiom cards, search, exercises
+├── idioms.js              # Idiom lessons: meaning, other forms, usage note, separable (S), examples, exercises
 ├── data_part1.js          # Part 1 words: meaning, IPA, Uzbek translation, example
 ├── examples_part1.js      # Part 1 example sentences (A1–C2)
 ├── data.js                # Part 2 words: meaning, IPA, Uzbek translation, example
