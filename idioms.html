@@ -206,6 +206,25 @@
   .ex-key{ font-size: 13.5px; color: var(--muted); margin-top: 10px; }
   .ex-key b{ color: var(--ok); font-weight: 500; }
 
+  .s-tag{ font-family:'JetBrains Mono',monospace; font-size: 10.5px; color: var(--accent); border: 1px solid var(--accent-dim);
+    border-radius: 3px; padding: 0 4px; margin: 0 1px; vertical-align: 1px; cursor: help; }
+  .opt-ls{ font-size: 11px; color: var(--muted); }
+  .exercises.is-review{ margin-top: 0; padding-top: 0; border-top: none; }
+  .ex-line .who{ font-family:'Space Grotesk',sans-serif; font-weight: 600; color: var(--accent); margin-right: 4px; }
+  .ex-line{ margin-bottom: 4px; }
+  .ex-item .n{ font-family:'JetBrains Mono',monospace; font-size: 12.5px; color: var(--accent); margin-right: 8px; }
+  .ex-list{ display:flex; flex-wrap:wrap; gap: 6px; margin-bottom: 14px; }
+  .ex-list .pill{ cursor: default; color: var(--text); }
+  .ex-list .pill:hover{ border-color: var(--line); }
+  .match{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; margin-bottom: 8px; }
+  .match ol{ padding-left: 22px; font-size: 14.5px; }
+  .match li{ margin-bottom: 6px; }
+  .match-left li::marker, .match-right li::marker{ color: var(--accent); font-family:'JetBrains Mono',monospace; font-size: 12.5px; }
+  .m-sel{ background: var(--bg-alt); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 1px 4px;
+    font-family:'JetBrains Mono',monospace; font-size: 12.5px; margin-right: 8px; }
+  .m-sel.right{ border-color: var(--ok); color: var(--ok); }
+  .m-sel.wrong{ border-color: var(--weak); color: var(--weak); }
+  @media (max-width: 600px){ .match{ grid-template-columns: 1fr; } }
   .lesson-nav{ display:flex; justify-content:space-between; gap: 12px; margin-top: 36px; }
   .lesson-nav a{ font-family:'JetBrains Mono',monospace; font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
   .lesson-nav a:hover{ color: var(--accent); border-color: var(--accent); }
@@ -269,23 +288,27 @@
 <script src="scroll.js"></script>
 <script>
   const DATA = window.IDIOMS_DATA || {};
-  const keys = Object.keys(DATA);
+  const INFO = window.IDIOMS_INFO || {};
+  // keys "10"…"13" would come before "01" in Object.keys: sort them (01 … 13, then R01 = review)
+  const keys = Object.keys(DATA).sort();
   const params = new URLSearchParams(window.location.search);
   const lessonKey = DATA[params.get('lesson')] ? params.get('lesson') : keys[0];
   const L = DATA[lessonKey];
+  const book = [INFO.book, INFO.level].filter(Boolean).join(' · ');
 
   document.title = `Idioms · ${L.title} — English Vocabulary`;
-  document.getElementById('topic-number').textContent = `Idioms · ${lessonKey}`;
+  document.getElementById('topic-number').textContent = `Idioms · ${L.review ? 'Review' : lessonKey}${book ? ' · ' + book : ''}`;
   document.getElementById('topic-title').textContent = L.title;
   document.getElementById('topic-title-nav').textContent = `Idioms · ${lessonKey} · ${L.title}`;
-  document.getElementById('topic-desc').textContent =
-    `${L.items.length} idioms with their meaning, usage notes and example sentences${L.exercises ? ', followed by exercises' : ''}. ` +
-    'S = separable: the object can go between the verb and the particle.';
+  document.getElementById('topic-desc').textContent = L.review
+    ? `${L.exercises.length} exercises on the idioms of the lessons above.`
+    : `${L.items.length} idioms with their meaning, usage notes and example sentences${L.exercises && L.exercises.length ? ', followed by exercises' : ''}. ` + (INFO.sep || '');
 
   const entriesEl = document.getElementById('entries');
   const countEl = document.getElementById('count');
   const noResultsEl = document.getElementById('no-results');
   const searchEl = document.getElementById('search');
+  if(L.review){ searchEl.closest('.search-box').style.display = 'none'; countEl.style.display = 'none'; }   // a review has no idiom list
 
   function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
   function hl(text, q){
@@ -295,6 +318,9 @@
     while((j = low.indexOf(q, i)) >= 0){ out += esc(s.slice(i, j)) + '<mark>' + esc(s.slice(j, j + q.length)) + '</mark>'; i = j + q.length; }
     return out + esc(s.slice(i));
   }
+  // "(S)" inside a meaning or other form: that one is separable -> small S tag
+  const sTag = html => html.replace(/\(S\)/g, '<span class="s-tag" title="Separable">S</span>');
+  const SEP_TITLE = 'Separable: the object can go between the verb and the particle';
 
   // ----- Idiom cards (same design as the word cards of a topic) -----
   function render(){
@@ -307,99 +333,132 @@
         <div class="entry-top">
           <span class="entry-word">${hl(it.p, q)}</span>
           <span class="entry-pos">idiom</span>
-          ${it.s ? '<span class="entry-pos sep" title="Separable: the object can go between the verb and the particle">S</span>' : ''}
+          ${it.s ? `<span class="entry-pos sep" title="${SEP_TITLE}">S</span>` : ''}
         </div>
-        <div class="entry-def">${hl(it.def, q)}</div>
-        ${it.also ? `<div class="entry-also"><i class="lbl">ALSO</i><b>${hl(it.also, q)}</b></div>` : ''}
-        ${it.note ? `<div class="entry-note"><i class="lbl">NOTE</i>${hl(it.note, q)}</div>` : ''}
+        <div class="entry-def">${sTag(hl(it.def, q))}</div>
+        ${it.also ? `<div class="entry-also"><i class="lbl">ALSO</i><b>${sTag(hl(it.also, q))}</b></div>` : ''}
+        ${it.note ? `<div class="entry-note"><i class="lbl">NOTE</i>${sTag(hl(it.note, q))}</div>` : ''}
         ${it.ex.map(x => `<div class="entry-ex">${hl(x, q)}</div>`).join('')}
       </article>`).join('');
     countEl.textContent = q ? `${shown.length} of ${L.items.length} idioms` : `${L.items.length} idioms`;
-    noResultsEl.style.display = shown.length ? 'none' : '';
+    noResultsEl.style.display = shown.length || L.review ? 'none' : '';
   }
   searchEl.addEventListener('input', render);
   searchEl.addEventListener('keydown', ev => { if(ev.key === 'Escape'){ searchEl.value = ''; render(); } });
   document.addEventListener('keydown', ev => {
-    if(ev.key === '/' && document.activeElement !== searchEl && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)){
+    if(ev.key === '/' && !L.review && document.activeElement !== searchEl && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){
       ev.preventDefault(); searchEl.focus();
     }
   });
   render();
 
-  // ----- Exercises -----
+  // ----- Exercises: choice (a/b/c), fill (blanks), match (letters), tf (true/false) -----
+  // The answers are not in the book text; they were worked out (see idioms.js).
   const exEl = document.getElementById('exercises');
-  const X = L.exercises;
-  if(X){
-    exEl.hidden = false;
-    let html = '<h2>Exercises</h2><p class="ex-sub">Choose or type your answers, then check them.</p>';
-    if(X.a){
-      html += `<div class="ex-block" id="ex-a"><h3>${esc(X.a.title)}</h3>` + X.a.items.map((it, n) => {
-        // italicized words of the sentence
-        let q = esc(it.q);
-        (it.hl || []).forEach(h => { q = q.replace(esc(h), `<em>${esc(h)}</em>`); });
-        return `<div class="ex-q" data-n="${n}"><div class="q"><span class="n">${n + 1}.</span>${q}</div>
-          <div class="opts">${it.opts.map((o, k) => `<button type="button" class="pill opt" data-k="${k}"><span class="l">${'abc'[k]}.</span>${esc(o)}</button>`).join('')}</div></div>`;
-      }).join('') + '<div class="ex-tools"><button type="button" class="pill" id="a-reset">Reset</button><span class="ex-score" id="a-score"></span></div></div>';
-    }
-    if(X.b){
-      let b = 0;
-      html += `<div class="ex-block" id="ex-b"><h3>${esc(X.b.title)}</h3>` + X.b.paras.map(p =>
-        `<p class="ex-para">${p.split('___').map((part, i) => i === 0 ? esc(part) :
-          `<span class="blank-w"><span class="blank-n">${b + 1}</span><input class="blank" type="text" autocomplete="off" spellcheck="false" data-b="${b}" aria-label="Blank ${++b}"></span>${esc(part)}`).join('')}</p>`).join('') +
-        `<div class="ex-tools"><button type="button" class="pill" id="b-check">Check</button><button type="button" class="pill" id="b-show">Show answers</button><button type="button" class="pill" id="b-reset">Reset</button><span class="ex-score" id="b-score"></span></div>
-        <div class="ex-key" id="b-key" hidden></div></div>`;
-    }
-    exEl.innerHTML = html;
-
-    // A: click an answer; right = green, wrong = red and the right one is shown
-    const aScore = document.getElementById('a-score');
-    function scoreA(){
-      const done = exEl.querySelectorAll('#ex-a .ex-q.done');
-      const right = [...done].filter(d => d.dataset.ok === '1').length;
-      aScore.textContent = done.length ? `${right} / ${done.length} correct${done.length === X.a.items.length ? ' · all answered' : ''}` : '';
-    }
-    exEl.querySelectorAll('#ex-a .ex-q').forEach(box => {
-      box.addEventListener('click', e => {
-        const o = e.target.closest('.opt');
-        if(!o || box.classList.contains('done')) return;
-        const ans = X.a.items[+box.dataset.n].ans, k = +o.dataset.k;
-        box.classList.add('done'); box.dataset.ok = k === ans ? '1' : '0';
-        o.classList.add(k === ans ? 'right' : 'wrong');
-        box.querySelector(`.opt[data-k="${ans}"]`).classList.add('right');
-        scoreA();
-      });
-    });
-    const aReset = document.getElementById('a-reset');
-    if(aReset) aReset.addEventListener('click', () => {
-      exEl.querySelectorAll('#ex-a .ex-q').forEach(box => { box.classList.remove('done'); delete box.dataset.ok; });
-      exEl.querySelectorAll('#ex-a .opt').forEach(o => o.classList.remove('right', 'wrong'));
-      scoreA();
-    });
-
-    // B: type the answers, Check compares them (case and extra spaces ignored)
-    if(X.b){
-      const blanks = [...exEl.querySelectorAll('.blank')];
-      const norm = s => s.trim().toLowerCase().replace(/\s+/g, ' ');
-      const bScore = document.getElementById('b-score'), bKey = document.getElementById('b-key');
-      document.getElementById('b-check').addEventListener('click', () => {
-        let right = 0;
-        blanks.forEach(inp => {
-          const ok = norm(inp.value) === norm(X.b.ans[+inp.dataset.b]);
-          inp.classList.toggle('right', ok); inp.classList.toggle('wrong', !ok);
-          if(ok) right++;
-        });
-        bScore.textContent = `${right} / ${blanks.length} correct`;
-      });
-      document.getElementById('b-show').addEventListener('click', () => {
-        bKey.hidden = !bKey.hidden;
-        bKey.innerHTML = X.b.ans.map((a, i) => `${i + 1}. <b>${esc(a)}</b>`).join(' · ');
-      });
-      document.getElementById('b-reset').addEventListener('click', () => {
-        blanks.forEach(inp => { inp.value = ''; inp.classList.remove('right', 'wrong'); });
-        bScore.textContent = ''; bKey.hidden = true;
-      });
-    }
+  const EX = L.exercises || [];
+  const norm = s => String(s).trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
+  const accepted = a => [].concat(a);
+  const ansText = a => accepted(a).join(' / ');
+  // "(Lesson 1)" after an option: from an earlier lesson
+  const optHTML = o => esc(o).replace(/\s*\((Lesson \d+)\)$/, ' <span class="opt-ls">($1)</span>');
+  // dialogue line "Bob: ..." -> speaker
+  function lineHTML(t, blank){
+    const m = /^([A-Z][A-Za-z.]*(?: [A-Z][a-z]+)?): (.*)$/.exec(t);
+    const body = (m ? m[2] : t).split('___').map((part, i) => (i ? blank() : '') + esc(part)).join('');
+    return m ? `<span class="who">${esc(m[1])}:</span> ${body}` : body;
   }
+  const tools = (...b) => `<div class="ex-tools">${b.map(([c, t]) => `<button type="button" class="pill ${c}">${t}</button>`).join('')}<span class="ex-score"></span></div>`;
+
+  function blockHTML(x, bi){
+    let h = `<div class="ex-block" data-type="${x.type}" data-i="${bi}"><h3>${esc(x.title)}</h3>`;
+    if(x.type === 'choice'){
+      h += x.items.map((it, n) => {
+        let q = esc(it.q);
+        (it.hl || []).forEach(w => { q = q.replace(esc(w), `<em>${esc(w)}</em>`); });   // italicized words
+        return `<div class="ex-q" data-n="${n}"><div class="q"><span class="n">${n + 1}.</span>${q}</div>
+          <div class="opts">${it.opts.map((o, k) => `<button type="button" class="pill opt" data-k="${k}"><span class="l">${'abc'[k]}.</span>${optHTML(o)}</button>`).join('')}</div></div>`;
+      }).join('') + tools(['ex-reset', 'Reset']);
+    }
+    else if(x.type === 'tf'){
+      h += x.items.map((t, n) => `<div class="ex-q" data-n="${n}"><div class="q"><span class="n">${n + 1}.</span>${esc(t)}</div>
+          <div class="opts"><button type="button" class="pill opt" data-k="T">T · true</button><button type="button" class="pill opt" data-k="F">F · false</button></div></div>`).join('')
+        + tools(['ex-reset', 'Reset']);
+    }
+    else if(x.type === 'fill'){
+      let b = 0;
+      const blank = () => `<span class="blank-w"><span class="blank-n">${b + 1}</span><input class="blank" type="text" autocomplete="off" spellcheck="false" data-b="${b}" aria-label="Blank ${++b}"></span>`;
+      if(x.list) h += `<div class="ex-list">${x.list.map(w => `<span class="pill">${esc(w)}</span>`).join('')}</div>`;
+      h += (x.paras || []).map(p => `<p class="ex-para${/^[A-Z][A-Za-z.]*(?: [A-Z][a-z]+)?: /.test(p) ? ' ex-line' : ''}">${lineHTML(p, blank)}</p>`).join('');
+      h += (x.items || []).map((p, n) => `<p class="ex-para ex-item"><span class="n">${n + 1}.</span>${lineHTML(p, blank)}</p>`).join('');
+      h += tools(['ex-check', 'Check'], ['ex-show', 'Show answers'], ['ex-reset', 'Reset']) + '<div class="ex-key" hidden></div>';
+    }
+    else if(x.type === 'match'){
+      const L2 = 'abcdefghijklmnopqrstuvwxyz';
+      h += `<div class="match"><ol class="match-left">${x.left.map((w, n) => `<li><select class="m-sel" data-n="${n}" aria-label="Definition for ${esc(w)}"${n < (x.given || 0) ? ' disabled' : ''}>
+            <option value="">–</option>${x.right.map((_, k) => `<option value="${L2[k]}"${n < (x.given || 0) && L2[k] === x.ans[n] ? ' selected' : ''}>${L2[k]}</option>`).join('')}</select>
+            <span class="m-w">${esc(w)}</span></li>`).join('')}</ol>
+          <ol class="match-right" type="a">${x.right.map(d => `<li>${esc(d)}</li>`).join('')}</ol></div>`
+        + tools(['ex-check', 'Check'], ['ex-show', 'Show answers'], ['ex-reset', 'Reset']) + '<div class="ex-key" hidden></div>';
+    }
+    return h + '</div>';
+  }
+
+  function wire(box, x){
+    const score = box.querySelector('.ex-score'), key = box.querySelector('.ex-key');
+    const reset = box.querySelector('.ex-reset'), check = box.querySelector('.ex-check'), show = box.querySelector('.ex-show');
+    if(x.type === 'choice' || x.type === 'tf'){
+      // click an answer: right = green, wrong = red and the right one is shown
+      const right = n => x.type === 'tf' ? x.ans[n] : String(x.items[n].ans);
+      const upd = () => {
+        const done = [...box.querySelectorAll('.ex-q.done')], ok = done.filter(d => d.dataset.ok === '1').length;
+        score.textContent = done.length ? `${ok} / ${done.length} correct${done.length === x.items.length ? ' · all answered' : ''}` : '';
+      };
+      box.querySelectorAll('.ex-q').forEach(q => q.addEventListener('click', e => {
+        const o = e.target.closest('.opt');
+        if(!o || q.classList.contains('done')) return;
+        const r = right(+q.dataset.n), ok = o.dataset.k === r;
+        q.classList.add('done'); q.dataset.ok = ok ? '1' : '0';
+        o.classList.add(ok ? 'right' : 'wrong');
+        q.querySelector(`.opt[data-k="${r}"]`).classList.add('right');
+        upd();
+      }));
+      reset.addEventListener('click', () => {
+        box.querySelectorAll('.ex-q').forEach(q => { q.classList.remove('done'); delete q.dataset.ok; });
+        box.querySelectorAll('.opt').forEach(o => o.classList.remove('right', 'wrong'));
+        upd();
+      });
+      return;
+    }
+    // fill / match: Check compares (case and extra spaces ignored), Show answers, Reset
+    const fields = [...box.querySelectorAll(x.type === 'fill' ? '.blank' : '.m-sel:not([disabled])')];
+    const want = f => x.type === 'fill' ? accepted(x.ans[+f.dataset.b]) : [x.ans[+f.dataset.n]];
+    check.addEventListener('click', () => {
+      let ok = 0;
+      fields.forEach(f => {
+        const good = want(f).some(a => norm(a) === norm(f.value));
+        f.classList.toggle('right', good); f.classList.toggle('wrong', !good);
+        if(good) ok++;
+      });
+      score.textContent = `${ok} / ${fields.length} correct`;
+    });
+    show.addEventListener('click', () => {
+      key.hidden = !key.hidden;
+      key.innerHTML = x.type === 'fill'
+        ? x.ans.map((a, i) => `${i + 1}. <b>${esc(ansText(a))}</b>`).join(' · ')
+        : x.left.map((w, i) => `${i + 1}. <b>${x.ans[i]}</b>`).join(' · ');
+    });
+    reset.addEventListener('click', () => {
+      fields.forEach(f => { f.value = ''; f.classList.remove('right', 'wrong'); });
+      score.textContent = ''; key.hidden = true;
+    });
+  }
+
+  if(EX.length){
+    exEl.hidden = false;
+    exEl.innerHTML = (L.review ? '' : '<h2>Exercises</h2>') + '<p class="ex-sub">Choose or type your answers, then check them.</p>' + EX.map(blockHTML).join('');
+    exEl.querySelectorAll('.ex-block').forEach(box => wire(box, EX[+box.dataset.i]));
+  }
+  if(L.review){ exEl.classList.add('is-review'); }
 
   // ----- Previous / next lesson -----
   const pos = keys.indexOf(lessonKey), nav = document.getElementById('lesson-nav');
@@ -409,9 +468,9 @@
 
   // Theme toggle (shared with the other pages)
   document.getElementById('theme-toggle').addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    try{ localStorage.setItem('vocab-theme', next); }catch(e){}
+    const t = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', t);
+    try{ localStorage.setItem('vocab-theme', t); }catch(e){}
   });
 </script>
 
