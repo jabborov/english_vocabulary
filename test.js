@@ -2345,5 +2345,202 @@ async function load(url, setup){
     }
   }
 
+  // ---- Noun forms (noun-forms.js): singular and plural, each with its IPA, for the nouns of Part 1 and Part 2 ----
+  //      "Singular: … · Plural: …" under the transcription (topic cards, Today list, Random box), like the irregular verbs' line
+  {
+    store['vocab-level'] = 'null'; store['vocab-today'] = '[]'; store['vocab-related'] = 'off';
+    // the expected line, built from the data independently of noun-forms.js
+    const nfText = f => {
+      const forms = list => list.map(x => `${x.w} ${x.ipa}`).join(' or ');
+      return `Singular: ${f.singular.length ? forms(f.singular) : '— (plural only)'} · Plural: ${f.plural.length ? forms(f.plural) : '— (uncountable)'}`;
+    };
+    const isNoun = p => /(^|[^o])noun\b/i.test(p);   // "noun", "noun phrase", "verb, noun" … not "pronoun"
+    const syl = s => (s.replace(/ː/g, '').match(/[aeiouæɑɒɔəɛɜɪʊʌ]+/g) || []).length;
+    w = await load('index.html');
+    { const N = w.NOUN_FORMS;
+      // loaded right after irregular.js on the main page (and on the topic pages, checked below)
+      const srcs = [...w.document.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
+      assert.strictEqual(srcs[srcs.indexOf('irregular.js') + 1], 'noun-forms.js', 'index.html loads noun-forms.js after irregular.js');
+      assert.strictEqual(typeof w.nounForms, 'function'); assert.strictEqual(typeof w.nounFormsHTML, 'function');
+      // the nouns of Part 1 and Part 2 (first card of each word, Part 2 first, as the list was made)
+      const first = new Map();
+      for (const D of [w.VOCAB_DATA, w.VOCAB_DATA_PART1])
+        for (const t of Object.values(D)) for (const it of t.words)
+          if (isNoun(it.p) && !first.has(it.w.toLowerCase())) first.set(it.w.toLowerCase(), it);
+      assert.strictEqual(first.size, 6731, 'different nouns in Part 1 and Part 2');
+      const keys = Object.keys(N);
+      assert.strictEqual(keys.length, 6620, 'nouns with forms');
+      assert.deepStrictEqual(keys.filter(k => !first.has(k)), [], 'every key is a noun of Part 1 or Part 2 (lower case)');
+      // the 111 without forms: names, places, abbreviations and unclear tokens of the episodes
+      const without = [...first.keys()].filter(k => !(k in N));
+      assert.strictEqual(without.length, 111);
+      for (const k of ['alexandria', 'venice', 'uk', 'mrs', 'unesco', 'vox', 'gi', 'graf', 'cod', 'buss'])
+        assert.ok(without.includes(k), 'no forms: ' + k);
+      // classes: C singular and plural, U uncountable, P plural only
+      const cls = {}; for (const k of keys) cls[N[k][0]] = (cls[N[k][0]] || 0) + 1;
+      assert.deepStrictEqual(cls, { C: 4940, U: 1652, P: 28 });
+      // fixes where the definition names the real word, or the IPA held the noun and the verb pronunciation
+      const OVR = { jean: ['P', '', '', 'jeans', '/dʒiːnz/'], trouser: ['P', '', '', 'trousers', '/ˈtraʊzəz/'],
+        sens: ['C', 'sense', '/sens/', 'senses', '/ˈsensɪz/'], politic: ['U', 'politics', '/ˈpɒlətɪks/', '', ''],
+        specie: ['C', 'species', '/ˈspiːʃiːz/', 'species', '/ˈspiːʃiːz/'], rout: ['C', 'route', '/ruːt/', 'routes', '/ruːts/'],
+        gis: ['C', 'GI', '/ˌdʒiː ˈaɪ/', 'GIs', '/ˌdʒiː ˈaɪz/'], taxis: ['C', 'tax', '/tæks/', 'taxes', '/ˈtæksɪz/'],
+        protest: ['C', 'protest', '/ˈprəʊtest/', 'protests', '/ˈprəʊtests/'], overuse: ['U', 'overuse', '/ˌəʊvəˈjuːs/', '', ''],
+        incline: ['C', 'incline', '/ˈɪŋklaɪn/', 'inclines', '/ˈɪŋklaɪnz/'], discount: ['C', 'discount', '/ˈdɪskaʊnt/', 'discounts', '/ˈdɪskaʊnts/'],
+        rebel: ['C', 'rebel', '/ˈrebl/', 'rebels', '/ˈreblz/'], contexts: ['C', 'context', '/ˈkɒntekst/', 'contexts', '/ˈkɒnteksts/'],
+        torment: ['C', 'torment', '/ˈtɔːment/', 'torments', '/ˈtɔːments/'] };
+      for (const k in OVR) assert.deepStrictEqual(N[k], OVR[k], 'fixed: ' + k);
+      assert.ok(/\(here: (jeans|species)\)/.test(first.get('jean').def + first.get('specie').def), 'the definitions name the real word');
+      assert.strictEqual(first.get('contexts').ipa, '/ˈkɒntekst/', 'the listed IPA of "contexts" is the singular one');
+      // the data themselves are unchanged: the cards keep the listed word and IPA
+      assert.deepStrictEqual([first.get('jean').w, first.get('jean').ipa], ['jean', '/dʒiːn/']);
+      let pluralListed = 0;
+      for (const k of keys) {
+        const [c, sg, si, pl, pi] = N[k], it = first.get(k);
+        assert.ok(['C', 'U', 'P'].includes(c), k);
+        // the columns a class needs are filled, the others empty
+        assert.deepStrictEqual([!!sg, !!si, !!pl, !!pi], [c !== 'P', c !== 'P', c !== 'U', c !== 'U'], 'columns of ' + k);
+        const S = sg ? sg.split(' | ') : [], SI = si ? si.split(' | ') : [], P = pl ? pl.split(' | ') : [], PI = pi ? pi.split(' | ') : [];
+        assert.deepStrictEqual([S.length, P.length], [SI.length, PI.length], 'one IPA per form: ' + k);
+        for (const v of [...S, ...P]) assert.ok(v && v === v.trim(), 'form: ' + k);
+        for (const v of [...SI, ...PI]) {
+          assert.match(v, /^\/[^/\s][^/]*[^/\s]\/$|^\/[^/\s]\/$/, 'IPA of ' + k);
+          // a new form of two or more syllables has a stress mark (Oxford style; the listed IPA is kept as it is)
+          if (v !== it.ipa && !v.includes(' ') && syl(v) >= 2) assert.match(v, /[ˈˌ]/, 'stress mark: ' + k + ' ' + v);
+        }
+        if (k in OVR) continue;
+        // the listed form keeps the card's word and IPA: in the singular, or in the plural when the word is listed in the plural
+        const inS = S.some((x, i) => x === it.w && SI[i] === it.ipa), inP = P.some((x, i) => x === it.w && PI[i] === it.ipa);
+        assert.ok(inS || inP, 'listed form kept: ' + k);
+        if (c === 'U') assert.ok(inS, 'uncountable: the listed word is the singular: ' + k);
+        if (c === 'P') assert.ok(inP, 'plural only: the listed word is the plural: ' + k);
+        if (c === 'C' && inP && !inS) pluralListed++;
+      }
+      assert.strictEqual(pluralListed, 70, 'nouns listed only in the plural: their singular added (+ contexts, gis, taxis above)');
+      // examples: regular, irregular, foreign, compounds, "X of Y", two plurals, -f/-fe, stress, listed in the plural
+      const EX = {
+        'staple crop': ['C', 'staple crop', '/ˈsteɪpəl krɒp/', 'staple crops', '/ˈsteɪpəl krɒps/'],
+        knife: ['C', 'knife', '/naɪf/', 'knives', '/naɪvz/'],
+        crisis: ['C', 'crisis', '/ˈkraɪsɪs/', 'crises', '/ˈkraɪsiːz/'],
+        child: ['C', 'child', N.child[2], 'children', '/ˈtʃɪldrən/'],
+        woman: ['C', 'woman', N.woman[2], 'women', '/ˈwɪmɪn/'],
+        index: ['C', 'index', '/ˈɪndeks/', 'indexes | indices', '/ˈɪndeksɪz/ | /ˈɪndɪsiːz/'],
+        quiz: ['C', 'quiz', '/kwɪz/', 'quizzes', '/ˈkwɪzɪz/'],
+        house: ['C', 'house', '/haʊs/', 'houses', '/ˈhaʊzɪz/'],
+        sheep: ['C', 'sheep', '/ʃiːp/', 'sheep', '/ʃiːp/'],
+        'piece of paper': ['C', 'piece of paper', '/ˌpiːs əv ˈpeɪpə(r)/', 'pieces of paper', '/ˌpiːsɪz əv ˈpeɪpə(r)/'],
+        'bride-to-be': ['C', 'bride-to-be', N['bride-to-be'][2], 'brides-to-be', N['bride-to-be'][4]],
+        feet: ['C', 'foot', '/fʊt/', 'feet', '/fiːt/'],
+        cappuccinos: ['C', 'cappuccino', '/ˌkæpuˈtʃiːnəʊ/', 'cappuccinos', '/ˌkæpuˈtʃiːnəʊz/'],
+        bacteria: ['C', 'bacterium', '/bækˈtɪəriəm/', 'bacteria', '/bækˈtɪəriə/'],
+        'household chores': ['C', 'household chore', '/ˈhaʊshəʊld tʃɔː/', 'household chores', '/ˈhaʊshəʊld tʃɔːz/'],
+        agriculture: ['U', 'agriculture', '/ˈæɡrɪkʌltʃə(r)/', '', ''],
+        advice: ['U', 'advice', N.advice[2], '', ''],
+        police: ['P', '', '', 'police', '/pəˈliːs/'],
+        cattle: ['P', '', '', 'cattle', '/ˈkætl/'] };
+      for (const k in EX) assert.deepStrictEqual(N[k], EX[k], 'forms of ' + k);
+      assert.match(N['bride-to-be'][4], /^\/ˌbraɪdz tə ˈbiː\/$/);
+      // nounForms(item): only noun entries that are in the list
+      const it0 = first.get('staple crop');
+      assert.deepStrictEqual(JSON.parse(JSON.stringify(w.nounForms(it0))),
+        { cls: 'C', singular: [{ w: 'staple crop', ipa: '/ˈsteɪpəl krɒp/' }], plural: [{ w: 'staple crops', ipa: '/ˈsteɪpəl krɒps/' }] });
+      assert.deepStrictEqual(JSON.parse(JSON.stringify(w.nounForms(first.get('index')).plural)),
+        [{ w: 'indexes', ipa: '/ˈɪndeksɪz/' }, { w: 'indices', ipa: '/ˈɪndɪsiːz/' }]);
+      assert.strictEqual(w.nounForms({ w: 'Staple Crop ', p: 'noun' }).cls, 'C', 'case and spaces ignored');
+      assert.strictEqual(w.nounForms({ w: 'staple crop', p: 'adjective' }), null, 'not a noun');
+      assert.strictEqual(w.nounForms({ w: 'staple crop', p: 'pronoun' }), null, '"pronoun" is not a noun');
+      assert.strictEqual(w.nounForms({ w: 'staple crop', p: 'verb, noun' }).cls, 'C', '"verb, noun" is a noun');
+      assert.strictEqual(w.nounForms(first.get('alexandria')), null, 'a name has no forms');
+      assert.strictEqual(w.nounForms(null), null);
+      // the line: labels, bold forms, "or" between two forms, a note for a missing form
+      const html = it => { const el = w.document.createElement('span'); el.innerHTML = w.nounFormsHTML(it); return el; };
+      for (const k of ['staple crop', 'index', 'agriculture', 'police', 'feet']) {
+        const el = html(first.get(k)), f = w.nounForms(first.get(k));
+        assert.strictEqual(el.textContent, nfText(f), 'line of ' + k);
+        assert.deepStrictEqual([...el.querySelectorAll('.lbl')].map(x => x.textContent), ['Singular:', 'Plural:']);
+        assert.deepStrictEqual([...el.querySelectorAll('b')].map(x => x.textContent), [...f.singular, ...f.plural].map(x => x.w));
+      }
+      assert.strictEqual(html(first.get('index')).textContent, 'Singular: index /ˈɪndeks/ · Plural: indexes /ˈɪndeksɪz/ or indices /ˈɪndɪsiːz/');
+      assert.strictEqual(html(first.get('agriculture')).textContent, 'Singular: agriculture /ˈæɡrɪkʌltʃə(r)/ · Plural: — (uncountable)');
+      assert.strictEqual(html(first.get('police')).textContent, 'Singular: — (plural only) · Plural: police /pəˈliːs/');
+      assert.strictEqual(html(first.get('agriculture')).querySelector('.nf-note').textContent, '(uncountable)');
+      assert.strictEqual(w.nounFormsHTML(first.get('alexandria')), '');
+      assert.strictEqual(w.nounFormsHTML({ w: 'cramped', p: 'adjective' }), '');
+
+      // Random box: the line after the verb forms, empty for words without forms
+      const d = w.document;
+      d.querySelector('[data-random-word]').click();
+      const rf = d.getElementById('rw-nounforms');
+      assert.ok(rf && rf.classList.contains('rw-forms'));
+      assert.strictEqual(rf.previousElementSibling.id, 'rw-forms'); assert.strictEqual(rf.nextElementSibling.id, 'rw-related');
+      const seen = new Set();
+      for (let n = 0; n < 300 && seen.size < 4; n++) {
+        if (n) w.VocabRandom.show();
+        const it = rwEntry(w).it, f = w.nounForms(it);
+        assert.strictEqual(rf.textContent, f ? nfText(f) : '', 'Random box: ' + it.w);
+        seen.add(f ? f.cls : isNoun(it.p) ? 'name' : 'other');
+      }
+      assert.ok(seen.has('C') && seen.has('U') && seen.has('other'), 'Random box: nouns with and without a plural, and other words: ' + [...seen]);
+      d.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape' }));
+    }
+    // Today list: the line after the verb forms, for nouns only (not for idioms or other words)
+    store['vocab-today'] = JSON.stringify(['0001|staple crop', '0001|corn', '0001|self-sufficient', 'id:28|to let up']);
+    w = await load('index.html');
+    { const d = w.document;
+      d.getElementById('today-open').click();
+      const item = id => [...d.querySelectorAll('.td-item')].find(i => i.dataset.id === id);
+      const nf = id => item(id).querySelector('.td-nounforms');
+      assert.strictEqual(nf('0001|staple crop').textContent, 'Singular: staple crop /ˈsteɪpəl krɒp/ · Plural: staple crops /ˈsteɪpəl krɒps/');
+      assert.ok(nf('0001|staple crop').classList.contains('td-forms'));
+      assert.ok(nf('0001|staple crop').previousElementSibling.classList.contains('td-ipa'), 'after the transcription');
+      assert.strictEqual(nf('0001|corn').textContent, 'Singular: corn /kɔːn/ · Plural: — (uncountable)');
+      assert.strictEqual(nf('0001|self-sufficient'), null, 'an adjective has no noun forms');
+      assert.strictEqual(nf('id:28|to let up'), null, 'an idiom has no noun forms');
+      assert.strictEqual(item('id:28|to let up').querySelectorAll('.td-related').length, 1, 'the idiom keeps its synonyms line');
+    }
+    store['vocab-today'] = '[]';
+    // Topic pages (Part 2 and Part 1): on every noun card with forms, under the transcription, before the synonyms;
+    // the topics with the examples above (plural listed, uncountable, plural only) and a Part 1 topic
+    const topicOf = (D, word) => Object.keys(D).find(k => D[k].words.some(x => x.w === word));
+    const pages = [['0001', '2'], [topicOf(w.VOCAB_DATA, 'cappuccinos'), '2'], [topicOf(w.VOCAB_DATA_PART1, 'police') || topicOf(w.VOCAB_DATA, 'police'), null], ['0001', '1']];
+    if (!pages[2][1]) pages[2][1] = topicOf(w.VOCAB_DATA_PART1, 'police') ? '1' : '2';
+    store['vocab-related'] = 'on';
+    let cards = 0, withForms = 0;
+    for (const [k, part] of pages) {
+      const t = await load(`topic.html?topic=${k}${part === '1' ? '&part=1' : ''}`), d = t.document;
+      const srcs = [...d.querySelectorAll('script[src]')].map(s => s.getAttribute('src'));
+      assert.strictEqual(srcs[srcs.indexOf('irregular.js') + 1], 'noun-forms.js', 'topic.html loads noun-forms.js after irregular.js');
+      const words = (part === '1' ? t.VOCAB_DATA_PART1 : t.VOCAB_DATA)[k].words, entries = [...d.querySelectorAll('.entry')];
+      assert.strictEqual(entries.length, words.length);
+      entries.forEach((e, i) => {
+        const it = words[i], f = t.nounForms(it), nf = e.querySelectorAll('.entry-nounforms');
+        cards++;
+        assert.strictEqual(e.querySelector('.entry-word').textContent, it.w);
+        if (!f) { assert.strictEqual(nf.length, 0, 'no noun forms: ' + it.w); return; }
+        withForms++;
+        assert.strictEqual(nf.length, 1, it.w);
+        assert.ok(nf[0].classList.contains('entry-forms'), 'styled like the verb forms: ' + it.w);
+        assert.strictEqual(nf[0].textContent, nfText(f), 'card of ' + it.w);
+        const kids = [...e.querySelector('.entry-top').children], at = kids.indexOf(nf[0]), rel = e.querySelector('.entry-related');
+        assert.ok(at > kids.indexOf(e.querySelector('.entry-ipa')), 'after the transcription: ' + it.w);
+        if (rel) assert.ok(at < kids.indexOf(rel), 'before the synonyms: ' + it.w);
+      });
+      const card = word => entries[words.findIndex(x => x.w === word)];
+      if (k === '0001' && part === '2') {
+        assert.strictEqual(card('staple crop').querySelector('.entry-nounforms').textContent, 'Singular: staple crop /ˈsteɪpəl krɒp/ · Plural: staple crops /ˈsteɪpəl krɒps/');
+        assert.strictEqual(card('corn').querySelector('.entry-nounforms').textContent, 'Singular: corn /kɔːn/ · Plural: — (uncountable)');
+        assert.strictEqual(card('self-sufficient').querySelector('.entry-nounforms'), null);
+        // still shown while searching
+        const s = d.getElementById('search'); s.value = 'staple'; s.dispatchEvent(new t.Event('input'));
+        assert.strictEqual(d.querySelector('.entry .entry-nounforms').textContent, nfText(t.nounForms(words.find(x => x.w === 'staple crop'))));
+      }
+      if (words.some(x => x.w === 'cappuccinos'))
+        assert.strictEqual(card('cappuccinos').querySelector('.entry-nounforms').textContent, 'Singular: cappuccino /ˌkæpuˈtʃiːnəʊ/ · Plural: cappuccinos /ˌkæpuˈtʃiːnəʊz/');
+      if (words.some(x => x.w === 'police'))
+        assert.strictEqual(card('police').querySelector('.entry-nounforms').textContent, 'Singular: — (plural only) · Plural: police /pəˈliːs/');
+    }
+    assert.ok(cards > 60 && withForms > 25, `cards checked: ${cards}, with noun forms: ${withForms}`);
+    store['vocab-related'] = 'off';
+  }
+
   console.log('ALL TESTS PASSED');
 })().catch(e => { console.error('FAIL', e.message); process.exit(1); });

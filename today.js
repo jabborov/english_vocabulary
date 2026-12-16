@@ -3,7 +3,7 @@
 // idiom lessons: "id:28|to let up"),
 // the same ids as the learning status. On the main page the "★ Today" button (#today-open) opens the list,
 // with Clear and Copy URL. A copied link (index.html?today=id~id~…) opens the same list on another device.
-// Usage: load after data.js, data_part1.js, idioms.js, examples.js, examples_part1.js, idioms_examples.js, irregular.js,
+// Usage: load after data.js, data_part1.js, idioms.js, examples.js, examples_part1.js, idioms_examples.js, irregular.js, noun-forms.js,
 // synonyms.js, tr-loader.js.
 (function(){
   const KEY = 'vocab-today';
@@ -84,6 +84,7 @@
   .td-forms{ font-size:13px; color:var(--muted); }
   .td-forms b{ font-weight:600; color:var(--text); }
   .td-forms .lbl{ font-style:normal; color:var(--accent); }
+  .td-forms .nf-note{ font-style:normal; }
   [data-related="off"] .td-related{ display:none; }
   .td-remove{ margin-left:auto; background:none; border:1px solid var(--line); border-radius:6px; color:var(--muted);
     font-size:12px; padding:2px 8px; cursor:pointer; font-family:'JetBrains Mono',monospace; }
@@ -201,6 +202,7 @@
   function itemHTML(id){
     const e = byId[id], it = e.item;
     const vf = window.verbForms ? window.verbForms(it) : null;
+    const nf = !e.idiom && window.nounFormsHTML ? window.nounFormsHTML(it) : '';   // a noun: singular and plural
     const rel = e.idiom ? { syn: it.syn, ant: it.ant } : window.adjRelated ? window.adjRelated(it) : null;   // an idiom has its own lists
     const relParts = rel ? [
       rel.syn.length ? `<i class="lbl">Synonyms:</i> <b>${window.VocabInfo ? window.VocabInfo.list(rel.syn, it) : rel.syn.join(', ')}</b>` : '',
@@ -225,6 +227,7 @@
         <span class="td-pos">${it.p}</span>
         <span class="td-ipa">${esc(it.ipa)}</span>
         ${vf ? `<span class="td-forms"><i class="lbl">Past:</i> <b>${vf.past}</b> · <i class="lbl">Past participle:</i> <b>${vf.participle}</b></span>` : ''}
+        ${nf ? `<span class="td-forms td-nounforms">${nf}</span>` : ''}
         ${relParts.length ? `<span class="td-forms td-related">${relParts.join(' · ')}</span>` : ''}
         <button class="td-remove" type="button" title="Remove this word from Today">× Remove</button>
       </div>

@@ -155,6 +155,7 @@
   .entry-forms{ font-size: 13px; color: var(--muted); }
   .entry-forms b{ font-weight: 600; color: var(--text); }
   .entry-forms .lbl{ font-style: normal; color: var(--accent); }
+  .entry-forms .nf-note{ font-style: normal; }
   .entry-def{ font-size: 15px; margin-bottom: 6px; }
   .entry-tr{ font-size: 13.5px; color: var(--accent); margin-bottom: 8px; }
   .entry-ex{ font-size: 14px; color: var(--muted); font-style: italic; }
@@ -260,6 +261,7 @@
 <script src="data_part1.js"></script>
 <script src="examples_part1.js"></script>
 <script src="irregular.js"></script>
+<script src="noun-forms.js"></script>
 <script src="synonyms.js"></script>
 <script src="extra/index.js"></script>
 <script src="word-info.js"></script>
@@ -496,6 +498,11 @@
     const f = window.verbForms ? window.verbForms(item) : null;
     return f ? `<span class="entry-forms"><i class="lbl">Past:</i> <b>${f.past}</b> · <i class="lbl">Past participle:</i> <b>${f.participle}</b></span>` : '';
   }
+  // Nouns: singular and plural, each with its transcription (noun-forms.js).
+  function nounLineHTML(item){
+    const h = window.nounFormsHTML ? window.nounFormsHTML(item) : '';
+    return h ? `<span class="entry-forms entry-nounforms">${h}</span>` : '';
+  }
   // Adjectives, nouns and verbs: synonyms and opposites next to the transcription.
   function relatedHTML(item){
     const r = window.adjRelated ? window.adjRelated(item) : null;
@@ -536,7 +543,7 @@
             <span class="entry-pos mono">${item.p}</span>
             <span class="entry-ipa">${item.ipa}</span>
             ${isLastWord(item) ? '<span class="entry-last" title="Your Last word (opened by the Last word button on the main page)">⤓ Last word</span>' : ''}
-            ${formsHTML(item)}${relatedHTML(item)}
+            ${formsHTML(item)}${nounLineHTML(item)}${relatedHTML(item)}
           </div>
           <div class="entry-def">${item.def}</div>
           ${item.tr ? `<div class="entry-tr">${item.tr}</div>` : ''}

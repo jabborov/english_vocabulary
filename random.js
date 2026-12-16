@@ -65,6 +65,8 @@
   .rw-forms{ font-size:13px; color:var(--muted); }
   .rw-forms b{ font-weight:600; color:var(--text); }
   .rw-forms .lbl{ font-style:normal; color:var(--accent); }
+  .rw-forms .nf-note{ font-style:normal; }
+  .rw-forms:empty{ display:none; }
   [data-related="off"] .rw-related{ display:none; }
   .rw-row{ margin-bottom:12px; }
   .rw-label{ font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted);
@@ -111,6 +113,7 @@
         <span class="rw-pos" id="rw-pos"></span>
         <span class="rw-ipa" id="rw-ipa"></span>
         <span class="rw-forms" id="rw-forms"></span>
+        <span class="rw-forms rw-nounforms" id="rw-nounforms"></span>
         <span class="rw-forms rw-related" id="rw-related"></span>
       </div>
       <div class="rw-row"><div class="rw-label">English meaning</div><div id="rw-en"></div></div>
@@ -146,6 +149,7 @@
       rel.ant.length ? `<i class="lbl">Opposites:</i> <b>${window.VocabInfo ? window.VocabInfo.list(rel.ant, it) : rel.ant.join(', ')}</b>` : ''
     ].filter(Boolean) : [];
     $('rw-forms').innerHTML = vf ? `<i class="lbl">Past:</i> <b>${vf.past}</b> · <i class="lbl">Past participle:</i> <b>${vf.participle}</b>` : '';
+    $('rw-nounforms').innerHTML = window.nounFormsHTML ? window.nounFormsHTML(it) : '';   // a noun: singular and plural
     $('rw-related').innerHTML = relParts.join(' · ');
 
     const en = $('rw-en');
