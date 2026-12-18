@@ -396,6 +396,28 @@ VOCAB_EXTRA_STORE('f', {
 "Mijozlar odatlaridagi o'zgarishlarga e'tibor bermagan firmalar ko'pincha sababini anglamay turib tezda ortda qolib ketadi."
 ]
 },
+"fallout": {
+"p": "noun",
+"ipa": "/ˈfɔːlaʊt/",
+"def": "dangerous radioactive dust which is in the air after a nuclear explosion",
+"tr": "radioaktiv chang / radioaktiv yog'indi",
+"lv": [
+"Fallout is dangerous.",
+"The fallout made people sick.",
+"Fallout from the bomb fell on nearby farms.",
+"The wind carried the radioactive fallout hundreds of kilometres away.",
+"After the accident, families were told to stay indoors to avoid contact with the fallout.",
+"Decades later, traces of fallout can still be found in the soil, a reminder of how long nuclear contamination lasts."
+],
+"uz": [
+"Radioaktiv chang xavfli.",
+"Radioaktiv chang odamlarni kasal qildi.",
+"Bombadan chiqqan radioaktiv chang yaqin atrofdagi fermalarga yog'ildi.",
+"Shamol radioaktiv changni yuzlab kilometr uzoqqa olib ketdi.",
+"Avariyadan keyin oilalarga radioaktiv chang bilan aloqada bo'lmaslik uchun uydan chiqmaslik aytildi.",
+"O'nlab yillar o'tib ham tuproqda radioaktiv chang izlarini topish mumkin, bu esa yadroviy ifloslanish qanchalik uzoq davom etishini eslatadi."
+]
+},
 "falls": {
 "p": "noun",
 "ipa": "/fɔːlz/",

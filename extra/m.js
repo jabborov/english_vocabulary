@@ -1738,6 +1738,28 @@ VOCAB_EXTRA_STORE('m', {
 "Har yili omon qolganlar va ularning oilalari halok bo'lganlarni xotirlash uchun qirg'in joyiga yig'ilishadi."
 ]
 },
+"massage therapist": {
+"p": "noun",
+"ipa": "/məˈsɑːʒ θerəpɪst/",
+"def": "a person whose job is to give people massage, especially to treat pain or help them relax",
+"tr": "massajchi / massaj terapevti",
+"lv": [
+"She is a massage therapist.",
+"The massage therapist helped my back.",
+"I visit a massage therapist once a month.",
+"The massage therapist worked on the tight muscles in my shoulders.",
+"Many athletes rely on a massage therapist to recover after hard training sessions.",
+"Becoming a qualified massage therapist requires a solid knowledge of anatomy as well as strong, sensitive hands."
+],
+"uz": [
+"U massajchi.",
+"Massajchi belimga yordam berdi.",
+"Men oyiga bir marta massajchiga boraman.",
+"Massajchi yelkalarimdagi taranglashgan mushaklarni uqaladi.",
+"Ko'plab sportchilar og'ir mashg'ulotlardan keyin tiklanish uchun massaj terapevtiga tayanadi.",
+"Malakali massaj terapevti bo'lish uchun kuchli va sezgir qo'llardan tashqari anatomiyani yaxshi bilish ham talab qilinadi."
+]
+},
 "masses": {
 "p": "noun",
 "ipa": "/ˈmæsɪz/",
@@ -5652,6 +5674,28 @@ VOCAB_EXTRA_STORE('m', {
 "Lug'atni yozish ulkan mehnat edi.",
 "Uning kashfiyoti tibbiyotga juda katta ta'sir ko'rsatdi.",
 "Roman uch avlodni qamrab olgan va qariyb ming sahifadan iborat buyuk asar."
+]
+},
+"mood disorder": {
+"p": "noun",
+"ipa": "/ˈmuːd dɪsɔːdə(r)/",
+"def": "a mental illness that mainly affects a person's emotional state, such as depression",
+"tr": "kayfiyat buzilishi / affektiv buzilish",
+"lv": [
+"It is a mood disorder.",
+"Depression is a mood disorder.",
+"She is getting help for a mood disorder.",
+"A mood disorder can make everyday tasks feel very difficult.",
+"Some people develop a seasonal mood disorder when the days become short in winter.",
+"Early diagnosis of a mood disorder greatly improves the chances of successful treatment and a stable life."
+],
+"uz": [
+"Bu kayfiyat buzilishi.",
+"Depressiya - kayfiyat buzilishining bir turi.",
+"U kayfiyat buzilishi bo'yicha yordam olmoqda.",
+"Kayfiyat buzilishi kundalik ishlarni ham juda qiyin qilib qo'yishi mumkin.",
+"Ba'zi odamlarda qishda kunlar qisqarganda mavsumiy kayfiyat buzilishi paydo bo'ladi.",
+"Kayfiyat buzilishini erta aniqlash muvaffaqiyatli davolanish va barqaror hayot imkoniyatlarini ancha oshiradi."
 ]
 },
 "mood of the time": {

@@ -44,6 +44,28 @@ VOCAB_EXTRA_STORE('a', {
 "Agar byudjetning beshdan biri ma'muriy xarajatlarga ketsa, odamlarga haqiqatan kerak bo'lgan xizmatlarga ancha kam qoladi."
 ]
 },
+"a long time ago": {
+"p": "adverb",
+"ipa": "/ə ˌlɒŋ taɪm əˈɡəʊ/",
+"def": "at a time far in the past",
+"tr": "ancha oldin / qadim zamonda / allaqachon",
+"lv": [
+"I met him a long time ago.",
+"We lived here a long time ago.",
+"A long time ago, this town was a small village.",
+"She stopped playing the piano a long time ago, but she still loves music.",
+"A long time ago, people believed that the sun moved around the earth.",
+"The decision was made a long time ago, yet its consequences are still shaping the way the city develops."
+],
+"uz": [
+"Men u bilan ancha oldin tanishganman.",
+"Biz bu yerda ancha oldin yashaganmiz.",
+"Qadim zamonda bu shahar kichik bir qishloq edi.",
+"U pianino chalishni ancha oldin tashlagan, lekin hali ham musiqani yaxshi ko'radi.",
+"Qadim zamonlarda odamlar Quyosh Yer atrofida aylanadi, deb ishonishgan.",
+"Bu qaror ancha oldin qabul qilingan, ammo uning oqibatlari hali ham shaharning rivojlanish yo'lini belgilab kelmoqda."
+]
+},
 "a long way": {
 "p": "phrase",
 "ipa": "/ə ˌlɒŋ ˈweɪ/",
@@ -6862,6 +6884,28 @@ VOCAB_EXTRA_STORE('a', {
 "Bankomat kartamni yutib qo'ydi, shuning uchun bankka qo'ng'iroq qildim.",
 "Ba'zi bankomatlar boshqa bank kartasidan foydalansangiz, komissiya oladi.",
 "Ko'proq odamlar telefon orqali to'lov qilayotgani sababli banklar bankomatlarni yopmoqda, bu esa hali ham naqd pulga tayanadiganlarni xavotirga solmoqda."
+]
+},
+"atomic": {
+"p": "adjective",
+"ipa": "/əˈtɒmɪk/",
+"def": "connected with the energy that is produced when atoms are split; nuclear",
+"tr": "atom / yadroviy",
+"lv": [
+"This is an atomic bomb.",
+"The country has atomic power.",
+"An atomic power station makes electricity.",
+"The atomic bombs of 1945 killed thousands of people in seconds.",
+"Many scientists who worked on atomic weapons later campaigned against them.",
+"The atomic age brought both the promise of cheap energy and the constant threat of global destruction."
+],
+"uz": [
+"Bu atom bombasi.",
+"Bu mamlakatda atom energiyasi bor.",
+"Atom elektr stansiyasi elektr energiyasi ishlab chiqaradi.",
+"1945-yildagi atom bombalari bir necha soniyada minglab odamlarni o'ldirgan.",
+"Atom quroli ustida ishlagan ko'plab olimlar keyinchalik unga qarshi kurash olib borishgan.",
+"Atom davri arzon energiya va'dasi bilan birga butun dunyoni vayron qilish xavfini ham olib keldi."
 ]
 },
 "atomic energy": {

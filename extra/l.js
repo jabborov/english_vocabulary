@@ -2640,6 +2640,50 @@ VOCAB_EXTRA_STORE('l', {
 "Bemorlar ko'pincha libidodagi o'zgarishlarni aytishni istamaydi, garchi bu sog'liq muammosidan darak berishi mumkin bo'lsa ham."
 ]
 },
+"licensed": {
+"p": "adjective",
+"ipa": "/ˈlaɪsnst/",
+"def": "having official permission to do something",
+"tr": "litsenziyali / ruxsatnomaga ega",
+"lv": [
+"He is a licensed driver.",
+"She is a licensed nurse.",
+"Only licensed shops can sell medicine.",
+"Make sure you use a licensed electrician for this job.",
+"The clinic employs only licensed practitioners who have passed national exams.",
+"Consumers are better protected when services are provided by licensed professionals who can lose their permits for poor work."
+],
+"uz": [
+"U guvohnomaga ega haydovchi.",
+"U litsenziyali hamshira.",
+"Faqat litsenziyali do'konlar dori sotishi mumkin.",
+"Bu ish uchun albatta litsenziyali elektrik chaqiring.",
+"Klinikada faqat davlat imtihonlaridan o'tgan litsenziyali mutaxassislar ishlaydi.",
+"Xizmatlarni sifatsiz ish uchun ruxsatnomasidan mahrum bo'lishi mumkin bo'lgan litsenziyali mutaxassislar ko'rsatganda, iste'molchilar yaxshiroq himoyalangan bo'ladi."
+]
+},
+"lie back": {
+"p": "phrasal verb",
+"ipa": "/ˌlaɪ ˈbæk/",
+"def": "to lie down on your back and relax; to relax and not make much effort",
+"tr": "chalqancha yotmoq / yastanib dam olmoq",
+"lv": [
+"Lie back and relax.",
+"I lay back on the sofa.",
+"She lay back and closed her eyes.",
+"After lunch, we lay back on the grass and watched the clouds.",
+"On holiday, I just want to lie back and forget about work for a while.",
+"It is tempting to lie back and let others make the decisions, but then you cannot complain about the results."
+],
+"uz": [
+"Chalqancha yotib, dam oling.",
+"Men divanga yastanib yotdim.",
+"U chalqancha yotib, ko'zlarini yumdi.",
+"Tushlikdan keyin biz o'tga chalqancha yotib, bulutlarni tomosha qildik.",
+"Ta'tilda men shunchaki yastanib dam olib, bir muddat ishni unutmoqchiman.",
+"Qo'l qovushtirib o'tirib, qarorlarni boshqalarga qoldirish oson, lekin keyin natijadan shikoyat qila olmaysiz."
+]
+},
 "lie behind": {
 "p": "phrasal verb",
 "ipa": "/ˌlaɪ bɪˈhaɪnd/",

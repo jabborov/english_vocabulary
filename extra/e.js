@@ -3036,6 +3036,28 @@ VOCAB_EXTRA_STORE('e', {
 "Mahsulot nosoz bo'lsa, do'kon nima deyishidan qat'i nazar, xaridorlar pulni to'liq qaytarib olish huquqiga ega."
 ]
 },
+"entitlement": {
+"p": "noun",
+"ipa": "/ɪnˈtaɪtlmənt/",
+"def": "the official right to have or do something",
+"tr": "huquq / haq",
+"lv": [
+"It is your entitlement.",
+"Holiday pay is an entitlement.",
+"Every worker has an entitlement to rest.",
+"You should check your entitlement to free medical care.",
+"Her entitlement to a pension depends on how many years she has worked.",
+"Disputes over entitlement to benefits often arise when the rules are written in vague or confusing language."
+],
+"uz": [
+"Bu sizning haqingiz.",
+"Ta'til puli - qonuniy huquq.",
+"Har bir ishchining dam olish huquqi bor.",
+"Bepul tibbiy yordam olish huquqingiz borligini tekshirib ko'ring.",
+"Uning pensiya olish huquqi necha yil ishlaganiga bog'liq.",
+"Qoidalar noaniq yoki chalkash tilda yozilganda, nafaqa olish huquqi bo'yicha nizolar tez-tez kelib chiqadi."
+]
+},
 "entranced": {
 "p": "adjective",
 "ipa": "/ɪnˈtrɑːnst/",
@@ -3782,6 +3804,28 @@ VOCAB_EXTRA_STORE('e', {
 "Yillar davomidagi sukunat uni oilasidan begonalashtirdi.",
 "Yangi qoidalar sodiq mijozlarni uzoqlashtirib qo'yishi mumkin.",
 "Doimiy tanqid mehribonlik bilan muvozanatlanmasa, hatto eng yaqin do'stlarni ham begonalashtirishi mumkin."
+]
+},
+"estranged": {
+"p": "adjective",
+"ipa": "/ɪˈstreɪndʒd/",
+"def": "no longer living with your husband or wife; no longer friendly or in contact with somebody",
+"tr": "ajrashgan / alohida yashaydigan / aloqasi uzilgan",
+"lv": [
+"They are estranged.",
+"He lives apart from his estranged wife.",
+"She is estranged from her husband.",
+"His estranged wife still lives in their old house with the children.",
+"The couple have been estranged for two years but have not yet divorced.",
+"Being estranged from a partner raises difficult questions about money, property and who will care for the children."
+],
+"uz": [
+"Ular alohida yashashadi.",
+"U ajrashgan xotinidan alohida yashaydi.",
+"U eridan ajralib ketgan.",
+"Uning ajralgan xotini bolalar bilan hali ham eski uylarida yashaydi.",
+"Er-xotin ikki yildan beri alohida yashashadi, lekin hali rasman ajrashishmagan.",
+"Turmush o'rtog'idan ajralib yashash pul, mol-mulk va bolalarga kim qarashi haqida murakkab savollarni keltirib chiqaradi."
 ]
 },
 "etch": {
@@ -4662,6 +4706,28 @@ VOCAB_EXTRA_STORE('e', {
 "Loyiha chetlatilgan guruhlarga ish topishda yordam beradi.",
 "Ko'plab keksalar internetga ko'chgan dunyodan o'zlarini chetda qolgandek his qilishadi.",
 "Eng kambag'al oilalarni ta'limdan chetda qoldiradigan siyosat tengsizlikni avlodlar davomida chuqurlashtirishi mumkin."
+]
+},
+"exclusive control": {
+"p": "noun",
+"ipa": "/ɪkˌskluːsɪv kənˈtrəʊl/",
+"def": "complete control of something by one person, company or group, with nobody else sharing it",
+"tr": "yakka nazorat / to'liq nazorat / monopoliya",
+"lv": [
+"They have exclusive control.",
+"One company has exclusive control of the market.",
+"The state has exclusive control over the railways.",
+"Giving one firm exclusive control of water supplies is risky.",
+"For decades, the family kept exclusive control of the business and refused outside investors.",
+"Critics argue that exclusive control of essential services allows a company to raise prices without fear of competition."
+],
+"uz": [
+"Ularda yakka nazorat bor.",
+"Bitta kompaniya bozorni to'liq nazorat qiladi.",
+"Temir yo'llar ustidan to'liq nazorat davlat qo'lida.",
+"Suv ta'minotini bitta firmaning yakka nazoratiga berish xavfli.",
+"O'nlab yillar davomida oila biznesni to'liq o'z nazoratida saqlab, tashqi investorlarni rad etdi.",
+"Tanqidchilarning fikricha, muhim xizmatlar ustidan yakka nazorat kompaniyaga raqobatdan qo'rqmasdan narxlarni oshirish imkonini beradi."
 ]
 },
 "excursion": {

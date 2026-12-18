@@ -3674,6 +3674,28 @@ VOCAB_EXTRA_STORE('o', {
 "Kompaniya eng yaxshi muhandislariga shu qadar ko'p ish yukladiki, ularning bir nechtasi butunlay charchab ishdan ketdi."
 ]
 },
+"overlooked": {
+"p": "adjective",
+"ipa": "/ˌəʊvəˈlʊkt/",
+"def": "not noticed or not given the attention or importance it deserves",
+"tr": "e'tibordan chetda qolgan / sezilmagan",
+"lv": [
+"This film was overlooked.",
+"It is an overlooked problem.",
+"Her hard work was often overlooked.",
+"The museum has many overlooked treasures in its basement.",
+"The festival aims to promote overlooked films by young directors from small countries.",
+"For years, the contribution of women scientists remained overlooked, hidden behind the names of their male colleagues."
+],
+"uz": [
+"Bu film e'tibordan chetda qoldi.",
+"Bu e'tibordan chetda qolgan muammo.",
+"Uning mehnati ko'pincha sezilmay qolardi.",
+"Muzey yerto'lasida e'tibordan chetda qolgan ko'plab xazinalar bor.",
+"Festival kichik mamlakatlardagi yosh rejissyorlarning e'tibordan chetda qolgan filmlarini targ'ib qilishni maqsad qilgan.",
+"Yillar davomida ayol olimlarning hissasi erkak hamkasblarining nomlari ortida yashirinib, e'tibordan chetda qoldi."
+]
+},
 "overpaid": {
 "p": "adjective",
 "ipa": "/ˌəʊvəˈpeɪd/",

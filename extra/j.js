@@ -946,6 +946,28 @@ VOCAB_EXTRA_STORE('j', {
 "O't o'chiruvchi unga to'shakka sakrab tushishni aytdi va to'shak zarbani yumshatishiga ishontirdi."
 ]
 },
+"jump in": {
+"p": "phrasal verb",
+"ipa": "/ˌdʒʌmp ˈɪn/",
+"def": "to start doing something quickly and actively, without waiting or hesitating",
+"tr": "darhol kirishmoq / faol qo'shilmoq",
+"lv": [
+"Just jump in and help.",
+"She always jumps in first.",
+"He jumped in and started cooking.",
+"When the team needed help, Tom jumped in without being asked.",
+"Rather than waiting for instructions, new staff are encouraged to jump in and learn by doing.",
+"Some people prefer to relax and observe, while others jump in eagerly and shape the project from the very beginning."
+],
+"uz": [
+"Shunchaki kirish va yordam ber.",
+"U doim birinchi bo'lib ishga kirishadi.",
+"U darhol kirishib, ovqat pishira boshladi.",
+"Jamoaga yordam kerak bo'lganda, Tom so'ramasdan ham ishga qo'shildi.",
+"Yangi xodimlarga ko'rsatma kutib o'tirmasdan, darhol ishga kirishib, amalda o'rganish tavsiya etiladi.",
+"Ba'zi odamlar xotirjam kuzatib turishni afzal ko'radi, boshqalar esa ishtiyoq bilan darhol kirishib, loyihani boshidanoq shakllantiradi."
+]
+},
 "jump rope": {
 "p": "noun",
 "ipa": "/ˈdʒʌmp rəʊp/",

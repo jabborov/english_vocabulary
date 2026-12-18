@@ -594,6 +594,28 @@ VOCAB_EXTRA_STORE('c', {
 "O'z muvaffaqiyatsizliklarini ochiqchasiga tan olish, g'alati bo'lsa-da, rahbar obro'siga har qanday puxta tayyorlangan muvaffaqiyat hikoyasidan ko'ra ko'proq foyda keltirishi mumkin."
 ]
 },
+"candle glow": {
+"p": "noun",
+"ipa": "/ˈkændl ɡləʊ/",
+"def": "the soft, warm light that comes from a burning candle",
+"tr": "sham yorug'i / sham shu'lasi",
+"lv": [
+"I like candle glow.",
+"We ate dinner in the candle glow.",
+"The candle glow made the room feel warm.",
+"She read her book by the gentle candle glow during the power cut.",
+"In the soft candle glow, the old wooden furniture looked almost golden.",
+"There is something about candle glow that slows the mind and invites quiet conversation on long winter evenings."
+],
+"uz": [
+"Menga sham yorug'i yoqadi.",
+"Biz kechki ovqatni sham yorug'ida yedik.",
+"Sham yorug'i xonani iliq qilib ko'rsatdi.",
+"Elektr o'chganda u kitobini shamning mayin yorug'ida o'qidi.",
+"Shamning mayin shu'lasida eski yog'och mebel deyarli oltinrang bo'lib ko'rindi.",
+"Sham yorug'ida qandaydir sehr bor: u uzun qish oqshomlarida fikrni tinchlantirib, sokin suhbatga chorlaydi."
+]
+},
 "candour": {
 "p": "noun",
 "ipa": "/ˈkændə(r)/",
@@ -3188,6 +3210,28 @@ VOCAB_EXTRA_STORE('c', {
 "Achchiq qalampirni kesgandan keyin ko'zingizga tegmaslikka ehtiyot bo'ling.",
 "Quritilgan achchiq qalampir ko'plab meksika taomlarida ishlatiladi.",
 "Achchiq qalampirning achchiqligi miyani kuyish hissini sezishga aldaydigan kimyoviy moddadan kelib chiqadi."
+]
+},
+"chillier": {
+"p": "adjective",
+"ipa": "/ˈtʃɪliə(r)/",
+"def": "(comparative of chilly) colder, in an unpleasant way",
+"tr": "salqinroq / sovuqroq",
+"lv": [
+"Today is chillier.",
+"It is chillier in the morning.",
+"The evenings are getting chillier now.",
+"Take a jacket because it will be chillier by the lake.",
+"As autumn moved on, the nights grew noticeably chillier and the leaves began to fall.",
+"The mountain village is always several degrees chillier than the valley, so visitors are often surprised by the cold."
+],
+"uz": [
+"Bugun havo sovuqroq.",
+"Ertalab havo salqinroq bo'ladi.",
+"Endi kechqurunlari havo sovuqlashib bormoqda.",
+"Kurtka ol, chunki ko'l bo'yida havo sovuqroq bo'ladi.",
+"Kuz o'tgan sari tunlar sezilarli darajada sovuqlashdi va barglar to'kila boshladi.",
+"Tog'dagi qishloq har doim vodiydan bir necha daraja sovuqroq, shuning uchun mehmonlar sovuqdan ko'pincha hayron qolishadi."
 ]
 },
 "chilling": {

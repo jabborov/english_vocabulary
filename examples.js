@@ -27857,5 +27857,1027 @@ window.VOCAB_EXAMPLES = {
       "Hearing the growers' perspective changed how I think about my coffee.",
       "Looking at coffee from a global perspective reveals how closely a café latte is linked to the weather in Vietnam."
     ]
+  },
+  "0121": {
+    "ten percent": [
+      "Ten percent is a small part.",
+      "Ten percent of the class is absent.",
+      "Prices went up by ten percent this year.",
+      "Around ten percent of blind adults work as masseurs.",
+      "Even if only ten percent of parlours were inspected, many unlicensed workers would be found.",
+      "Critics argue that protecting a job for a group that makes up less than ten percent of the workforce limits everyone else's choices."
+    ],
+    "therapist": [
+      "She is a therapist.",
+      "My therapist is very kind.",
+      "The therapist helped me with my back pain.",
+      "A good massage therapist knows exactly where the pain is.",
+      "Many blind therapists have trained for years to master their skills.",
+      "The therapist's sensitive touch, developed without sight, was what made her treatments so effective."
+    ],
+    "finger": [
+      "I have ten fingers.",
+      "She hurt her finger.",
+      "He uses his fingers to find the sore spot.",
+      "Blind masseurs have very sensitive fingers.",
+      "With strong, skilled fingers, she worked the tension out of his neck.",
+      "Years of practice had trained his fingers to detect the slightest knot in a client's muscles."
+    ],
+    "rub": [
+      "Rub your hands.",
+      "He rubbed his eyes.",
+      "Can you rub my shoulders, please?",
+      "She gave my aching feet a good rub.",
+      "A skilled masseur knows how hard to rub without causing pain.",
+      "What looks like a simple rub is in fact a carefully learned technique based on knowledge of anatomy."
+    ],
+    "dressmaker": [
+      "My aunt is a dressmaker.",
+      "The dressmaker made my dress.",
+      "The dressmaker measured me for a new skirt.",
+      "She worked as a dressmaker for ten years before changing jobs.",
+      "When her eyesight was good, she earned her living as a dressmaker.",
+      "Having lost her job as a dressmaker, she found that the law did not allow her to retrain as a masseuse."
+    ],
+    "awash": [
+      "The street was awash.",
+      "The city is awash with shops.",
+      "The floor was awash after the storm.",
+      "The market is awash with cheap massages.",
+      "The capital is awash with parlours offering massages by sighted workers.",
+      "Although the city is awash with unlicensed parlours, the authorities rarely take action against them."
+    ],
+    "parlour": [
+      "The parlour is open.",
+      "She works in a massage parlour.",
+      "There is a new beauty parlour on our street.",
+      "Many parlours employ sighted masseurs without a licence.",
+      "The police closed several parlours that were operating illegally.",
+      "The owner of the parlour insisted that his sighted staff were just as well trained as any blind practitioner."
+    ],
+    "unlicensed": [
+      "He is unlicensed.",
+      "That shop is unlicensed.",
+      "She works as an unlicensed masseuse.",
+      "Unlicensed workers can be fined by the police.",
+      "Most of the country's masseurs are technically unlicensed because they are not blind.",
+      "Customers often have no idea whether the person treating them is licensed or unlicensed."
+    ],
+    "sighted": [
+      "He is sighted.",
+      "Her sister is sighted.",
+      "The school has blind and sighted pupils.",
+      "Sighted people cannot get a masseur's licence in Korea.",
+      "Sighted masseurs took the case to court, claiming the law discriminated against them.",
+      "The ruling raised the difficult question of how to balance the rights of sighted workers with the needs of blind people."
+    ],
+    "practitioner": [
+      "He is a practitioner.",
+      "She is a skilled practitioner.",
+      "The practitioner asked where it hurt.",
+      "Every practitioner must have a licence from the government.",
+      "Blind practitioners fear they will lose their jobs if the law changes.",
+      "Experienced practitioners argue that massage is a medical skill that should be properly regulated."
+    ],
+    "illegally": [
+      "He parked illegally.",
+      "They work illegally.",
+      "The shop was selling drinks illegally.",
+      "Thousands of people give massages illegally every day.",
+      "If the law stays, sighted masseurs will have to keep working illegally or find new jobs.",
+      "Because so many people work illegally, the law protecting blind masseurs is difficult to enforce."
+    ],
+    "masseur": [
+      "He is a masseur.",
+      "The masseur is blind.",
+      "I booked an hour with a masseur.",
+      "The masseur found the knot in my shoulder at once.",
+      "In South Korea, a masseur must be visually impaired to get a licence.",
+      "For many blind men, working as a masseur has been one of the few secure careers available."
+    ],
+    "masseuse": [
+      "She is a masseuse.",
+      "The masseuse was very good.",
+      "My sister trained as a masseuse.",
+      "The masseuse lost her job when the parlour closed.",
+      "As a sighted masseuse, she cannot legally work in her own country.",
+      "The masseuse argued that her years of experience should count for more than whether or not she could see."
+    ],
+    "defend": [
+      "Defend your friend.",
+      "She defended her idea.",
+      "The group will defend the law in court.",
+      "Blind people protested to defend their jobs.",
+      "The government defended the law as a way of helping disabled people find work.",
+      "Defending a privilege for one group is hard when another group feels it is being unfairly excluded."
+    ],
+    "monopoly": [
+      "It is a monopoly.",
+      "One company has a monopoly.",
+      "The state had a monopoly on the railways.",
+      "The law gives blind people a monopoly on massage work.",
+      "Sighted masseurs say the monopoly is unfair and should be ended.",
+      "Supporters of the monopoly argue that without it, blind people would be pushed out of one of the few jobs open to them."
+    ],
+    "jump off": [
+      "Don't jump off the wall!",
+      "The boy jumped off the bed.",
+      "He jumped off the bus before it stopped.",
+      "Police stopped a man who wanted to jump off the bridge.",
+      "Desperate blind masseurs threatened to jump off a bridge in protest at the ruling.",
+      "The sight of protesters threatening to jump off a bridge showed how much the decision meant to them."
+    ],
+    "legal right": [
+      "It is my legal right.",
+      "Voting is a legal right.",
+      "Everyone has a legal right to a fair trial.",
+      "Sighted masseurs have no legal right to work in Korea.",
+      "The court had to decide whether the legal right of blind people should be protected.",
+      "Campaigners insist that a legal right is meaningless unless the government is willing to enforce it."
+    ],
+    "minority": [
+      "They are a minority.",
+      "Only a minority agreed.",
+      "Disabled people are a minority in many jobs.",
+      "The law was made to help a vulnerable minority.",
+      "Supporters say the rights of a minority must be protected even when the majority disagrees.",
+      "Balancing the interests of a disadvantaged minority against those of the majority is one of the hardest tasks for any court."
+    ],
+    "patronising": [
+      "Don't be patronising.",
+      "His tone was patronising.",
+      "She hated his patronising smile.",
+      "Many disabled people find pity patronising.",
+      "It is patronising to assume blind people can only do one kind of job.",
+      "Critics called the law patronising, arguing that it treats blind people as if they could not compete on equal terms."
+    ],
+    "equality": [
+      "We want equality.",
+      "Equality is important.",
+      "Women fought for equality at work.",
+      "The law should give everyone equality of opportunity.",
+      "Both sides in the case claim to be fighting for equality.",
+      "True equality may sometimes require giving extra support to those who start with a disadvantage."
+    ]
+  },
+  "0122": {
+    "tenth": [
+      "Today is the tenth.",
+      "It's his tenth birthday.",
+      "This is the tenth film I've seen this month.",
+      "The festival is celebrating its tenth anniversary.",
+      "In its tenth year, the festival has grown into a major event in London.",
+      "Reaching its tenth edition, the festival has proved that there is a lasting audience for films by black filmmakers."
+    ],
+    "emphasis": [
+      "Put emphasis here.",
+      "The emphasis is on fun.",
+      "Our school puts emphasis on reading.",
+      "This year the emphasis is on new young directors.",
+      "There is a strong emphasis on stories that are rarely told in mainstream cinema.",
+      "The organisers' emphasis on quality rather than quantity has earned the festival international respect."
+    ],
+    "invitation": [
+      "Thank you for the invitation.",
+      "I got an invitation to a party.",
+      "We sent invitations to all our friends.",
+      "Entry to the opening night is by invitation only.",
+      "An invitation to the festival can be a turning point in a young filmmaker's career.",
+      "She accepted the invitation to sit on the jury, seeing it as a chance to support emerging talent."
+    ],
+    "tactic": [
+      "It's a good tactic.",
+      "They changed their tactic.",
+      "Free tickets are a clever tactic.",
+      "The organisers used a new tactic to reach young people.",
+      "One tactic the festival uses is to invite famous actors to attract the press.",
+      "Their tactic of pairing unknown directors with established stars has brought many new films to public attention."
+    ],
+    "platform": [
+      "This is a platform for artists.",
+      "The festival is a big platform.",
+      "The internet is a platform for new films.",
+      "The event offers a platform to young directors.",
+      "Without a platform like this, many talented filmmakers would never be seen.",
+      "By providing a platform for under-represented voices, the festival challenges the narrow choices of mainstream distributors."
+    ],
+    "highlight": [
+      "It was the highlight of my day.",
+      "The film was a highlight.",
+      "The festival highlights new talent.",
+      "One of the highlights was a documentary about London.",
+      "The festival aims to highlight the work of black filmmakers from around the world.",
+      "The programme highlights stories that challenge stereotypes and would otherwise be ignored by the industry."
+    ],
+    "showcase": [
+      "It is a showcase.",
+      "The show is a showcase for young singers.",
+      "The festival showcases films from Africa.",
+      "This event is a showcase for new British talent.",
+      "The festival showcases work that rarely reaches ordinary cinemas.",
+      "As a showcase for black cinema, the festival has launched several directors onto the international stage."
+    ],
+    "otherwise": [
+      "Hurry, otherwise we'll be late.",
+      "Take a coat, otherwise you'll be cold.",
+      "Book now, otherwise the tickets will sell out.",
+      "These films would otherwise never be shown in London.",
+      "The festival gives a voice to filmmakers who would otherwise struggle to find an audience.",
+      "Many of these stories would otherwise remain untold, as big studios rarely take a risk on them."
+    ],
+    "unnoticed": [
+      "He left unnoticed.",
+      "The mistake went unnoticed.",
+      "Her talent did not go unnoticed.",
+      "Small independent films often go unnoticed by the public.",
+      "Without the festival, many of these powerful films would pass unnoticed.",
+      "It is troubling how much creative work goes unnoticed simply because it doesn't fit the expectations of major studios."
+    ],
+    "representation": [
+      "Representation matters.",
+      "We need more representation on TV.",
+      "There is little representation of black actors in big films.",
+      "The festival is changing the representation of black people on screen.",
+      "Poor representation in films can affect how young people see themselves.",
+      "Fair representation is not only about numbers but about telling stories with depth, dignity and complexity."
+    ],
+    "cathartic": [
+      "Crying can be cathartic.",
+      "The film was cathartic.",
+      "Writing a diary is cathartic for me.",
+      "Many viewers found the final scene deeply cathartic.",
+      "Telling their own stories on screen can be cathartic for communities that have suffered.",
+      "For the director, making the film was a cathartic process that allowed her to confront painful memories of her childhood."
+    ],
+    "come over": [
+      "Come over tonight!",
+      "Can you come over tomorrow?",
+      "My cousin came over from Nigeria last year.",
+      "Filmmakers come over from all over the world for the festival.",
+      "Many guests came over specially to see their films shown in London.",
+      "When she saw her film on the big screen, a feeling of pride came over her that she had never felt before."
+    ],
+    "awe": [
+      "We looked in awe.",
+      "She was in awe of the actor.",
+      "The children watched the screen in awe.",
+      "Young filmmakers are often in awe of famous directors.",
+      "I was filled with awe at the beauty of the final scene.",
+      "Meeting directors she had admired for years, she was too much in awe to say anything at first."
+    ]
+  },
+  "0123": {
+    "nuclear": [
+      "It is a nuclear bomb.",
+      "They fear a nuclear war.",
+      "The country has nuclear weapons.",
+      "A nuclear attack would kill millions of people.",
+      "During the Cold War, many families feared a sudden nuclear strike.",
+      "The script reveals how seriously officials took the possibility of nuclear annihilation."
+    ],
+    "look back": [
+      "Don't look back.",
+      "I often look back on my school days.",
+      "Let's look back at the history of the Cold War.",
+      "When we look back, those fears seem almost unreal.",
+      "Looking back on that era, it is hard to believe how close the world came to war.",
+      "Historians who look back at declassified papers often find that the danger was greater than the public knew."
+    ],
+    "get together": [
+      "Let's get together soon.",
+      "We get together every Friday.",
+      "The family got together for dinner.",
+      "Experts got together to plan what to do in an emergency.",
+      "Officials got together in secret to decide what the public should be told.",
+      "In times of crisis, leaders must get together quickly and agree on a clear message for the nation."
+    ],
+    "declassify": [
+      "They declassify old files.",
+      "The papers were declassified.",
+      "The government declassified the report last year.",
+      "Many Cold War documents have now been declassified.",
+      "Once the files were declassified, journalists could finally read the emergency plans.",
+      "Governments usually declassify sensitive documents only after decades, when they no longer pose a security risk."
+    ],
+    "classification": [
+      "What is its classification?",
+      "The file has a secret classification.",
+      "The classification of the papers was changed.",
+      "Documents with a high classification are kept locked away.",
+      "The security classification meant only a few officials could read the script.",
+      "Over time, the classification of such documents is reviewed and they may eventually be released to the public."
+    ],
+    "casualty": [
+      "There was one casualty.",
+      "There were no casualties.",
+      "The accident caused many casualties.",
+      "Hospitals prepared for thousands of casualties.",
+      "Officials expected casualties on a scale never seen before in Britain.",
+      "The script avoided giving casualty figures, perhaps fearing that the truth would cause widespread panic."
+    ],
+    "severely": [
+      "He was severely hurt.",
+      "The house was severely damaged.",
+      "Food would be severely limited.",
+      "Water supplies would be severely affected after an attack.",
+      "People exposed to the blast would be severely injured or killed.",
+      "The script warned that services would be severely disrupted and that people must stay at home for days."
+    ],
+    "tune": [
+      "Tune the radio, please.",
+      "I tuned in to the news.",
+      "Tune your radio to this station.",
+      "Listeners were asked to stay tuned for more information.",
+      "In an emergency, people should tune to the local radio for official advice.",
+      "The broadcast urged every household to keep a radio tuned to the same wavelength in case the power failed."
+    ],
+    "wavelength": [
+      "Find the right wavelength.",
+      "What wavelength is it on?",
+      "The station changed its wavelength.",
+      "Listen on this wavelength for updates.",
+      "The emergency service would broadcast on a single wavelength across the country.",
+      "Announcers repeated the wavelength several times so that no listener would miss the official instructions."
+    ],
+    "chilling": [
+      "It is a chilling story.",
+      "The film was chilling.",
+      "His words were chilling.",
+      "The script gives a chilling picture of life after a nuclear attack.",
+      "There is something chilling about how calmly the announcer describes the disaster.",
+      "Reading the script today is a chilling reminder of how close ordinary people came to catastrophe."
+    ],
+    "panic": [
+      "Don't panic!",
+      "There was panic in the street.",
+      "People panicked when they heard the news.",
+      "The government wanted to avoid mass panic.",
+      "Clear instructions were seen as the best way to prevent panic during an attack.",
+      "Officials knew that panic could kill as many people as the bombs themselves if crowds rushed onto the roads."
+    ],
+    "radiation sickness": [
+      "He had radiation sickness.",
+      "Radiation sickness is very serious.",
+      "Radiation sickness can make your hair fall out.",
+      "Staying indoors would reduce the risk of radiation sickness.",
+      "Symptoms of radiation sickness include sickness, weakness and burns on the skin.",
+      "The script told people to stay inside for at least two days to protect themselves from radiation sickness caused by fallout."
+    ],
+    "radiation": [
+      "Radiation is dangerous.",
+      "Stay away from radiation.",
+      "Radiation can cause cancer.",
+      "Thick walls protect you from radiation.",
+      "After the explosion, radiation levels would remain high for several days.",
+      "The invisible threat of radiation made a nuclear attack even more terrifying than an ordinary bombing."
+    ],
+    "sickness": [
+      "She has a sickness.",
+      "Sickness kept him at home.",
+      "There was a lot of sickness in the town.",
+      "Dirty water can spread sickness quickly.",
+      "After a disaster, sickness often spreads because hospitals cannot cope.",
+      "Long after the explosions, sickness and hunger would claim more lives than the blast itself."
+    ],
+    "chaos": [
+      "It was chaos.",
+      "The room was in chaos.",
+      "The news caused chaos in the city.",
+      "Without clear rules, there would be chaos on the roads.",
+      "The script aimed to prevent chaos by telling everyone exactly what to do.",
+      "In the chaos that followed a nuclear strike, a calm voice on the radio might be the only source of order."
+    ],
+    "announcement": [
+      "Listen to the announcement.",
+      "There is an important announcement.",
+      "The announcement was short and clear.",
+      "The radio announcement told people to stay indoors.",
+      "The announcement had been carefully written to sound calm and official.",
+      "Had the announcement ever been broadcast, it would have marked the most terrible moment in the nation's history."
+    ],
+    "obliterate": [
+      "Bombs obliterate cities.",
+      "The fire obliterated the house.",
+      "The town was obliterated in the war.",
+      "One nuclear weapon could obliterate everything for miles.",
+      "Whole communities could be obliterated in a matter of seconds.",
+      "The script was a quiet acknowledgement that modern weapons could obliterate a nation's cities in a single afternoon."
+    ]
+  },
+  "0124": {
+    "poetic": [
+      "It is very poetic.",
+      "He uses poetic words.",
+      "The song has poetic lyrics.",
+      "She has a poetic way of describing nature.",
+      "Even a legal argument can sound poetic in the hands of a skilled speaker.",
+      "There is a poetic quality to the way he turns ordinary moments into something memorable."
+    ],
+    "barrister": [
+      "He is a barrister.",
+      "My aunt is a barrister.",
+      "The barrister spoke in court.",
+      "A barrister must be good with words.",
+      "The barrister surprised the judge by ending his argument with a short poem.",
+      "Many barristers say that the skills of persuasion they use in court are not so different from those of a poet."
+    ],
+    "court of law": [
+      "This is a court of law.",
+      "She went to a court of law.",
+      "The case was heard in a court of law.",
+      "You must tell the truth in a court of law.",
+      "Poetry is rarely heard in a court of law, which is why the case attracted so much attention.",
+      "In a court of law, every word matters, so lawyers choose their language as carefully as poets do."
+    ],
+    "symbolism": [
+      "I like the symbolism.",
+      "The poem has symbolism.",
+      "The rose is an example of symbolism.",
+      "Poets often use symbolism to express strong feelings.",
+      "Understanding the symbolism helps readers see the deeper meaning of the poem.",
+      "The symbolism in her work is subtle, so each reader may interpret the images in a slightly different way."
+    ],
+    "biting": [
+      "That was a biting joke.",
+      "He gave a biting reply.",
+      "Her poem was full of biting humour.",
+      "The writer is famous for his biting satire.",
+      "His biting verses made fun of the powerful without ever naming them directly.",
+      "A biting poem can sometimes do more damage to a reputation than a long newspaper article."
+    ],
+    "get on": [
+      "We get on well.",
+      "Do you get on with him?",
+      "I get on well with my neighbours.",
+      "She gets on with everyone at work.",
+      "They had never really got on, so the angry poem was no surprise.",
+      "Although the writers didn't get on personally, they respected each other's talent for words."
+    ],
+    "on and off": [
+      "It rained on and off.",
+      "I read poems on and off.",
+      "She has worked there on and off.",
+      "He has been writing poetry on and off since university.",
+      "They have been in touch on and off for more than twenty years.",
+      "Having written poetry on and off throughout his legal career, he finally published his first collection at sixty."
+    ],
+    "symbolise": [
+      "A dove symbolises peace.",
+      "Red symbolises love.",
+      "The tree symbolises life.",
+      "In many poems, winter symbolises old age.",
+      "The broken mirror in the poem symbolises the end of a friendship.",
+      "Poets choose images that symbolise complex emotions, allowing readers to feel something words alone cannot explain."
+    ],
+    "get even": [
+      "I will get even.",
+      "He wants to get even.",
+      "She tried to get even with her brother.",
+      "Instead of shouting, he used a poem to get even.",
+      "Some poets have used their verses to get even with critics who attacked them.",
+      "Writing a clever poem may be a more elegant way to get even than an angry argument in public."
+    ],
+    "lend oneself": [
+      "It lends itself to music.",
+      "This poem lends itself to song.",
+      "The story lends itself to a film.",
+      "Short poems lend themselves to social media.",
+      "Some subjects lend themselves more naturally to poetry than to prose.",
+      "Because of its rhythm and brevity, poetry lends itself well to being memorised and recited aloud."
+    ],
+    "flexible": [
+      "My job is flexible.",
+      "Be flexible, please.",
+      "English is a flexible language.",
+      "Poetry is flexible enough to be funny or sad.",
+      "Modern poetry is more flexible, without strict rules about rhyme or rhythm.",
+      "Its flexible nature allows poetry to move easily between celebration, protest and private reflection."
+    ],
+    "send a message": [
+      "The poem sends a message.",
+      "She wanted to send a message.",
+      "His words sent a strong message.",
+      "The protest poem sent a message that people were angry.",
+      "By reading the poem in public, the writer sent a message that she would not stay silent.",
+      "A few carefully chosen lines can send a message more powerfully than a long political speech."
+    ],
+    "like royalty": [
+      "We were treated like royalty.",
+      "She lives like royalty.",
+      "The guests ate like royalty.",
+      "At the hotel, the staff treated us like royalty.",
+      "After his poem went viral, he was welcomed like royalty wherever he went.",
+      "In the past, court poets were often treated like royalty as long as their verses pleased the king."
+    ],
+    "royalty": [
+      "She is royalty.",
+      "Royalty visited our town.",
+      "The poet met royalty at the palace.",
+      "Many old poems were written for royalty.",
+      "The poet laureate traditionally writes poems for important events involving royalty.",
+      "Poems written to flatter royalty often tell us more about the poet's ambition than about the king or queen."
+    ],
+    "come up to": [
+      "Come up to me.",
+      "A boy came up to me.",
+      "She came up to me in the street.",
+      "People came up to him after the poetry reading.",
+      "A stranger came up to her and recited one of her poems from memory.",
+      "It still surprises him when strangers come up to him in court and quote lines from his poetry."
+    ],
+    "come up": [
+      "Something came up.",
+      "His name came up.",
+      "The topic came up at dinner.",
+      "Poetry often comes up in our conversations.",
+      "The question of whether a poem can be evidence came up in court.",
+      "Whenever the subject of his poems comes up, the barrister modestly changes the topic."
+    ]
+  },
+  "0125": {
+    "divorce": [
+      "They got a divorce.",
+      "Her parents divorced last year.",
+      "Divorce can be hard for children.",
+      "After their divorce, both parents still supported their son.",
+      "The divorce settlement said who would pay for the children's education.",
+      "Even years after a divorce, disputes over money for adult children can end up in court."
+    ],
+    "plump for": [
+      "I plumped for tea.",
+      "We plumped for the cheaper one.",
+      "He plumped for a job near his home.",
+      "In the end, she plumped for a course in London.",
+      "After months of thinking, he plumped for a career that his parents didn't approve of.",
+      "Having plumped for an expensive private course, she expected her father to keep paying the bills."
+    ],
+    "plump": [
+      "The baby is plump.",
+      "She has plump cheeks.",
+      "I usually plump for the same dish.",
+      "Most students plump for courses that lead to a job.",
+      "Faced with several options, the young man plumped for the most expensive one.",
+      "Whether a student plumps for a practical training course or a long degree can affect how long parents must pay."
+    ],
+    "incur": [
+      "You may incur a fee.",
+      "We incurred extra costs.",
+      "Students incur many costs at college.",
+      "He incurred large debts while studying.",
+      "Parents may have to pay any expenses their children incur during their education.",
+      "The court had to decide whether a father should cover costs incurred by a daughter who was already an adult."
+    ],
+    "travel expense": [
+      "Who pays the travel expense?",
+      "Train tickets are a big travel expense.",
+      "My company pays my travel expenses.",
+      "She kept all the receipts for her travel expenses.",
+      "The judge ordered the father to cover his daughter's travel expenses as well as her fees.",
+      "Beyond tuition, hidden costs such as travel expenses can make studying away from home surprisingly costly."
+    ],
+    "maintenance": [
+      "He pays maintenance.",
+      "She gets maintenance every month.",
+      "The father stopped paying maintenance.",
+      "Maintenance usually stops when a child turns eighteen.",
+      "The court ruled that maintenance should continue until the son finished his studies.",
+      "Critics argue that paying maintenance to a thirty-year-old discourages young people from becoming independent."
+    ],
+    "separated": [
+      "My parents are separated.",
+      "They have been separated for a year.",
+      "Separated parents often share the costs.",
+      "Children of separated parents may live in two homes.",
+      "The law says separated parents must both support their children financially.",
+      "Even separated couples who no longer speak may be bound by court orders to support their grown-up children."
+    ],
+    "even as": [
+      "Even as I spoke, he left.",
+      "Even as we watched, it started to rain.",
+      "Even as she grew older, she lived at home.",
+      "Even as prices rise, wages stay the same.",
+      "Even as the case was being heard, the daughter was enrolling on another course.",
+      "Even as more young adults stay at home, governments debate how long parents should remain responsible for them."
+    ],
+    "ruling": [
+      "The judge made a ruling.",
+      "Many people disagree with the ruling.",
+      "The ruling surprised many parents.",
+      "The ruling could affect thousands of families.",
+      "In a landmark ruling, the court said parents must support children who are still studying.",
+      "Legal experts warned that the ruling might set a precedent for adult children suing their parents."
+    ],
+    "pay up": [
+      "Come on, pay up!",
+      "He refused to pay up.",
+      "In the end, she had to pay up.",
+      "The court ordered the father to pay up.",
+      "Many parents grumble but pay up when their children ask for help.",
+      "If divorced parents refuse to pay up, the court can take the money directly from their wages."
+    ],
+    "precedent": [
+      "There is no precedent.",
+      "This case sets a precedent.",
+      "The judge followed an earlier precedent.",
+      "Lawyers looked for a precedent to support their case.",
+      "The ruling set a precedent that worried many divorced parents.",
+      "Because the decision created a precedent, future courts may find it hard to refuse similar claims."
+    ],
+    "enrol": [
+      "I want to enrol.",
+      "She enrolled at a college.",
+      "He enrolled on an English course.",
+      "You must enrol before the end of September.",
+      "After dropping out of university, he enrolled on a cheaper training course.",
+      "Her decision to enrol on yet another course led her father to question how long he should keep paying."
+    ],
+    "hairdresser": [
+      "She is a hairdresser.",
+      "I went to the hairdresser today.",
+      "My hairdresser cut my hair too short.",
+      "He is studying to become a hairdresser.",
+      "Training as a hairdresser takes less time than a university degree.",
+      "She argued that becoming a qualified hairdresser would make her independent, so her father should fund the course."
+    ],
+    "accustom": [
+      "I am accustomed to it.",
+      "She is accustomed to living alone.",
+      "He soon accustomed himself to the new job.",
+      "Many young people are accustomed to their parents paying for everything.",
+      "It takes time to accustom yourself to managing your own money.",
+      "Children accustomed to a generous allowance may struggle when the payments are finally stopped."
+    ],
+    "way of life": [
+      "I like my way of life.",
+      "It is a simple way of life.",
+      "Their way of life is very different from ours.",
+      "Moving out of your parents' home changes your way of life.",
+      "For some young adults, depending on their parents has become a way of life.",
+      "The judge suggested that the son could not expect his parents to fund his way of life indefinitely."
+    ],
+    "long ago": [
+      "It was long ago.",
+      "I left school long ago.",
+      "Long ago, children left home much earlier.",
+      "He should have found a job long ago.",
+      "Not so long ago, most people were married with children by the age of twenty-five.",
+      "Her father argued that she had stopped being a child long ago and should now support herself."
+    ],
+    "terminate": [
+      "They terminated the deal.",
+      "His contract was terminated.",
+      "The payments will terminate next year.",
+      "The court refused to terminate his support for his son.",
+      "Parents can ask a judge to terminate maintenance once a child becomes independent.",
+      "The judge ruled that the obligation would terminate only when the daughter was able to earn her own living."
+    ]
+  },
+  "0126": {
+    "keep quiet": [
+      "Please keep quiet.",
+      "I decided to keep quiet.",
+      "She kept quiet about her plans.",
+      "It's often better to keep quiet than to say something rude.",
+      "In tense meetings, knowing when to keep quiet is a valuable skill.",
+      "Keeping quiet is not always weakness; it can show the self-control that wise people have long admired."
+    ],
+    "peel": [
+      "Peel the apple.",
+      "I peeled the potatoes.",
+      "The paint is peeling off the wall.",
+      "Orange peel can be used in cakes.",
+      "As you peel back each layer of the problem, you find something new.",
+      "Good conversation slowly peels away the polite surface and reveals what people really think."
+    ],
+    "layer": [
+      "Wear an extra layer.",
+      "The cake has three layers.",
+      "There was a layer of dust on the table.",
+      "The poem has several layers of meaning.",
+      "Each time you reread the saying, another layer of wisdom becomes clear.",
+      "Beneath the simple advice to keep quiet lies a deeper layer about respect, patience and self-knowledge."
+    ],
+    "at a time": [
+      "Come in one at a time.",
+      "Take two pills at a time.",
+      "He climbed the stairs two at a time.",
+      "Let's deal with these problems one at a time.",
+      "If you tackle difficult conversations one step at a time, they feel less overwhelming.",
+      "Wisdom is rarely gained all at once; it grows one experience at a time, often through moments of silence."
+    ],
+    "philosopher": [
+      "He is a philosopher.",
+      "Plato was a famous philosopher.",
+      "Philosophers ask questions about life.",
+      "The philosopher wrote about how to live a good life.",
+      "Ancient philosophers often praised silence as a sign of wisdom.",
+      "Philosophers in many cultures have argued that knowing when not to speak is as important as eloquence."
+    ],
+    "diplomacy": [
+      "Diplomacy is important.",
+      "She handled it with diplomacy.",
+      "Diplomacy can stop wars.",
+      "The situation needed a lot of tact and diplomacy.",
+      "International diplomacy often depends on careful choices about what to leave unsaid.",
+      "Good diplomacy, whether between nations or neighbours, relies on patience, listening and well-timed silence."
+    ],
+    "diplomat": [
+      "She is a diplomat.",
+      "My uncle was a diplomat.",
+      "The diplomat met the president.",
+      "Diplomats must choose their words very carefully.",
+      "An experienced diplomat can calm a tense meeting without saying very much.",
+      "The best diplomats understand that silence can communicate disagreement more safely than any words."
+    ],
+    "relation": [
+      "We have good relations.",
+      "Relations between them are bad.",
+      "The two countries improved their relations.",
+      "Diplomats work hard to keep good relations with other nations.",
+      "One rude comment can harm relations that took years to build.",
+      "Maintaining friendly relations often requires us to keep some honest opinions to ourselves."
+    ],
+    "diplomatic": [
+      "Be diplomatic.",
+      "He gave a diplomatic reply.",
+      "She is always very diplomatic.",
+      "The two countries have no diplomatic relations.",
+      "Instead of criticising the food, he made a diplomatic comment about the decoration.",
+      "Being diplomatic is not about lying; it is about choosing which truths to share and when."
+    ],
+    "compliment": [
+      "Thank you for the compliment.",
+      "She complimented my dress.",
+      "He paid me a nice compliment.",
+      "I took his comment as a compliment.",
+      "A sincere compliment can make someone's day, but a false one is easy to spot.",
+      "When you cannot honestly offer a compliment, a kind silence is often wiser than an insincere remark."
+    ],
+    "offensive": [
+      "That word is offensive.",
+      "His joke was offensive.",
+      "She found the comment offensive.",
+      "Some people don't realise how offensive their words are.",
+      "What seems like honesty to one person can be deeply offensive to another.",
+      "Online, where nobody sees your face, it is all too easy to post something offensive you would never say in person."
+    ],
+    "on the fence": [
+      "I'm on the fence.",
+      "He is still on the fence.",
+      "She sat on the fence during the argument.",
+      "Many voters are still on the fence about the election.",
+      "Staying on the fence can be wise when you don't know all the facts.",
+      "Critics say that sitting on the fence is cowardly, but sometimes it is simply the most diplomatic option."
+    ],
+    "get off": [
+      "Get off the bus here.",
+      "We got off at the next stop.",
+      "It's time to get off the fence and decide.",
+      "He finally got off the fence and supported his friend.",
+      "Politicians are often pressured to get off the fence on difficult issues.",
+      "Knowing when to stay silent and when to get off the fence is a sign of real judgement."
+    ],
+    "ride out": [
+      "We rode out the storm.",
+      "They rode out the hard times.",
+      "The company rode out the crisis.",
+      "She decided to say nothing and ride out the criticism.",
+      "Rather than reacting angrily, he chose to ride out the argument in silence.",
+      "Leaders who ride out a scandal quietly often recover faster than those who respond to every attack."
+    ],
+    "lay back": [
+      "Lay back and relax.",
+      "She laid back in her chair.",
+      "He laid back and listened quietly.",
+      "Sometimes you should lay back and let others speak first.",
+      "In heated meetings she prefers to lay back and observe before saying anything.",
+      "Choosing to lay back rather than jump in can give you time to understand what people really mean."
+    ],
+    "lay": [
+      "Lay the book on the table.",
+      "She laid the baby in bed.",
+      "He laid his cards on the table.",
+      "They laid a carpet in the hall.",
+      "Wise people lay out the facts calmly before giving an opinion.",
+      "By refusing to lay blame publicly, the diplomat avoided making a difficult situation worse."
+    ],
+    "call on": [
+      "The teacher called on me.",
+      "She called on Tom to answer.",
+      "I hope they don't call on me to speak.",
+      "The chairman called on each member to give their opinion.",
+      "Leaders have called on both sides to stay calm and avoid angry words.",
+      "When you are called on to comment on a sensitive issue, a short and careful answer is often the wisest."
+    ],
+    "sagacity": [
+      "He has great sagacity.",
+      "Her sagacity is well known.",
+      "People admired the old man's sagacity.",
+      "It takes sagacity to stay calm in an argument.",
+      "The sagacity of Confucius lies in his simple but deep advice.",
+      "True sagacity is shown less by clever speeches than by knowing when silence will serve you better."
+    ],
+    "sage": [
+      "He was a sage.",
+      "That is sage advice.",
+      "People went to the sage for help.",
+      "My grandmother always gave sage advice.",
+      "Confucius is remembered as a sage whose words still guide people today.",
+      "The sage's reputation rested not on how much he said but on the weight of the few words he chose."
+    ]
+  },
+  "0127": {
+    "seasonal": [
+      "This is seasonal fruit.",
+      "He has a seasonal job.",
+      "Seasonal colds are common in winter.",
+      "Many people notice seasonal changes in their energy levels.",
+      "Seasonal shifts in daylight can have a real effect on our sleep and mood.",
+      "Researchers are still debating how far seasonal patterns in mood are biological and how far they are cultural."
+    ],
+    "affective disorder": [
+      "It is an affective disorder.",
+      "She has an affective disorder.",
+      "An affective disorder changes how you feel.",
+      "Depression is the most common affective disorder.",
+      "Seasonal affective disorder is an affective disorder linked to shorter winter days.",
+      "Doctors stress that an affective disorder is a genuine medical condition, not simply a matter of feeling a bit low."
+    ],
+    "affective": [
+      "This is an affective illness.",
+      "Doctors study affective problems.",
+      "Winter can cause affective changes in some people.",
+      "The word 'affective' is used when talking about feelings and moods.",
+      "Lack of sunlight can have affective consequences, such as low mood and tiredness.",
+      "Psychologists distinguish affective responses to winter from purely physical ones, such as feeling cold."
+    ],
+    "disorder": [
+      "It is a sleep disorder.",
+      "He has a rare disorder.",
+      "This disorder is common in cold countries.",
+      "The disorder can be treated with light therapy.",
+      "The disorder tends to start in autumn and ease off in spring.",
+      "Recognising the disorder early allows people to seek treatment before the darkest months arrive."
+    ],
+    "mental health": [
+      "Mental health is important.",
+      "Walking is good for mental health.",
+      "Dark days can be bad for your mental health.",
+      "Spending time outside can improve your mental health in winter.",
+      "More employers now recognise the link between long winters and staff mental health.",
+      "Researchers argue that mental health in winter depends as much on our expectations as on the weather itself."
+    ],
+    "vitamin": [
+      "Oranges have vitamin C.",
+      "I take a vitamin every day.",
+      "Sunlight helps our body make vitamin D.",
+      "Doctors often advise taking vitamin D in the winter months.",
+      "A lack of vitamin D has been linked to tiredness and low mood.",
+      "In northern countries, where winter sunlight is weak, a vitamin supplement can make a noticeable difference to wellbeing."
+    ],
+    "equator": [
+      "It is hot at the equator.",
+      "Kenya is on the equator.",
+      "Days near the equator are about twelve hours long.",
+      "Countries near the equator do not really have a winter.",
+      "People living far from the equator see big changes in daylight through the year.",
+      "Studies suggest that seasonal depression becomes more common the further a population lives from the equator."
+    ],
+    "reform": [
+      "We must reform this.",
+      "He wants to reform his habits.",
+      "Can we reform the way we see winter?",
+      "She tried to reform her attitude to the cold months.",
+      "Psychologists believe we can reform negative thinking about winter with practice.",
+      "Rather than simply enduring the season, she set out to reform her whole relationship with the dark months."
+    ],
+    "hater": [
+      "He is a winter hater.",
+      "Are you a cold hater?",
+      "My sister is a real hater of dark mornings.",
+      "Even a winter hater can learn to enjoy snowy walks.",
+      "The article was written for every winter hater who dreads the end of summer.",
+      "Having been a lifelong winter hater, she was surprised to find that a change of mindset made the season enjoyable."
+    ],
+    "centric": [
+      "It is a summer-centric view.",
+      "Our holidays are summer-centric.",
+      "Many adverts have a summer-centric idea of happiness.",
+      "A summer-centric mindset can make winter feel like a waste of time.",
+      "She criticised the summer-centric way we plan our social lives.",
+      "Escaping a summer-centric worldview may be the first step towards appreciating what each season has to offer."
+    ],
+    "depressing": [
+      "The weather is depressing.",
+      "It is a depressing day.",
+      "Short days can be really depressing.",
+      "Winter doesn't have to be depressing if you plan nice things.",
+      "She used to find the endless grey skies of January deeply depressing.",
+      "What we label depressing about winter may say more about our expectations than about the season itself."
+    ],
+    "focus on": [
+      "Focus on the good things.",
+      "I focus on my work in winter.",
+      "Let's focus on what we can do outside.",
+      "People who focus on the cold often feel worse.",
+      "The study asked participants to focus on the positive aspects of the season.",
+      "Instead of counting down to spring, she learned to focus on the cosy rituals that only winter can offer."
+    ],
+    "focussed": [
+      "Stay focussed.",
+      "I feel focussed today.",
+      "He is focussed on enjoying the snow.",
+      "Being focussed on the cold makes winter feel longer.",
+      "Her research is focussed on how attitudes shape our experience of winter.",
+      "A mind that is focussed only on what it lacks will struggle to see the quiet pleasures of a long winter evening."
+    ],
+    "limiting": [
+      "That is limiting.",
+      "Small rooms feel limiting.",
+      "Cold weather can be limiting for some sports.",
+      "A negative mindset about winter is very limiting.",
+      "She realised her belief that winter was wasted time was limiting her happiness.",
+      "Viewing the season purely in terms of what we cannot do is a limiting habit that robs us of months of enjoyment."
+    ],
+    "observe": [
+      "We observe the stars.",
+      "They observe this holiday.",
+      "Many families observe winter festivals together.",
+      "Scientists observe how people's moods change in winter.",
+      "Communities that observe seasonal traditions often cope better with the dark months.",
+      "Researchers observed that people in the far north tended to see winter as something to enjoy rather than endure."
+    ],
+    "enthusiastically": [
+      "She smiled enthusiastically.",
+      "They clapped enthusiastically.",
+      "He talked enthusiastically about skiing.",
+      "In Norway, people enthusiastically welcome the first snow.",
+      "Locals enthusiastically embrace winter activities instead of hiding indoors.",
+      "Those who enthusiastically embrace the season tend to report higher wellbeing throughout the darker months."
+    ],
+    "sit around": [
+      "Don't sit around all day.",
+      "We sat around the fire.",
+      "I sat around at home all weekend.",
+      "It's easy to sit around indoors when it's cold outside.",
+      "Rather than sit around feeling miserable, she joined a winter walking group.",
+      "If we sit around waiting for the weather to improve, we may waste a quarter of every year."
+    ],
+    "candlelight": [
+      "I like candlelight.",
+      "We read by candlelight.",
+      "Candlelight makes the room feel cosy.",
+      "In Scandinavia, candlelight is part of everyday winter life.",
+      "Sitting with friends by candlelight can turn a dark evening into a pleasure.",
+      "The soft glow of candlelight has become a symbol of the cosy winter culture many northern countries celebrate."
+    ],
+    "tough out": [
+      "Just tough it out.",
+      "We toughed out the cold.",
+      "She decided to tough out the long winter.",
+      "You don't have to tough out winter; you can learn to enjoy it.",
+      "Instead of toughing out the dark months, try planning activities you look forward to.",
+      "For years he simply toughed it out until spring, never realising that winter could be a season of genuine pleasure."
+    ],
+    "fallacy": [
+      "That's a fallacy.",
+      "It is a common fallacy.",
+      "The idea that cold weather makes you ill is a fallacy.",
+      "Many people believe the fallacy that only summer can be fun.",
+      "The researcher set out to challenge the fallacy that winter is bad for everyone.",
+      "Exposing the fallacy that happiness depends on sunshine could help millions approach winter with a fresh perspective."
+    ],
+    "in some way": [
+      "It helps in some way.",
+      "Everyone is different in some way.",
+      "The cold affects everyone in some way.",
+      "Most of us feel tired in some way during the darker months.",
+      "Every season, in some way, offers its own opportunities for enjoyment.",
+      "If we can find something in some way special about each winter day, the season may stop feeling like an ordeal."
+    ],
+    "hibernate": [
+      "Bears hibernate.",
+      "I want to hibernate.",
+      "Some animals hibernate until spring.",
+      "Many of us want to hibernate when the nights get long.",
+      "Instead of trying to hibernate, she started going for walks every morning.",
+      "While a little rest is healthy, choosing to hibernate for months can make the season feel even bleaker."
+    ],
+    "colder": [
+      "It is colder today.",
+      "The night was colder.",
+      "It gets colder in December.",
+      "The further north you go, the colder the winters are.",
+      "Surprisingly, people in colder regions report fewer winter blues.",
+      "Living in a colder climate seems to encourage a culture that celebrates winter rather than merely surviving it."
+    ],
+    "newsletter": [
+      "I read the newsletter.",
+      "The newsletter comes every week.",
+      "Our newsletter has tips for cold days.",
+      "You can sign up for the BBC Learning English newsletter online.",
+      "The weekly newsletter includes new vocabulary and links to the latest episodes.",
+      "Subscribers to the newsletter receive regular updates, which makes it easier to keep up a habit of learning English."
+    ]
   }
 };

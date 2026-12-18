@@ -198,6 +198,28 @@ VOCAB_EXTRA_STORE('r', {
 "Kechki yorug'lik ichkariga to'kilar ekan, rangli oynali derazalar yorqin porlab turardi."
 ]
 },
+"radiation poisoning": {
+"p": "noun",
+"ipa": "/ˌreɪdiˈeɪʃn pɔɪzənɪŋ/",
+"def": "illness caused by being exposed to too much radiation; radiation sickness",
+"tr": "nurlanishdan zaharlanish / nur kasalligi",
+"lv": [
+"He had radiation poisoning.",
+"Radiation poisoning is very serious.",
+"Many workers died of radiation poisoning.",
+"Signs of radiation poisoning include sickness and hair loss.",
+"Doctors struggled to treat the firefighters suffering from radiation poisoning after the disaster.",
+"The severity of radiation poisoning depends on the dose received and how quickly the victim gets medical care."
+],
+"uz": [
+"U nurlanishdan zaharlangan edi.",
+"Nurlanishdan zaharlanish juda jiddiy holat.",
+"Ko'plab ishchilar nur kasalligidan vafot etdi.",
+"Nurlanishdan zaharlanish belgilariga ko'ngil aynishi va soch to'kilishi kiradi.",
+"Falokatdan keyin shifokorlar nurlanishdan zaharlangan o't o'chiruvchilarni davolashda qiynaldi.",
+"Nurlanishdan zaharlanishning og'irligi olingan doza va jabrlanuvchiga qanchalik tez tibbiy yordam ko'rsatilganiga bog'liq."
+]
+},
 "radiation therapy": {
 "p": "noun",
 "ipa": "/ˌreɪdiˈeɪʃn θerəpi/",
@@ -262,6 +284,28 @@ VOCAB_EXTRA_STORE('r', {
 "Radio va televideniye har kuni millionlab xonadonlarga yetib boradi.",
 "Internetdan oldin jamoatchilik fikrini hamma narsadan ko'ra radio va televideniye shakllantirardi.",
 "Radio va televideniyedagi reklamaga oid qoidalar onlayn ommaviy axborot vositalarinikidan qattiqroq."
+]
+},
+"radioactivity": {
+"p": "noun",
+"ipa": "/ˌreɪdiəʊækˈtɪvəti/",
+"def": "powerful and very dangerous rays that are sent out from atoms that are breaking up",
+"tr": "radioaktivlik / radioaktiv nurlanish",
+"lv": [
+"Radioactivity is dangerous.",
+"The area has high radioactivity.",
+"They measured the radioactivity in the water.",
+"Levels of radioactivity near the power plant are checked every day.",
+"Marie Curie's research helped scientists understand the nature of radioactivity.",
+"Because radioactivity cannot be seen or smelled, people living near the site depended entirely on official measurements."
+],
+"uz": [
+"Radioaktivlik xavfli.",
+"Bu hududda radioaktivlik yuqori.",
+"Ular suvdagi radioaktivlikni o'lchashdi.",
+"Elektr stansiyasi yaqinidagi radioaktivlik darajasi har kuni tekshiriladi.",
+"Mariya Kyurining tadqiqotlari olimlarga radioaktivlikning tabiatini tushunishga yordam berdi.",
+"Radioaktivlikni ko'rib ham, hidlab ham bo'lmagani uchun hudud yaqinida yashovchilar butunlay rasmiy o'lchovlarga tayanishgan."
 ]
 },
 "raffle": {
@@ -3408,6 +3452,28 @@ VOCAB_EXTRA_STORE('r', {
 "Ta'tilda u shahardagi qarindoshlarinikida turadi.",
 "Uning ko'plab qarindoshlari 1990-yillarda ish topish uchun chet elga ko'chib ketgan.",
 "Oilaviy yig'inlar yillar davomida bir-birini ko'rmagan qarindoshlarni birlashtiradi, bu esa ham quvonchli, ham biroz noqulay bo'lishi mumkin."
+]
+},
+"releasing": {
+"p": "adjective",
+"ipa": "/rɪˈliːsɪŋ/",
+"def": "helping you to let out strong feelings and feel calmer and freer",
+"tr": "yengillik beruvchi / ko'ngilni bo'shatuvchi",
+"lv": [
+"Crying can be releasing.",
+"Dancing is very releasing.",
+"Talking to a friend felt releasing.",
+"Writing about my problems in a diary is a releasing experience.",
+"Many viewers described the film's ending as deeply releasing after so much tension.",
+"For some people, shouting at a football match is a surprisingly releasing way to let go of a week's frustrations."
+],
+"uz": [
+"Yig'lash yengillik berishi mumkin.",
+"Raqs tushish ko'ngilni juda bo'shatadi.",
+"Do'stim bilan gaplashish menga yengillik berdi.",
+"Muammolarim haqida kundalikka yozish menga yengillik beradi.",
+"Ko'plab tomoshabinlar shuncha keskinlikdan keyin filmning yakunini chuqur yengillik beruvchi deb ta'riflashdi.",
+"Ba'zi odamlar uchun futbol o'yinida baqirish bir haftalik alamlardan xalos bo'lishning kutilmaganda yengillik beruvchi usulidir."
 ]
 },
 "relevance": {

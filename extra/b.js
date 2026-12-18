@@ -880,6 +880,28 @@ VOCAB_EXTRA_STORE('b', {
 "Sivilizatsiya va vahshiylik o'rtasidagi nozik chegara urush va ocharchilik davrlarida ayanchli tarzda ravshan bo'ladi."
 ]
 },
+"barber": {
+"p": "noun",
+"ipa": "/ˈbɑːbə(r)/",
+"def": "a person whose job is to cut men's hair and sometimes to shave them",
+"tr": "sartarosh",
+"lv": [
+"He is a barber.",
+"I go to the barber every month.",
+"The barber cut my hair very short.",
+"My grandfather has been going to the same barber for forty years.",
+"The local barber's shop is also a place where men meet to chat about the news.",
+"In many towns, the barber is not just a craftsman but an informal confidant who knows everyone's stories."
+],
+"uz": [
+"U sartarosh.",
+"Men har oy sartaroshga boraman.",
+"Sartarosh sochimni juda kalta qilib oldi.",
+"Bobom qirq yildan beri bitta sartaroshga qatnaydi.",
+"Mahalladagi sartaroshxona erkaklar yangiliklar haqida suhbatlashish uchun yig'iladigan joy hamdir.",
+"Ko'plab shaharchalarda sartarosh shunchaki usta emas, balki hammaning hikoyalarini biladigan sirdosh hamdir."
+]
+},
 "barbie": {
 "p": "noun",
 "ipa": "/ˈbɑːbi/",

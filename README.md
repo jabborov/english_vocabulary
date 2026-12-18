@@ -30,7 +30,7 @@ For each word you get:
 - 📈 **CEFR levels:** the **A**, **B** and **C** buttons show the example sentences of both levels in the group (A1 + A2, B1 + B2, C1 + C2). They can be combined: **A** and **C** together show A1, A2, C1 and C2. The idiom lesson pages have the same buttons and use the same saved choice: every idiom has six A1–C2 sentences, and with no group on the book's examples are shown.
 - 🌐 **Translate:** shows the Uzbek translation under each example sentence: the A1–C2 sentences of the selected level groups (**A**, **B**, **C**), and the original example sentence when no group is selected (an idiom: all the book's examples). Turn it on or off with the **文 Translate** button.
 - ★ **Today:** press **☆ Today** on a word card to add it to today's review list. The **★ Today** button on the main page shows the list, with **Clear** (remove all words) and **Copy URL** (a link that opens the same list on another device). Idioms can be added too: the list shows them with their lesson (e.g. `Idioms · 28 · Lesson 28`), and the idiom opens its lesson.
-- 🔎 **Synonym details:** every synonym and opposite has a dotted underline and can be clicked. Words that are in a topic (Part 1 or Part 2) keep the normal colour; words that are not in any topic are green and come from the synonym dictionary (`extra/`). Clicking one opens a popup with all the word's synonyms and opposites: each original word with its pronunciation, Uzbek translation, English explanation and A, B, C example sentences with their Uzbek translations (the clicked word is highlighted). The idioms' synonyms and opposites on the idiom lesson pages work the same way: a word of Part 1 or Part 2 or of the synonym dictionary can be clicked, and the popup has the idiom as its title and shows all of that idiom's synonyms and opposites that have an entry (from its own lesson, so *to stand up* in Lesson 3 and in Lesson 31 shows different words). The others — mostly phrases such as *ease off* — stay plain text and are listed in the popup as "Not in Part 1 or Part 2 yet". Of the idioms' 2,585 synonyms and opposites, 1,440 are words of Part 1 or Part 2 and 333 come from the synonym dictionary.
+- 🔎 **Synonym details:** every synonym and opposite has a dotted underline and can be clicked. Words that are in a topic (Part 1 or Part 2) keep the normal colour; words that are not in any topic are green and come from the synonym dictionary (`extra/`). Clicking one opens a popup with all the word's synonyms and opposites: each original word with its pronunciation, Uzbek translation, English explanation and A, B, C example sentences with their Uzbek translations (the clicked word is highlighted). The idioms' synonyms and opposites on the idiom lesson pages work the same way: a word of Part 1 or Part 2 or of the synonym dictionary can be clicked, and the popup has the idiom as its title and shows all of that idiom's synonyms and opposites that have an entry (from its own lesson, so *to stand up* in Lesson 3 and in Lesson 31 shows different words). The others — mostly phrases such as *ease off* — stay plain text and are listed in the popup as "Not in Part 1 or Part 2 yet". Of the idioms' 2,585 synonyms and opposites, 1,442 are words of Part 1 or Part 2 and 335 come from the synonym dictionary.
 - ⤓ **Last word:** press **⤓ Last word** on a word card to mark that word (e.g. where you stopped). Only one word is marked; marking another word moves the mark, and pressing it again on the marked word removes it. The mark is saved in the browser. The **⤓ Last word** button on the main page opens that topic and scrolls to the word. An idiom can be the Last word too: the button then opens its lesson and scrolls to the idiom.
 - ⭐ **Completed topics:** press the ☆ star next to a topic number on the main page to mark the topic as completed. The star turns gold (★) and the topic card fades. Press the star again to undo. Saved in the browser, separately for Part 1, Part 2 and the idiom lessons (the lesson cards have the same star).
 - 🎲 **Random word:** practise with a random word.
@@ -43,8 +43,8 @@ For each word you get:
 | Part | Topics | Words | Example sentences |
 |---|---|---|---|
 | Part 1 | **508** | **11,574** | **69,444** |
-| Part 2 | **120** | **3,452** | **20,712** |
-| **Total** | **628** | **15,026** | **90,156** |
+| Part 2 | **127** | **3,578** | **21,468** |
+| **Total** | **635** | **15,152** | **90,912** |
 
 Example sentences = the A1–C2 sentences (six per word). Every word also has its original example sentence, and all sentences have Uzbek translations.
 
@@ -118,7 +118,7 @@ english_vocabulary/
 ├── tr-loader.js           # Loads one topic's Uzbek translations only when needed
 ├── translations/          # Uzbek translations of the A1–C2 example sentences, one file per topic
 │   ├── part1/             # 0001.js … 0508.js
-│   ├── part2/             # 0001.js … 0120.js
+│   ├── part2/             # 0001.js … 0127.js
 │   └── idioms/            # 01.js … 39.js: the idiom lessons' example sentences (idiom -> one sentence per example) and their A1–C2 sentences
 ├── synonyms.js            # Synonyms and opposites for adjectives, nouns, verbs, adverbs, determiners and pronouns
 ├── random.js              # Random word feature

@@ -902,6 +902,28 @@ VOCAB_EXTRA_STORE('i', {
 "Oziq-ovqat narxlarining keskin o'sishi qurg'oqchilik butun iqtisodiyotga qanday ta'sir qilishining yaqqol misolidir."
 ]
 },
+"imagery": {
+"p": "noun",
+"ipa": "/ˈɪmɪdʒəri/",
+"def": "language that produces pictures in the minds of people reading or listening; the use of images as symbols",
+"tr": "obrazlilik / timsollar / badiiy tasvir",
+"lv": [
+"The poem has rich imagery.",
+"I like the imagery in this song.",
+"The writer uses imagery of the sea.",
+"Her poems are full of imagery about light and darkness.",
+"The film's religious imagery has been interpreted in many different ways by critics.",
+"Through carefully chosen imagery, the poet turns an ordinary garden into a symbol of lost childhood."
+],
+"uz": [
+"She'rda obrazlar juda boy.",
+"Menga bu qo'shiqdagi tasvirlar yoqadi.",
+"Yozuvchi dengiz timsollaridan foydalanadi.",
+"Uning she'rlari yorug'lik va zulmat haqidagi timsollarga to'la.",
+"Filmdagi diniy timsollar tanqidchilar tomonidan turlicha talqin qilingan.",
+"Puxta tanlangan tasvirlar orqali shoir oddiy bog'ni yo'qolgan bolalikning timsoliga aylantiradi."
+]
+},
 "imbecile": {
 "p": "noun",
 "ipa": "/ˈɪmbəsiːl/",

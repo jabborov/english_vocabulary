@@ -2508,6 +2508,28 @@ VOCAB_EXTRA_STORE('s', {
 "Kema kapitani aysbergni o'z vaqtida payqagan matrosni maqtadi."
 ]
 },
+"seamstress": {
+"p": "noun",
+"ipa": "/ˈsiːmstrəs/",
+"def": "a woman whose job is sewing and making clothes",
+"tr": "tikuvchi ayol / chevar",
+"lv": [
+"She is a seamstress.",
+"The seamstress made my dress.",
+"My aunt worked as a seamstress.",
+"The seamstress shortened my trousers in less than an hour.",
+"In the past, a skilled seamstress could support a whole family with her work.",
+"The old seamstress could look at a customer once and know exactly how a jacket needed to be cut to fit perfectly."
+],
+"uz": [
+"U chevar.",
+"Ko'ylagimni chevar tikdi.",
+"Xolam tikuvchi bo'lib ishlagan.",
+"Chevar shimimni bir soatga qolmay kaltalab berdi.",
+"Ilgari mohir chevar o'z mehnati bilan butun bir oilani boqa olardi.",
+"Keksa chevar mijozga bir qarashdayoq kurtka unga mukammal tushishi uchun qanday bichilishi kerakligini aniq bilardi."
+]
+},
 "search for": {
 "p": "phrasal verb",
 "ipa": "/ˈsɜːtʃ fə(r)/",
@@ -10076,6 +10098,28 @@ VOCAB_EXTRA_STORE('s', {
 "Uzoq muddatli topshiriqlardan qaytgan ko'plab askarlar yana oddiy oilaviy hayotga moslashish uchun yordamga muhtoj bo'ladi."
 ]
 },
+"sole right": {
+"p": "noun",
+"ipa": "/ˌsəʊl ˈraɪt/",
+"def": "a right that belongs to only one person, company or group, so that nobody else can do or have the same thing",
+"tr": "yagona huquq / mutlaq huquq",
+"lv": [
+"They have the sole right.",
+"The company has the sole right to sell it.",
+"Only he has the sole right to use the name.",
+"The firm bought the sole right to show the matches on TV.",
+"Under the agreement, the publisher holds the sole right to print the book for ten years.",
+"Granting one company the sole right to supply electricity may simplify planning, but it removes the pressure to keep prices low."
+],
+"uz": [
+"Yagona huquq ularga tegishli.",
+"Uni sotish bo'yicha yagona huquq kompaniyaga tegishli.",
+"Bu nomdan foydalanish bo'yicha yagona huquq faqat unda.",
+"Firma o'yinlarni televizorda ko'rsatish bo'yicha yagona huquqni sotib oldi.",
+"Kelishuvga ko'ra, nashriyot kitobni o'n yil davomida chop etish bo'yicha mutlaq huquqqa ega.",
+"Bitta kompaniyaga elektr energiyasi yetkazib berish bo'yicha yagona huquq berish rejalashtirishni osonlashtirishi mumkin, ammo narxlarni past ushlab turishga undovchi bosimni yo'qotadi."
+]
+},
 "solemn": {
 "p": "adjective",
 "ipa": "/ˈsɒləm/",
@@ -11702,6 +11746,28 @@ VOCAB_EXTRA_STORE('s', {
 "U yiqilib, umurtqa pog'onasini shikastladi.",
 "Umurtqa pog'onasi o'ttiz uchta kichik suyakdan iborat.",
 "To'g'ri qad-qomat umurtqa pog'onasiga tushadigan bosimni kamaytiradi va keyinchalik bel og'rig'ining oldini oladi."
+]
+},
+"spine-chilling": {
+"p": "adjective",
+"ipa": "/ˈspaɪn tʃɪlɪŋ/",
+"def": "very frightening, in a way that you enjoy or that makes you shiver",
+"tr": "tuklarni tikka qiluvchi / dahshatli",
+"lv": [
+"It was a spine-chilling story.",
+"We heard a spine-chilling scream.",
+"The film has a spine-chilling ending.",
+"He told us spine-chilling ghost stories around the fire.",
+"The documentary includes spine-chilling recordings of the warning sirens on the day of the attack.",
+"What makes the novel so spine-chilling is not the violence itself but the calm, ordinary voice in which it is described."
+],
+"uz": [
+"Bu tuklarni tikka qiladigan hikoya edi.",
+"Biz dahshatli qichqiriqni eshitdik.",
+"Filmning yakuni odamni seskantirib yuboradi.",
+"U gulxan atrofida bizga tuklarni tikka qiladigan arvoh hikoyalarini aytib berdi.",
+"Hujjatli filmda hujum kuni chalingan ogohlantirish sirenalarining dahshatli yozuvlari bor.",
+"Romanni shunchalik dahshatli qiladigan narsa zo'ravonlikning o'zi emas, balki u tasvirlangan sokin va oddiy ohangdir."
 ]
 },
 "spinning": {

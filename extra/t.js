@@ -660,6 +660,28 @@ VOCAB_EXTRA_STORE('t', {
 "U o'g'irlikdan bir necha soat o'tib hibsga olingan bo'lsa-da, o'g'irlangan pul hech qachon topilmadi."
 ]
 },
+"take it easy": {
+"p": "idiom",
+"ipa": "/ˌteɪk ɪt ˈiːzi/",
+"def": "to relax and not work too hard or worry too much",
+"tr": "dam olmoq / o'zini qiynamaslik / xotirjam bo'lmoq",
+"lv": [
+"Take it easy today.",
+"The doctor told me to take it easy.",
+"I want to take it easy this weekend.",
+"After the operation, she had to take it easy for a few weeks.",
+"On Sundays we usually take it easy, reading the papers and going for a slow walk.",
+"Learning to take it easy now and then is not laziness but a way of protecting your health and your work in the long run."
+],
+"uz": [
+"Bugun dam oling.",
+"Shifokor menga o'zimni qiynamaslikni aytdi.",
+"Bu dam olish kunlari men xotirjam hordiq chiqarmoqchiman.",
+"Operatsiyadan keyin u bir necha hafta o'zini ehtiyot qilishi kerak edi.",
+"Yakshanba kunlari biz odatda gazeta o'qib, shoshmasdan sayr qilib dam olamiz.",
+"Vaqti-vaqti bilan bo'shashib dam olishni o'rganish dangasalik emas, balki uzoq muddatda sog'lig'ingiz va ishingizni asrash usulidir."
+]
+},
 "take part in": {
 "p": "phrase",
 "ipa": "/ˌteɪk ˈpɑːt ɪn/",
@@ -6752,6 +6774,28 @@ VOCAB_EXTRA_STORE('t', {
 "Mamlakat bo'ylab avtobusda sayohat qilish arzon.",
 "Universitetdan keyin u olti oy Janubiy Amerikani kezib chiqdi.",
 "Mintaqani poyezdda aylanib chiqish unga samolyotda uchishdan ko'ra mahalliy hayotni ancha yaxshiroq his qilish imkonini berdi."
+]
+},
+"travel cost": {
+"p": "noun",
+"ipa": "/ˈtrævl kɒst/",
+"def": "money that you spend on travelling, for example on tickets, fuel or hotels",
+"tr": "yo'l xarajati / safar xarajati",
+"lv": [
+"The travel cost is high.",
+"Who will pay the travel cost?",
+"The company pays my travel cost.",
+"The travel cost for the trip was more than we expected.",
+"Students who live far from the university can apply for help with their travel costs.",
+"When choosing a cheaper flat outside the city, remember that the extra travel cost may cancel out what you save on rent."
+],
+"uz": [
+"Yo'l xarajati qimmat.",
+"Yo'l xarajatini kim to'laydi?",
+"Yo'l xarajatimni kompaniya to'laydi.",
+"Safar uchun yo'l xarajati biz kutgandan ko'proq bo'ldi.",
+"Universitetdan uzoqda yashovchi talabalar yo'l xarajatlari uchun yordam so'rab ariza berishlari mumkin.",
+"Shahar tashqarisidan arzonroq kvartira tanlayotganda, qo'shimcha yo'l xarajati ijara haqidan tejagan pulingizni yo'qqa chiqarishi mumkinligini unutmang."
 ]
 },
 "travelling": {

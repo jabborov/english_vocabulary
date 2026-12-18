@@ -3190,6 +3190,28 @@ VOCAB_EXTRA_STORE('w', {
 "Tergovchilar yong'inga oshxona devori ortidagi nosoz elektr simlari sabab bo'lgan deb hisoblaydi."
 ]
 },
+"wise person": {
+"p": "noun",
+"ipa": "/ˌwaɪz ˈpɜːsn/",
+"def": "a person who has a lot of knowledge and experience and is able to make good judgements; a sage",
+"tr": "dono odam / donishmand / oqil inson",
+"lv": [
+"He is a wise person.",
+"My grandmother is a wise person.",
+"A wise person listens more than he speaks.",
+"People in the village went to the wise person for advice.",
+"A wise person knows that silence can sometimes be the best answer.",
+"Being a wise person has less to do with how much you know than with knowing when, and how, to use that knowledge."
+],
+"uz": [
+"U dono odam.",
+"Buvim dono inson.",
+"Dono odam gapirgandan ko'ra ko'proq tinglaydi.",
+"Qishloq ahli maslahat so'rab donishmandning oldiga borishardi.",
+"Dono odam ba'zan sukut eng yaxshi javob bo'lishini biladi.",
+"Donishmand bo'lish qancha bilishingizdan ko'ra, o'sha bilimni qachon va qanday qo'llashni bilishga ko'proq bog'liq."
+]
+},
 "wisecrack": {
 "p": "noun",
 "ipa": "/ˈwaɪzkræk/",

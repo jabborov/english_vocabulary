@@ -6628,7 +6628,29 @@
     "cabinet":["C", "cabinet", "/ˈkæbɪnət/", "cabinets", "/ˈkæbɪnəts/"],
     "surfing":["U", "surfing", "/ˈsɜːfɪŋ/", "", ""],
     "filing cabinet":["C", "filing cabinet", "/ˈfaɪlɪŋ kæbɪnət/", "filing cabinets", "/ˈfaɪlɪŋ kæbɪnəts/"],
-    "filing":["U", "filing", "/ˈfaɪlɪŋ/", "", ""]
+    "filing":["U", "filing", "/ˈfaɪlɪŋ/", "", ""],
+    "rub":["C", "rub", "/rʌb/", "rubs", "/rʌbz/"],
+    "dressmaker":["C", "dressmaker", "/ˈdresmeɪkə(r)/", "dressmakers", "/ˈdresmeɪkəz/"],
+    "masseur":["C", "masseur", "/mæˈsɜː(r)/", "masseurs", "/mæˈsɜːz/"],
+    "masseuse":["C", "masseuse", "/mæˈsɜːz/", "masseuses", "/mæˈsɜːzɪz/"],
+    "monopoly":["C", "monopoly", "/məˈnɒpəli/", "monopolies", "/məˈnɒpəliz/"],
+    "invitation":["C", "invitation", "/ˌɪnvɪˈteɪʃn/", "invitations", "/ˌɪnvɪˈteɪʃnz/"],
+    "highlight":["C", "highlight", "/ˈhaɪlaɪt/", "highlights", "/ˈhaɪlaɪts/"],
+    "showcase":["C", "showcase", "/ˈʃəʊkeɪs/", "showcases", "/ˈʃəʊkeɪsɪz/"],
+    "radiation sickness":["U", "radiation sickness", "/ˌreɪdiˈeɪʃn sɪknəs/", "", ""],
+    "barrister":["C", "barrister", "/ˈbærɪstə(r)/", "barristers", "/ˈbærɪstəz/"],
+    "court of law":["C", "court of law", "/ˌkɔːt əv ˈlɔː/", "courts of law", "/ˌkɔːts əv ˈlɔː/"],
+    "symbolism":["U", "symbolism", "/ˈsɪmbəlɪzəm/", "", ""],
+    "travel expense":["C", "travel expense", "/ˈtrævl ɪkspens/", "travel expenses", "/ˈtrævl ɪkspensɪz/"],
+    "ruling":["C", "ruling", "/ˈruːlɪŋ/", "rulings", "/ˈruːlɪŋz/"],
+    "precedent":["C", "precedent", "/ˈpresɪdənt/", "precedents", "/ˈpresɪdənts/"],
+    "hairdresser":["C", "hairdresser", "/ˈheədresə(r)/", "hairdressers", "/ˈheədresəz/"],
+    "compliment":["C", "compliment", "/ˈkɒmplɪmənt/", "compliments", "/ˈkɒmplɪmənts/"],
+    "sagacity":["U", "sagacity", "/səˈɡæsəti/", "", ""],
+    "sage":["C", "sage", "/seɪdʒ/", "sages", "/ˈseɪdʒɪz/"],
+    "affective disorder":["C", "affective disorder", "/əˈfektɪv dɪsɔːdə(r)/", "affective disorders", "/əˈfektɪv dɪsɔːdəz/"],
+    "hater":["C", "hater", "/ˈheɪtə(r)/", "haters", "/ˈheɪtəz/"],
+    "candlelight":["U", "candlelight", "/ˈkændllaɪt/", "", ""]
   };
   window.NOUN_FORMS = N;
 
